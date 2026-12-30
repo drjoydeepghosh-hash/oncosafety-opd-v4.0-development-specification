@@ -1,5 +1,8 @@
 # OncoSafety OPD 4.0
 
+> [!WARNING]
+> **Do not use the regimen doses for patient care until they have been signed off.** Only 172 of the 584 dose lines were confirmed in a published abstract. The rest are unconfirmed reference schedules or say "per protocol". A pharmacist or oncologist must check every dose against the local protocol, using [docs/regimen-dose-review.csv](docs/regimen-dose-review.csv). See also [docs/KNOWN_LIMITATIONS.md](docs/KNOWN_LIMITATIONS.md).
+
 Decision support for treatment toxicity in the oncology outpatient clinic. It runs in the browser on Windows, macOS, iPhone, iPad and Android, and works offline once installed.
 
 It supports a clinician's decision and does not make one. It is not a certified medical device and has not been clinically validated.
