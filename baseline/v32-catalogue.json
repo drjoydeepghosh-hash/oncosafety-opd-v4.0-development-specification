@@ -1,0 +1,943 @@
+{
+ "cats": {
+  "SOLID — gastrointestinal": [
+   "Pancreatic ductal adenocarcinoma",
+   "Colorectal cancer",
+   "Rectal cancer",
+   "Gastric / GEJ cancer",
+   "Esophageal cancer",
+   "Hepatocellular carcinoma",
+   "Biliary tract cancer",
+   "Small bowel cancer",
+   "Anal cancer",
+   "Pancreatic neuroendocrine carcinoma (poorly differentiated)",
+   "Pancreatic neuroendocrine tumour",
+   "Appendiceal carcinoma",
+   "Gastrointestinal stromal tumour (GIST)",
+   "Gallbladder carcinoma",
+   "Ampullary carcinoma",
+   "Cholangiocarcinoma (intrahepatic)",
+   "Cholangiocarcinoma (extrahepatic)",
+   "Hepatoblastoma (adult)",
+   "Gastroenteropancreatic neuroendocrine carcinoma"
+  ],
+  "SOLID — thoracic / breast": [
+   "Non-small cell lung cancer",
+   "Small-cell lung cancer",
+   "Breast cancer",
+   "Thymic carcinoma",
+   "Mesothelioma",
+   "Breast phyllodes tumour (malignant)",
+   "Thymoma",
+   "Tracheal carcinoma",
+   "Pleural malignancy (other)",
+   "Pulmonary carcinoid tumour"
+  ],
+  "SOLID — genitourinary": [
+   "Prostate cancer",
+   "Urothelial carcinoma",
+   "Renal cell carcinoma",
+   "Testicular germ-cell tumour",
+   "Penile squamous carcinoma",
+   "Upper tract urothelial carcinoma",
+   "Bladder small cell / neuroendocrine carcinoma",
+   "Adrenocortical carcinoma",
+   "Pheochromocytoma / paraganglioma",
+   "Urethral carcinoma",
+   "Primary testicular lymphoma"
+  ],
+  "SOLID — gynaecology": [
+   "Ovarian / fallopian / peritoneal cancer",
+   "Cervical cancer",
+   "Endometrial cancer",
+   "Vulvar cancer",
+   "Vaginal cancer",
+   "Gestational trophoblastic neoplasia",
+   "Uterine sarcoma",
+   "Ovarian germ cell tumour",
+   "Ovarian sex cord–stromal tumour",
+   "Primary peritoneal mesothelioma"
+  ],
+  "SOLID — head, neck, skin & other": [
+   "Head and neck squamous carcinoma",
+   "Thyroid carcinoma",
+   "Melanoma",
+   "Cutaneous squamous carcinoma",
+   "Soft tissue sarcoma",
+   "Osteosarcoma",
+   "Glioblastoma / high-grade glioma",
+   "Neuroendocrine tumour (well-differentiated)",
+   "Oropharyngeal squamous carcinoma (HPV-associated)",
+   "Nasopharyngeal carcinoma",
+   "Salivary gland carcinoma",
+   "Oral cavity squamous carcinoma",
+   "Laryngeal carcinoma",
+   "Hypopharyngeal carcinoma",
+   "Sinonasal carcinoma",
+   "Anaplastic thyroid carcinoma",
+   "Medullary thyroid carcinoma",
+   "Merkel cell carcinoma",
+   "Basal cell carcinoma (advanced)",
+   "Cutaneous T-cell lymphoma / mycosis fungoides",
+   "Ewing sarcoma (adult)",
+   "Chondrosarcoma",
+   "Gastrointestinal stromal sarcoma",
+   "Dermatofibrosarcoma protuberans",
+   "Desmoid-type fibromatosis",
+   "Primary CNS lymphoma",
+   "Meningioma (high grade)",
+   "Medulloblastoma (adult)",
+   "Low-grade glioma",
+   "Cancer of unknown primary (CUP)",
+   "Ocular / uveal melanoma",
+   "Retinoblastoma (adult/rare)"
+  ],
+  "HAEMATOLOGICAL": [
+   "Diffuse large B-cell lymphoma",
+   "Follicular lymphoma",
+   "Hodgkin lymphoma",
+   "Chronic lymphocytic leukaemia",
+   "Acute myeloid leukaemia",
+   "Acute lymphoblastic leukaemia",
+   "Chronic myeloid leukaemia",
+   "Multiple myeloma",
+   "Myelodysplastic neoplasm",
+   "Myeloproliferative neoplasm",
+   "Peripheral T-cell lymphoma",
+   "Mantle cell lymphoma",
+   "Marginal zone lymphoma",
+   "Burkitt lymphoma",
+   "Primary mediastinal B-cell lymphoma",
+   "Waldenström macroglobulinemia / LPL",
+   "Hairy cell leukaemia",
+   "T-cell acute lymphoblastic leukaemia",
+   "B-cell acute lymphoblastic leukaemia",
+   "Adult T-cell leukaemia/lymphoma",
+   "Plasma cell leukaemia",
+   "Systemic mastocytosis",
+   "Chronic myelomonocytic leukaemia",
+   "Essential thrombocythaemia",
+   "Polycythaemia vera",
+   "Primary myelofibrosis",
+   "Langerhans cell histiocytosis",
+   "Histiocytic / dendritic cell neoplasm"
+  ],
+  "OTHER / rare / unlisted": [
+   "Other / unlisted malignancy (specify diagnosis)"
+  ]
+ },
+ "reg": {
+  "Pancreatic ductal adenocarcinoma": {
+   "adj": [
+    "mFOLFIRINOX",
+    "Gemcitabine + capecitabine",
+    "Gemcitabine"
+   ],
+   "neo": [
+    "mFOLFIRINOX",
+    "Gemcitabine + nab-paclitaxel"
+   ],
+   "locally": [
+    "mFOLFIRINOX",
+    "Gemcitabine + nab-paclitaxel",
+    "FOLFIRINOX"
+   ],
+   "metastatic": [
+    "mFOLFIRINOX",
+    "FOLFIRINOX",
+    "NALIRIFOX",
+    "Gemcitabine + nab-paclitaxel",
+    "Gemcitabine"
+   ],
+   "relapse": [
+    "Liposomal irinotecan + 5-FU/LV",
+    "Gemcitabine + nab-paclitaxel",
+    "FOLFOX"
+   ]
+  },
+  "Colorectal cancer": {
+   "adj": [
+    "FOLFOX",
+    "CAPOX",
+    "Capecitabine"
+   ],
+   "metastatic": [
+    "FOLFOX + bevacizumab",
+    "FOLFIRI + bevacizumab",
+    "CAPOX",
+    "FOLFOXIRI + bevacizumab",
+    "Pembrolizumab (MSI-H/dMMR)",
+    "Cetuximab + FOLFIRI (RAS WT)"
+   ],
+   "relapse": [
+    "Trifluridine/tipiracil + bevacizumab",
+    "Regorafenib",
+    "Fruquintinib"
+   ]
+  },
+  "Rectal cancer": {
+   "neo": [
+    "FOLFOX",
+    "CAPOX",
+    "FOLFIRINOX"
+   ],
+   "adj": [
+    "FOLFOX",
+    "CAPOX"
+   ],
+   "metastatic": [
+    "FOLFOX",
+    "FOLFIRI",
+    "Pembrolizumab (MSI-H/dMMR)"
+   ],
+   "def": [
+    "Capecitabine with radiation"
+   ]
+  },
+  "Gastric / GEJ cancer": {
+   "adj": [
+    "CAPOX",
+    "FOLFOX"
+   ],
+   "neo": [
+    "FLOT"
+   ],
+   "metastatic": [
+    "FOLFOX + nivolumab",
+    "CAPOX + pembrolizumab",
+    "Trastuzumab + FOLFOX (HER2+)",
+    "FOLFOX"
+   ],
+   "relapse": [
+    "Paclitaxel + ramucirumab",
+    "Trastuzumab deruxtecan (HER2+)"
+   ]
+  },
+  "Esophageal cancer": {
+   "neo": [
+    "Carboplatin + paclitaxel with radiation",
+    "FLOT"
+   ],
+   "def": [
+    "Carboplatin + paclitaxel with radiation",
+    "Cisplatin + 5-FU with radiation"
+   ],
+   "metastatic": [
+    "FOLFOX + nivolumab",
+    "FOLFOX + pembrolizumab",
+    "Cisplatin + 5-FU"
+   ]
+  },
+  "Hepatocellular carcinoma": {
+   "metastatic": [
+    "Atezolizumab + bevacizumab",
+    "Durvalumab + tremelimumab",
+    "Lenvatinib",
+    "Sorafenib"
+   ],
+   "relapse": [
+    "Cabozantinib",
+    "Regorafenib"
+   ]
+  },
+  "Biliary tract cancer": {
+   "adj": [
+    "Capecitabine"
+   ],
+   "metastatic": [
+    "Gemcitabine + cisplatin + durvalumab",
+    "Gemcitabine + cisplatin + pembrolizumab",
+    "Gemcitabine + cisplatin"
+   ],
+   "relapse": [
+    "FOLFOX",
+    "Ivosidenib (IDH1-mutant)",
+    "Pemigatinib (FGFR2 fusion)"
+   ]
+  },
+  "Small bowel cancer": {
+   "adj": [
+    "FOLFOX",
+    "CAPOX"
+   ],
+   "metastatic": [
+    "FOLFOX",
+    "CAPOX",
+    "FOLFIRI"
+   ]
+  },
+  "Anal cancer": {
+   "def": [
+    "5-FU + mitomycin with radiation",
+    "Capecitabine + mitomycin with radiation"
+   ],
+   "metastatic": [
+    "Carboplatin + paclitaxel",
+    "Cisplatin + 5-FU"
+   ]
+  },
+  "Non-small cell lung cancer": {
+   "adj": [
+    "Cisplatin + pemetrexed (non-squamous)",
+    "Cisplatin + vinorelbine",
+    "Atezolizumab (selected PD-L1+)",
+    "Osimertinib (EGFR-mutant)"
+   ],
+   "neo": [
+    "Nivolumab + carboplatin + paclitaxel",
+    "Platinum doublet + pembrolizumab"
+   ],
+   "metastatic": [
+    "Carboplatin + pemetrexed + pembrolizumab",
+    "Carboplatin + paclitaxel + pembrolizumab",
+    "Osimertinib (EGFR-mutant)",
+    "Alectinib (ALK+)",
+    "Pembrolizumab (PD-L1 eligible)"
+   ],
+   "relapse": [
+    "Docetaxel + ramucirumab",
+    "Trastuzumab deruxtecan (HER2-mutant)"
+   ]
+  },
+  "Small-cell lung cancer": {
+   "def": [
+    "Cisplatin + etoposide with radiation",
+    "Carboplatin + etoposide with radiation"
+   ],
+   "metastatic": [
+    "Carboplatin + etoposide + atezolizumab",
+    "Carboplatin + etoposide + durvalumab"
+   ],
+   "relapse": [
+    "Lurbinectedin",
+    "Topotecan"
+   ]
+  },
+  "Breast cancer": {
+   "adj": [
+    "AC → paclitaxel",
+    "Docetaxel + cyclophosphamide",
+    "Paclitaxel + trastuzumab (HER2+)",
+    "TCHP (HER2+)",
+    "Capecitabine (selected residual TNBC)"
+   ],
+   "neo": [
+    "AC → paclitaxel",
+    "Carboplatin + paclitaxel + pembrolizumab (TNBC)",
+    "TCHP (HER2+)"
+   ],
+   "metastatic": [
+    "Paclitaxel",
+    "Capecitabine",
+    "Trastuzumab deruxtecan (HER2 eligible)",
+    "Sacituzumab govitecan (eligible)",
+    "Pembrolizumab + chemotherapy (PD-L1+ TNBC)",
+    "CDK4/6 inhibitor + endocrine therapy (HR+)"
+   ],
+   "relapse": [
+    "Eribulin",
+    "Trastuzumab emtansine (HER2+)"
+   ]
+  },
+  "Thymic carcinoma": {
+   "metastatic": [
+    "Carboplatin + paclitaxel",
+    "Cisplatin + doxorubicin + cyclophosphamide"
+   ],
+   "relapse": [
+    "Lenvatinib",
+    "Sunitinib"
+   ]
+  },
+  "Mesothelioma": {
+   "metastatic": [
+    "Nivolumab + ipilimumab",
+    "Pemetrexed + cisplatin",
+    "Pemetrexed + carboplatin"
+   ],
+   "relapse": [
+    "Gemcitabine",
+    "Vinorelbine"
+   ]
+  },
+  "Prostate cancer": {
+   "metastatic": [
+    "Docetaxel + ADT",
+    "Abiraterone + ADT",
+    "Enzalutamide + ADT",
+    "Cabazitaxel (mCRPC)",
+    "Olaparib (HRR-mutant eligible)"
+   ],
+   "relapse": [
+    "Cabazitaxel",
+    "Docetaxel"
+   ]
+  },
+  "Urothelial carcinoma": {
+   "neo": [
+    "Gemcitabine + cisplatin",
+    "Dose-dense MVAC"
+   ],
+   "adj": [
+    "Nivolumab (selected)",
+    "Gemcitabine + cisplatin"
+   ],
+   "metastatic": [
+    "Enfortumab vedotin + pembrolizumab",
+    "Gemcitabine + cisplatin",
+    "Gemcitabine + carboplatin",
+    "Avelumab maintenance"
+   ],
+   "relapse": [
+    "Enfortumab vedotin",
+    "Sacituzumab govitecan (local approval)"
+   ]
+  },
+  "Renal cell carcinoma": {
+   "metastatic": [
+    "Pembrolizumab + axitinib",
+    "Nivolumab + cabozantinib",
+    "Nivolumab + ipilimumab",
+    "Lenvatinib + pembrolizumab"
+   ],
+   "adj": [
+    "Pembrolizumab (selected clear cell)"
+   ],
+   "relapse": [
+    "Cabozantinib",
+    "Lenvatinib + everolimus"
+   ]
+  },
+  "Testicular germ-cell tumour": {
+   "adj": [
+    "Carboplatin (selected seminoma)",
+    "BEP (risk-adapted)"
+   ],
+   "metastatic": [
+    "BEP",
+    "EP",
+    "VIP"
+   ],
+   "relapse": [
+    "TIP",
+    "High-dose chemotherapy (specialist protocol)"
+   ]
+  },
+  "Ovarian / fallopian / peritoneal cancer": {
+   "neo": [
+    "Carboplatin + paclitaxel"
+   ],
+   "adj": [
+    "Carboplatin + paclitaxel"
+   ],
+   "metastatic": [
+    "Carboplatin + paclitaxel",
+    "Carboplatin + pegylated liposomal doxorubicin",
+    "Bevacizumab-containing regimen"
+   ],
+   "maint": [
+    "Olaparib (BRCA eligible)",
+    "Niraparib (eligible)"
+   ],
+   "relapse": [
+    "Pegylated liposomal doxorubicin",
+    "Gemcitabine + carboplatin"
+   ]
+  },
+  "Cervical cancer": {
+   "def": [
+    "Cisplatin with radiation"
+   ],
+   "metastatic": [
+    "Carboplatin + paclitaxel + pembrolizumab ± bevacizumab",
+    "Carboplatin + paclitaxel + bevacizumab"
+   ],
+   "relapse": [
+    "Tisotumab vedotin",
+    "Topotecan"
+   ]
+  },
+  "Endometrial cancer": {
+   "adj": [
+    "Carboplatin + paclitaxel"
+   ],
+   "metastatic": [
+    "Carboplatin + paclitaxel + pembrolizumab",
+    "Carboplatin + paclitaxel + dostarlimab"
+   ],
+   "relapse": [
+    "Lenvatinib + pembrolizumab (pMMR)",
+    "Dostarlimab (dMMR eligible)"
+   ]
+  },
+  "Vulvar cancer": {
+   "def": [
+    "Cisplatin with radiation"
+   ],
+   "metastatic": [
+    "Carboplatin + paclitaxel",
+    "Cisplatin + 5-FU"
+   ]
+  },
+  "Head and neck squamous carcinoma": {
+   "def": [
+    "Cisplatin with radiation"
+   ],
+   "neo": [
+    "TPF"
+   ],
+   "metastatic": [
+    "Pembrolizumab",
+    "Pembrolizumab + platinum + 5-FU",
+    "Cetuximab + platinum + 5-FU"
+   ],
+   "relapse": [
+    "Nivolumab",
+    "Docetaxel"
+   ]
+  },
+  "Thyroid carcinoma": {
+   "metastatic": [
+    "Lenvatinib (differentiated)",
+    "Sorafenib (differentiated)",
+    "Vandetanib (medullary)",
+    "Selpercatinib (RET altered)"
+   ],
+   "relapse": [
+    "Cabozantinib"
+   ]
+  },
+  "Melanoma": {
+   "adj": [
+    "Pembrolizumab",
+    "Nivolumab",
+    "Dabrafenib + trametinib (BRAF V600)"
+   ],
+   "metastatic": [
+    "Nivolumab + ipilimumab",
+    "Pembrolizumab",
+    "Nivolumab + relatlimab",
+    "Dabrafenib + trametinib (BRAF V600)"
+   ],
+   "relapse": [
+    "Ipilimumab"
+   ]
+  },
+  "Cutaneous squamous carcinoma": {
+   "metastatic": [
+    "Cemiplimab",
+    "Pembrolizumab"
+   ],
+   "relapse": [
+    "Cetuximab"
+   ]
+  },
+  "Soft tissue sarcoma": {
+   "adj": [
+    "Doxorubicin + ifosfamide (selected)"
+   ],
+   "metastatic": [
+    "Doxorubicin",
+    "Doxorubicin + ifosfamide",
+    "Gemcitabine + docetaxel"
+   ],
+   "relapse": [
+    "Pazopanib",
+    "Trabectedin",
+    "Eribulin (liposarcoma)"
+   ]
+  },
+  "Osteosarcoma": {
+   "neo": [
+    "MAP (methotrexate + doxorubicin + cisplatin)"
+   ],
+   "adj": [
+    "MAP (methotrexate + doxorubicin + cisplatin)"
+   ],
+   "relapse": [
+    "Ifosfamide + etoposide"
+   ]
+  },
+  "Glioblastoma / high-grade glioma": {
+   "def": [
+    "Temozolomide with radiation"
+   ],
+   "adj": [
+    "Temozolomide"
+   ],
+   "relapse": [
+    "Bevacizumab",
+    "Lomustine"
+   ]
+  },
+  "Neuroendocrine tumour (well-differentiated)": {
+   "metastatic": [
+    "Octreotide LAR",
+    "Lanreotide",
+    "Everolimus",
+    "Sunitinib (pancreatic NET)",
+    "CAPTEM"
+   ],
+   "relapse": [
+    "CAPTEM"
+   ]
+  },
+  "Diffuse large B-cell lymphoma": {
+   "def": [
+    "R-CHOP",
+    "Pola-R-CHP"
+   ],
+   "relapse": [
+    "R-GDP",
+    "R-ICE",
+    "Polatuzumab + bendamustine + rituximab",
+    "CAR-T referral (specialist)"
+   ]
+  },
+  "Follicular lymphoma": {
+   "def": [
+    "Bendamustine + rituximab",
+    "R-CHOP",
+    "Obinutuzumab + bendamustine"
+   ],
+   "relapse": [
+    "Lenalidomide + rituximab",
+    "Mosunetuzumab (eligible)"
+   ]
+  },
+  "Hodgkin lymphoma": {
+   "def": [
+    "ABVD",
+    "Brentuximab vedotin + AVD",
+    "Nivolumab + AVD (eligible)"
+   ],
+   "relapse": [
+    "ICE",
+    "Brentuximab vedotin",
+    "Pembrolizumab"
+   ]
+  },
+  "Chronic lymphocytic leukaemia": {
+   "def": [
+    "Acalabrutinib ± obinutuzumab",
+    "Venetoclax + obinutuzumab",
+    "Zanubrutinib"
+   ],
+   "relapse": [
+    "Venetoclax + rituximab",
+    "Pirtobrutinib (eligible)"
+   ]
+  },
+  "Acute myeloid leukaemia": {
+   "def": [
+    "7+3 (cytarabine + anthracycline)",
+    "Azacitidine + venetoclax",
+    "Decitabine + venetoclax"
+   ],
+   "relapse": [
+    "FLAG-IDA",
+    "Gilteritinib (FLT3+)"
+   ]
+  },
+  "Acute lymphoblastic leukaemia": {
+   "def": [
+    "Hyper-CVAD",
+    "Paediatric-inspired ALL protocol",
+    "Blinatumomab (protocol-specific)"
+   ],
+   "relapse": [
+    "Blinatumomab",
+    "Inotuzumab ozogamicin",
+    "CAR-T referral (eligible)"
+   ]
+  },
+  "Chronic myeloid leukaemia": {
+   "def": [
+    "Imatinib",
+    "Dasatinib",
+    "Nilotinib",
+    "Bosutinib"
+   ],
+   "relapse": [
+    "Asciminib (eligible)",
+    "Ponatinib (eligible)"
+   ]
+  },
+  "Multiple myeloma": {
+   "def": [
+    "Daratumumab + bortezomib + lenalidomide + dexamethasone",
+    "VRd",
+    "Daratumumab + lenalidomide + dexamethasone"
+   ],
+   "maint": [
+    "Lenalidomide"
+   ],
+   "relapse": [
+    "Daratumumab + pomalidomide + dexamethasone",
+    "Carfilzomib + dexamethasone",
+    "Teclistamab (eligible)"
+   ]
+  },
+  "Myelodysplastic neoplasm": {
+   "def": [
+    "Azacitidine",
+    "Decitabine",
+    "Lenalidomide (del5q)"
+   ],
+   "relapse": [
+    "Clinical trial / specialist protocol"
+   ]
+  },
+  "Myeloproliferative neoplasm": {
+   "def": [
+    "Hydroxyurea",
+    "Ruxolitinib",
+    "Pegylated interferon alfa"
+   ],
+   "relapse": [
+    "Fedratinib (myelofibrosis)"
+   ]
+  },
+  "Peripheral T-cell lymphoma": {
+   "def": [
+    "CHOP",
+    "CHOEP",
+    "Brentuximab vedotin + CHP (CD30+)"
+   ],
+   "relapse": [
+    "Gemcitabine-containing salvage",
+    "Pralatrexate (availability dependent)"
+   ]
+  },
+  "Thymoma": {
+   "metastatic": [
+    "CAP (cisplatin + doxorubicin + cyclophosphamide)",
+    "Carboplatin + paclitaxel"
+   ]
+  },
+  "Nasopharyngeal carcinoma": {
+   "def": [
+    "Cisplatin + radiation"
+   ],
+   "metastatic": [
+    "Gemcitabine + cisplatin",
+    "Gemcitabine + cisplatin + PD-1 inhibitor (protocol-specific)"
+   ]
+  },
+  "Salivary gland carcinoma": {
+   "metastatic": [
+    "Carboplatin + paclitaxel",
+    "Trastuzumab-based therapy (HER2 eligible)"
+   ]
+  },
+  "Oropharyngeal squamous carcinoma (HPV-associated)": {
+   "def": [
+    "Cisplatin with radiation"
+   ],
+   "metastatic": [
+    "Pembrolizumab + platinum + 5-FU",
+    "Pembrolizumab"
+   ]
+  },
+  "Ovarian germ cell tumour": {
+   "def": [
+    "BEP"
+   ],
+   "adj": [
+    "BEP"
+   ],
+   "metastatic": [
+    "BEP"
+   ],
+   "relapse": [
+    "TIP"
+   ]
+  },
+  "Gestational trophoblastic neoplasia": {
+   "def": [
+    "Methotrexate (low-risk; protocol-specific)",
+    "Actinomycin D (low-risk; protocol-specific)",
+    "EMA-CO (high-risk; protocol-specific)"
+   ],
+   "relapse": [
+    "EMA-EP (specialist protocol)"
+   ]
+  },
+  "Mantle cell lymphoma": {
+   "def": [
+    "Bendamustine + rituximab",
+    "R-CHOP (protocol-specific)"
+   ],
+   "relapse": [
+    "Acalabrutinib",
+    "Zanubrutinib"
+   ]
+  },
+  "Marginal zone lymphoma": {
+   "def": [
+    "Rituximab",
+    "Bendamustine + rituximab"
+   ],
+   "relapse": [
+    "Zanubrutinib (eligible)"
+   ]
+  },
+  "Burkitt lymphoma": {
+   "def": [
+    "DA-EPOCH-R (specialist protocol)",
+    "CODOX-M/IVAC (specialist protocol)"
+   ]
+  },
+  "Primary mediastinal B-cell lymphoma": {
+   "def": [
+    "DA-EPOCH-R",
+    "R-CHOP (protocol-specific)"
+   ]
+  },
+  "Waldenström macroglobulinemia / LPL": {
+   "def": [
+    "Bendamustine + rituximab",
+    "Zanubrutinib"
+   ],
+   "relapse": [
+    "Zanubrutinib"
+   ]
+  },
+  "Primary CNS lymphoma": {
+   "def": [
+    "High-dose methotrexate-based combination (specialist protocol)"
+   ]
+  },
+  "Gastrointestinal stromal tumour (GIST)": {
+   "adj": [
+    "Imatinib (mutation eligible)"
+   ],
+   "metastatic": [
+    "Imatinib (mutation eligible)"
+   ],
+   "relapse": [
+    "Sunitinib",
+    "Regorafenib"
+   ]
+  },
+  "Adrenocortical carcinoma": {
+   "metastatic": [
+    "EDP + mitotane (specialist protocol)",
+    "Mitotane"
+   ]
+  },
+  "Anaplastic thyroid carcinoma": {
+   "metastatic": [
+    "Dabrafenib + trametinib (BRAF V600E)"
+   ],
+   "locally": [
+    "Dabrafenib + trametinib (BRAF V600E)"
+   ]
+  },
+  "Medullary thyroid carcinoma": {
+   "metastatic": [
+    "Selpercatinib (RET eligible)",
+    "Vandetanib",
+    "Cabozantinib"
+   ]
+  },
+  "Penile squamous carcinoma": {
+   "neo": [
+    "TIP (specialist protocol)"
+   ],
+   "metastatic": [
+    "TIP",
+    "Cisplatin + 5-FU"
+   ]
+  },
+  "Upper tract urothelial carcinoma": {
+   "neo": [
+    "Gemcitabine + cisplatin"
+   ],
+   "adj": [
+    "Gemcitabine + platinum"
+   ],
+   "metastatic": [
+    "Enfortumab vedotin + pembrolizumab",
+    "Gemcitabine + cisplatin"
+   ]
+  },
+  "Merkel cell carcinoma": {
+   "metastatic": [
+    "Avelumab",
+    "Pembrolizumab"
+   ]
+  },
+  "Ocular / uveal melanoma": {
+   "metastatic": [
+    "Tebentafusp (HLA-A*02:01 eligible)"
+   ]
+  }
+ },
+ "st": {
+  "Diffuse large B-cell lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Follicular lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Hodgkin lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Peripheral T-cell lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Mantle cell lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Marginal zone lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Burkitt lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Primary mediastinal B-cell lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Primary testicular lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Primary CNS lymphoma": "Lugano / Ann Arbor (lymphoma)",
+  "Chronic lymphocytic leukaemia": "Rai / Binet (CLL)",
+  "Acute myeloid leukaemia": "ELN 2022 / MRD / disease status (AML)",
+  "Acute lymphoblastic leukaemia": "ALL risk / MRD / disease status",
+  "T-cell acute lymphoblastic leukaemia": "ALL risk / MRD / disease status",
+  "B-cell acute lymphoblastic leukaemia": "ALL risk / MRD / disease status",
+  "Chronic myeloid leukaemia": "CML disease phase / molecular response",
+  "Multiple myeloma": "R-ISS / R2-ISS (myeloma)",
+  "Plasma cell leukaemia": "R-ISS / R2-ISS (myeloma)",
+  "Myelodysplastic neoplasm": "IPSS-R / IPSS-M (MDS)",
+  "Myeloproliferative neoplasm": "MIPSS70 / DIPSS / subtype risk (MPN)",
+  "Primary myelofibrosis": "MIPSS70 / DIPSS / subtype risk (MPN)",
+  "Essential thrombocythaemia": "MIPSS70 / DIPSS / subtype risk (MPN)",
+  "Polycythaemia vera": "MIPSS70 / DIPSS / subtype risk (MPN)",
+  "Hepatocellular carcinoma": "BCLC / liver function (HCC)",
+  "Ovarian / fallopian / peritoneal cancer": "FIGO (gynaecological)",
+  "Cervical cancer": "FIGO (gynaecological)",
+  "Endometrial cancer": "FIGO (gynaecological)",
+  "Vulvar cancer": "FIGO (gynaecological)",
+  "Vaginal cancer": "FIGO (gynaecological)",
+  "Uterine sarcoma": "FIGO (gynaecological)",
+  "Ovarian germ cell tumour": "FIGO (gynaecological)",
+  "Ovarian sex cord–stromal tumour": "FIGO (gynaecological)",
+  "Gestational trophoblastic neoplasia": "FIGO / WHO risk score (GTN)",
+  "Prostate cancer": "AJCC / prognostic grade group + PSA (prostate)",
+  "Breast cancer": "AJCC prognostic staging + receptor/grade (breast)",
+  "Small-cell lung cancer": "Limited / extensive (SCLC)",
+  "Bladder small cell / neuroendocrine carcinoma": "Limited / extensive (SCLC)",
+  "Glioblastoma / high-grade glioma": "WHO CNS tumour classification / grade",
+  "Low-grade glioma": "WHO CNS tumour classification / grade",
+  "Meningioma (high grade)": "WHO CNS tumour classification / grade",
+  "Medulloblastoma (adult)": "WHO CNS tumour classification / grade",
+  "Gastrointestinal stromal tumour (GIST)": "GIST stage/risk (size, mitoses, site)",
+  "Neuroendocrine tumour (well-differentiated)": "ENETS / AJCC + WHO grade (neuroendocrine)",
+  "Pancreatic neuroendocrine tumour": "ENETS / AJCC + WHO grade (neuroendocrine)",
+  "Pancreatic neuroendocrine carcinoma (poorly differentiated)": "ENETS / AJCC + WHO grade (neuroendocrine)",
+  "Pulmonary carcinoid tumour": "ENETS / AJCC + WHO grade (neuroendocrine)",
+  "Gastroenteropancreatic neuroendocrine carcinoma": "ENETS / AJCC + WHO grade (neuroendocrine)",
+  "Soft tissue sarcoma": "AJCC + grade/site (sarcoma)",
+  "Osteosarcoma": "AJCC + grade/site (sarcoma)",
+  "Chondrosarcoma": "AJCC + grade/site (sarcoma)",
+  "Ewing sarcoma (adult)": "AJCC + grade/site (sarcoma)",
+  "Gastrointestinal stromal sarcoma": "AJCC + grade/site (sarcoma)",
+  "Testicular germ-cell tumour": "IGCCCG / AJCC (germ cell)",
+  "Cutaneous T-cell lymphoma / mycosis fungoides": "TNMB / stage (cutaneous T-cell lymphoma)",
+  "Waldenström macroglobulinemia / LPL": "ISSWM / disease status",
+  "Chronic myelomonocytic leukaemia": "CMML risk (CPSS / CPSS-Mol)",
+  "Hairy cell leukaemia": "Risk / disease status (haematological)",
+  "Adult T-cell leukaemia/lymphoma": "Risk / disease status (haematological)",
+  "Systemic mastocytosis": "Risk / disease status (haematological)",
+  "Langerhans cell histiocytosis": "Risk / disease status (haematological)",
+  "Histiocytic / dendritic cell neoplasm": "Risk / disease status (haematological)",
+  "Desmoid-type fibromatosis": "No universal anatomic stage / disease extent",
+  "Cancer of unknown primary (CUP)": "No universal anatomic stage / disease extent",
+  "Retinoblastoma (adult/rare)": "No universal anatomic stage / disease extent"
+ }
+}

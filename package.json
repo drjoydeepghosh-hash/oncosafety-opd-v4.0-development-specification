@@ -1,0 +1,37 @@
+{
+  "name": "oncosafety-opd",
+  "version": "4.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Oncology treatment-toxicity decision support for clinicians. Local-first and offline.",
+  "scripts": {
+    "data": "node tools/build-data.mjs",
+    "dev": "npm run data && vite",
+    "typecheck": "npm run data && tsc --noEmit",
+    "build": "npm run data && tsc --noEmit && vite build && node tools/make-sw.mjs",
+    "build:single": "npm run data && vite build --mode single && node tools/finish-single.mjs",
+    "preview": "vite preview --port 4173 --strictPort",
+    "test:unit": "npm run data && vitest run",
+    "test:e2e": "playwright test",
+    "test:baseline": "playwright test -c playwright.baseline.config.ts",
+    "test": "npm run test:unit && npm run test:e2e"
+  },
+  "dependencies": {
+    "docx": "^9.22.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.63.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "fast-xml-parser": "^5.12.2",
+    "jszip": "^3.10.2",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vite-plugin-singlefile": "^2.3.4",
+    "vitest": "^5.1.2"
+  }
+}

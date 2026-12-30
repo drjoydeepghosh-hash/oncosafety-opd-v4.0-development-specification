@@ -1,0 +1,64 @@
+# id|clinician label|patient wording|patient self-care advice|urgent symptom (blank if none)|what to monitor
+fatigue|Fatigue|Tiredness|Rest when you need to, and keep up gentle activity such as short walks.||Performance status, Hb, thyroid function where relevant
+nausea|Nausea / vomiting|Nausea or vomiting|Take anti-sickness medicines as prescribed. Eat small, frequent meals.|Vomiting that stops you keeping fluids or medicines down|Antiemetic control, hydration, electrolytes
+diarrhoea|Diarrhoea|Loose motions (diarrhoea)|Drink plenty of fluids. Ask your team which medicine to use for loose motions.|Severe or persistent diarrhoea, or diarrhoea with fever or blood|Stool frequency, hydration, renal function, electrolytes
+constipation|Constipation|Constipation|Drink enough fluids and eat fibre if you can. Ask for a laxative if needed.|Severe tummy pain with no bowel movement|Bowel habit; ileus symptoms
+mucositis|Mucositis / stomatitis|Sore mouth or mouth ulcers|Use a soft toothbrush and a plain, alcohol-free mouth rinse.|Mouth sores that stop you eating or drinking|Oral examination, oral intake
+appetite|Decreased appetite / weight loss|Poor appetite or weight loss|Eat small, energy-rich meals. Tell your team if you are losing weight.||Weight each cycle
+neutropenia|Neutropenia|Low white blood cells, which raises the risk of infection|Wash hands often. Avoid people who are unwell. Keep a thermometer at home.|Fever of 38°C (100.4°F) or higher, or shivering|CBC with differential before each cycle
+febrile_neutropenia|Febrile neutropenia|Serious infection when blood counts are low|Do not take paracetamol to hide a fever before speaking to your team.|Fever of 38°C (100.4°F) or higher, or shivering|Temperature; ANC; reassess G-CSF prophylaxis each cycle
+infection|Infection|Infections|Tell your team early about cough, burning urine, skin redness or fever.|Fever of 38°C (100.4°F) or higher, or shivering|Infection symptoms; vaccination and prophylaxis review
+anaemia|Anaemia|Low red blood cells (anaemia), causing tiredness or breathlessness|Tell your team if you feel dizzy or unusually breathless.|Severe breathlessness, chest pain or fainting|Hb before each cycle
+thrombocytopenia|Thrombocytopenia|Low platelets, causing easy bruising or bleeding|Avoid injury. Do not take aspirin or painkillers such as ibuprofen unless your doctor agrees.|Bleeding that does not stop, black stools or blood in urine|Platelets before each cycle
+alopecia|Alopecia|Hair loss (usually grows back)|You may wish to arrange a scarf, cap or wig early.||
+neuropathy|Peripheral neuropathy|Numbness, tingling or pain in hands and feet|Tell your team if it becomes hard to button clothes, walk or hold things.|New weakness or falls|Neuropathy grade and functional impact each cycle
+cold_neuropathy|Acute cold-induced dysaesthesia (oxaliplatin)|Tingling or throat discomfort triggered by cold|Avoid cold drinks and cold air for several days after each treatment. Wear gloves.|Difficulty breathing or swallowing|Cold sensitivity duration; cumulative oxaliplatin dose
+hfs|Hand–foot syndrome (palmar–plantar erythrodysaesthesia)|Redness, soreness or peeling of palms and soles|Use moisturiser often. Avoid tight shoes and hot water.|Blistering or pain that limits walking or hand use|Palms and soles each visit
+rash|Rash / skin reaction|Skin rash or itching|Use moisturiser and sun protection.|Widespread rash, blisters, or sores in the mouth or eyes|Skin examination each visit
+infusion|Infusion / hypersensitivity reaction|Reaction during or soon after the drip or injection|Tell the nurse at once if you feel itchy, flushed, breathless or unwell during the drip.|Swelling of the face, wheeze or difficulty breathing|Observation during infusion; previous reactions
+hypertension|Hypertension|High blood pressure|Check blood pressure at home if advised and keep a record.|Severe headache, visual change or confusion|Blood pressure before each dose and at home
+proteinuria|Proteinuria|Protein in the urine|||Urine protein before doses
+bleeding|Haemorrhage|Bleeding|Tell your team about nose bleeds, gum bleeding or bruising.|Bleeding that does not stop, black stools, or vomiting blood|Bleeding history, anticoagulant / antiplatelet use
+vte|Arterial / venous thromboembolism|Blood clots|Keep moving as much as you can and drink enough fluids.|Swelling or pain in one leg, sudden chest pain or sudden breathlessness|Leg swelling, breathlessness, cardiovascular risk
+perforation|GI perforation / fistula / impaired wound healing|Tear in the bowel or slow wound healing (rare)|Tell your team about any planned surgery or dental work.|Sudden severe tummy pain|Recent surgery, wounds, abdominal symptoms
+nephrotoxicity|Nephrotoxicity|Kidney problems|Drink plenty of fluids unless told not to. Avoid ibuprofen-type painkillers.|Passing very little urine|Creatinine, electrolytes before each cycle
+electrolytes|Electrolyte disturbance (Mg / K / Na / Ca)|Changes in body salts|Tell your team about cramps, marked weakness or palpitations.|Confusion, fits or severe weakness|Mg, K, Na, Ca before each cycle
+ototoxicity|Ototoxicity|Hearing loss or ringing in the ears|Tell your team about any change in hearing.||Hearing symptoms; audiometry if indicated
+cardiac|Cardiomyopathy / heart failure|Weakening of the heart|Tell your team about swelling of the legs or breathlessness when lying flat.|Chest pain, fast heartbeat or new breathlessness|Cardiac symptoms; LVEF at baseline and as indicated
+coronary|Coronary vasospasm / ischaemia|Chest pain from the heart blood vessels (uncommon)|Stop the medicine and seek help if you get chest pain.|Chest pain|Chest pain, ECG if symptomatic
+arrhythmia|Arrhythmia / QT prolongation / bradycardia|Irregular heartbeat|Tell your team about all other medicines you take.|Fainting or palpitations|ECG, electrolytes, interacting medicines
+hepatotoxicity|Hepatotoxicity|Liver inflammation shown on blood tests|Avoid alcohol and tell your team about any herbal medicines.|Yellow eyes or skin, or dark urine|AST, ALT, bilirubin before each cycle
+ild|Interstitial lung disease / pneumonitis|Lung inflammation|Report any new cough or breathlessness early, even if mild.|New or worsening breathlessness, or a new dry cough|New cough, dyspnoea, SpO₂; prompt CT if suspected
+colitis|Immune-mediated colitis|Bowel inflammation caused by immunotherapy|Do not treat loose motions yourself for long. Call your team early.|Diarrhoea, blood in stools or severe tummy pain|Stool frequency, blood or mucus in stool
+imm_hepatitis|Immune-mediated hepatitis|Liver inflammation caused by immunotherapy|Attend all blood tests.|Yellow eyes or skin, or dark urine|LFTs before each dose
+endocrine|Immune-mediated endocrinopathy (thyroid, adrenal, pituitary, diabetes)|Hormone gland problems (thyroid, adrenal or diabetes)|Tell your team about marked tiredness, thirst, weight change or dizziness.|Severe weakness, confusion, extreme thirst or fainting|TSH / free T4, glucose, cortisol if symptomatic
+imm_skin|Immune-mediated skin reaction|Skin rash or itching caused by immunotherapy|Use moisturiser and sun protection. Report rashes early.|Widespread rash, blisters, or sores in the mouth or eyes|Skin examination each visit
+imm_other|Other immune-mediated events (myocarditis, nephritis, neurological, arthritis)|Inflammation of the heart, kidneys, nerves or joints (uncommon)|Side effects can start months after treatment, even after it stops.|Chest pain, new muscle weakness, drooping eyelids or double vision|Creatinine; troponin / CK and ECG if symptomatic
+arthralgia|Arthralgia / myalgia|Joint or muscle aches|Ask which painkiller is safe for you.||Pain, function
+oedema|Oedema / fluid retention|Swelling of the legs or fluid build-up|Tell your team about rapid weight gain or swelling.|New breathlessness|Weight, oedema, effusions
+hotflush|Hot flushes / hormonal effects|Hot flushes and hormone-related changes|Light layers of clothing and regular exercise can help.||Menopausal / androgen-deprivation symptoms
+bone|Bone loss / fracture|Bone thinning|Weight-bearing exercise and adequate calcium and vitamin D may help. Ask your team.|Sudden severe bone or back pain|Bone density, falls risk
+ocular|Ocular toxicity|Dry, sore eyes or blurred vision|Avoid contact lenses if your eyes are sore. Use eye drops as advised.|Sudden change in vision or painful red eye|Eye symptoms; ophthalmology review as per label
+hyperglycaemia|Hyperglycaemia|High blood sugar|If you have diabetes, check your sugar more often.|Extreme thirst, passing a lot of urine or drowsiness|Glucose / HbA1c
+hyperlipidaemia|Hyperlipidaemia|High cholesterol or fats in the blood|||Fasting lipids
+cystitis|Haemorrhagic cystitis|Bladder irritation or blood in the urine|Drink plenty of fluids and pass urine often.|Blood in the urine|Urinalysis, hydration, mesna as per protocol
+neurotoxicity|CNS neurotoxicity / encephalopathy|Confusion or drowsiness|Family should watch for confusion or unusual sleepiness.|Confusion, unusual drowsiness or fits|Mental status, renal function, albumin
+pulmonary|Pulmonary fibrosis (cumulative)|Lung scarring|Tell any anaesthetist that you have had this medicine. Do not smoke.|New cough or breathlessness|Dyspnoea, SpO₂, lung function as per protocol
+tls|Tumour lysis syndrome|Rapid breakdown of cancer cells affecting blood salts and kidneys|Drink fluids as advised and take preventive medicines as prescribed.|Passing very little urine, fits or an irregular heartbeat|K, phosphate, Ca, uric acid, creatinine
+hbv|Hepatitis B reactivation|Flare of old hepatitis B infection|Tell your team if you have ever had hepatitis B.|Yellow eyes or skin, or dark urine|HBsAg, anti-HBc before treatment
+crs|Cytokine release syndrome|Fever and low blood pressure caused by immune activation|Stay near your hospital for the period you are told.|Fever, dizziness or difficulty breathing|Temperature, BP, SpO₂ during step-up / observation period
+icans|Immune effector-cell neurotoxicity (ICANS)|Confusion, trouble speaking or shaking|Do not drive for the period you are told. A family member should stay with you.|Confusion, difficulty speaking or fits|Neurological assessment (ICE)
+differentiation|Differentiation syndrome|Breathlessness, swelling or fever caused by the medicine acting on leukaemia cells|Report rapid weight gain or breathlessness at once.|New breathlessness, fever or rapid swelling|Weight, SpO₂, WBC, creatinine
+opportunistic|Opportunistic infection (PJP, zoster, CMV)|Unusual infections such as shingles|Take preventive medicines as prescribed.|Painful blistering rash, fever or new breathlessness|Prophylaxis, lymphocyte count
+steroid|Corticosteroid effects|Raised sugar, poor sleep or mood change from steroid tablets|Take steroid tablets in the morning with food.|Severe mood change, or black stools|Glucose, mood, BP, infection
+secondary|Secondary malignancy / marrow neoplasm|Small long-term risk of another blood disorder|Keep your long-term follow-up visits.||CBC during follow-up
+vod|Hepatic sinusoidal obstruction syndrome|Serious liver blood-vessel problem (uncommon)|Report sudden weight gain or a swollen tummy.|Yellow eyes, swollen tummy or rapid weight gain|Weight, bilirubin, abdominal girth
+hypothyroid|Hypothyroidism|Underactive thyroid|Tell your team about marked tiredness or feeling cold.||TSH
+hyperphosphataemia|Hyperphosphataemia|High phosphate in the blood|Your team may advise a low-phosphate diet.||Phosphate
+tumour_flare|Fluid / capillary leak|Fluid leaking into tissues|Report swelling or dizziness.|Dizziness, swelling or breathlessness|BP, weight, albumin
+injection|Injection-site reaction|Soreness where the injection is given|Rotate injection sites as advised.||Injection sites
+pyrexia|Drug-related pyrexia|Fever caused by the medicine|Report every fever. It must not be assumed to be from the medicine.|Fever of 38°C (100.4°F) or higher, or shivering|Temperature; exclude infection
+gallstones|Gallstones|Gallstones|Tell your team about pain in the upper right side of the tummy.|Severe upper tummy pain with fever|Biliary symptoms
+adrenal|Adrenal insufficiency|Low steroid hormone levels|Never miss replacement steroid tablets.|Severe weakness, vomiting or fainting|Steroid replacement, BP, Na, K
+thickening|Second skin cancers / hyperkeratosis|Skin thickening or new skin growths|Show your team any new skin lump.||Skin examination
+radiation|Radiation-related local effects|Soreness or redness in the area treated with radiotherapy|Follow the radiotherapy team's skin and mouth care advice.|Being unable to swallow fluids|Weekly on-treatment review

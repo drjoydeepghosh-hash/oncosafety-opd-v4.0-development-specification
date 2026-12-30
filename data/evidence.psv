@@ -1,0 +1,166 @@
+# id|PMID|regimen ids ;|match (exact / related)|match note|population|rates: TYPE:label=value[/comparator arm value] ;  TYPE codes are defined in build-data.mjs
+ev_prodige4|21561347|folfirinox|exact||Metastatic pancreatic cancer, first line|G34:Febrile neutropenia=5.4%
+ev_prodige4_m|21561347|mfolfirinox|related|Full-dose FOLFIRINOX. mFOLFIRINOX uses lower irinotecan and no 5-FU bolus, so this rate is not equivalent.|Metastatic pancreatic cancer, first line|G34:Febrile neutropenia=5.4%
+ev_prodige24|30575490|mfolfirinox|exact|Adjuvant mFOLFIRINOX after resection; not metastatic disease.|Resected pancreatic cancer, adjuvant|AN34:Any adverse event=75.9%/52.9% with gemcitabine
+ev_mpact|24131140|gemnabp|exact||Metastatic pancreatic cancer, first line|G3:Neutropenia=38%;G3:Fatigue=17%;G3:Neuropathy=17%;NS:Febrile neutropenia=3%
+ev_mpact_gem|24131140|gem|exact|Gemcitabine control arm.|Metastatic pancreatic cancer, first line|G3:Neutropenia=27%;G3:Fatigue=7%;G3:Neuropathy=1%;NS:Febrile neutropenia=1%
+ev_napoli3|37708904|nalirifox|exact||Metastatic pancreatic cancer, first line|TE3:Any adverse event=87%/86% with nab-paclitaxel + gemcitabine;TD:Treatment-related death=2%/2%
+ev_napoli3_gn|37708904|gemnabp|exact|Control arm of NAPOLI 3.|Metastatic pancreatic cancer, first line|TE3:Any adverse event=86%;TD:Treatment-related death=2%
+ev_napoli1|26615328|nal5fu|exact||Metastatic pancreatic cancer after gemcitabine-based therapy|G34:Neutropenia=27%;G34:Diarrhoea=13%;G34:Vomiting=11%;G34:Fatigue=14%
+ev_espac4|28129987|gemcape|exact|Abstract gives patient counts, not percentages.|Resected pancreatic cancer, adjuvant|AN34:Any adverse event (patients)=226 of 359/196 of 366 with gemcitabine
+ev_topaz|38319896|gemcis_durva|exact||Advanced biliary tract cancer, first line|AN34:Any adverse event=75.7%/77.8% with placebo + GemCis
+ev_topaz_gc|38319896|gemcis_btc|exact|Placebo + GemCis arm.|Advanced biliary tract cancer, first line|AN34:Any adverse event=77.8%
+ev_kn966|37075781|gemcis_pembro|exact||Advanced biliary tract cancer, first line|AE34:Any adverse event (maximum grade)=79%/75% with placebo + GemCis;TR34:Any treatment-related adverse event (maximum grade)=70%/69%;TD:Treatment-related death=2%/1%
+ev_abc06|33798493|folfox|exact|Second-line biliary population only.|Advanced biliary tract cancer, second line|AN35:Any adverse event=69%/52% with symptom control alone;GR35:Neutropenia (FOLFOX-related)=12%;GR35:Fatigue (FOLFOX-related)=11%;GR35:Infection (FOLFOX-related)=10%
+ev_bilcap|30922733|cape|exact|Adjuvant biliary dose (1250 mg/m² twice daily).|Resected biliary tract cancer, adjuvant|AN3o:Any toxicity, at least one grade 3=44%;G3o:Hand–foot syndrome=20%;G3o:Diarrhoea=8%;G3o:Fatigue=8%;SAE:Serious adverse event=21%
+ev_flot23|27776843|flot|exact||Resectable gastric / GEJ adenocarcinoma, perioperative (phase 2)|G34:Neutropenia=52%;G34:Leucopenia=28%;G34:Nausea=9%
+ev_flot4|30982686|flot|exact||Resectable gastric / GEJ adenocarcinoma, perioperative (phase 3)|RSAE:Related serious adverse event=27%/27% with ECF/ECX;OTH:Hospitalisation for toxicity=25%;TD:Toxic death=<1%
+ev_mosaic|15175436|folfox|related|FOLFOX4 schedule, not mFOLFOX6.|Resected stage II–III colon cancer, adjuvant|NS:Febrile neutropenia=1.8%;G3o:Sensory neuropathy during treatment=12.4%;G3o:Sensory neuropathy at 1 year=1.1%
+ev_tribe2|32164906|folfoxiri_bev|exact||Metastatic colorectal cancer, first line|AE34s:Diarrhoea=17%/5% with mFOLFOX6 + bevacizumab;AE34s:Neutropenia=50%/21%;AE34s:Hypertension=7%/10%;SAE:Serious adverse event=25%/17%
+ev_tribe2_c|32164906|folfox_bev|exact|Control arm of TRIBE2.|Metastatic colorectal cancer, first line|AE34s:Diarrhoea=5%;AE34s:Neutropenia=21%;AE34s:Hypertension=10%;SAE:Serious adverse event=17%
+ev_classic|22226517|capox|exact|Adjuvant gastric population.|Gastric cancer after D2 gastrectomy, adjuvant|AN34:Any adverse event=56%/6% with surgery only
+ev_xeloxa|17194911|capox|exact||Resected stage III colon cancer, adjuvant|TD:Treatment-related death within 28 days of last dose=0.6%
+ev_cm649|34102137|folfox_nivo;capox_nivo|exact|Trial pooled FOLFOX and CAPOX backbones.|Advanced gastric, GEJ or oesophageal adenocarcinoma, first line|TR34:Any treatment-related adverse event=59%/44% with chemotherapy alone;TD:Treatment-related death=2%/1%
+ev_cm649_c|34102137|folfox;capox|exact|Chemotherapy-alone arm; FOLFOX and CAPOX pooled.|Advanced gastric, GEJ or oesophageal adenocarcinoma, first line|TR34:Any treatment-related adverse event=44%;TD:Treatment-related death=1%
+ev_kn590|34454674|cf_pembro_eso|exact||Advanced oesophageal / Siewert 1 GEJ cancer, first line|TR3:Any treatment-related adverse event=72%/68% with placebo + chemotherapy
+ev_kn590_c|34454674|cf|exact|Placebo + cisplatin–5-FU arm.|Advanced oesophageal / Siewert 1 GEJ cancer, first line|TR3:Any treatment-related adverse event=68%
+ev_kn177|33264544|pembro_msi|exact||MSI-H / dMMR metastatic colorectal cancer, first line|TR3:Any treatment-related adverse event=22%/66% with chemotherapy
+ev_toga|20728210|cf_tras|exact||HER2-positive advanced gastric / GEJ cancer, first line|AN34:Any adverse event=68%/68% with chemotherapy alone;NS:Cardiac adverse event=6%/6%
+ev_cross|22646630|cross|exact||Resectable oesophageal / GEJ cancer, neoadjuvant chemoradiotherapy|MAJ:Leucopenia=6%;MAJ:Neutropenia=2%;MAJ:Anorexia=5%;MAJ:Fatigue=3%
+ev_recourse|25970050|tas|exact||Refractory metastatic colorectal cancer|CSIG:Neutropenia=38%;CSIG:Leucopenia=21%;NS:Febrile neutropenia=4%
+ev_interaact|32530769|cp_anal|exact||Advanced anal squamous cell carcinoma, first line|SAE:Serious adverse event=36%/62% with cisplatin + 5-FU
+ev_interaact_c|32530769|cf|related|Control arm in anal cancer; schedule differs from oesophageal protocols.|Advanced anal squamous cell carcinoma, first line|SAE:Serious adverse event=62%
+ev_act2|23578724|mmc_5fu_rt|exact||Anal squamous cell carcinoma, chemoradiotherapy|AN34:Any toxicity=71%/72% with cisplatin + 5-FU + RT
+ev_imbrave|32402160|atezo_bev|exact||Unresectable hepatocellular carcinoma, first line|AN34:Any adverse event=56.5%/55.1% with sorafenib;G34:Hypertension=15.2%
+ev_imbrave_s|32402160|soraf|exact|Sorafenib control arm.|Unresectable hepatocellular carcinoma, first line|AN34:Any adverse event=55.1%
+ev_himalaya|38319892|stride|exact||Unresectable hepatocellular carcinoma, first line|TE34:Any adverse event=50.5%/52.4% with sorafenib
+ev_reflect|29433850|lenva_hcc|exact||Unresectable hepatocellular carcinoma, first line|ANY:Hypertension=42%;ANY:Diarrhoea=39%;ANY:Decreased appetite=34%;ANY:Decreased weight=31%
+ev_reflect_s|29433850|soraf|exact|Sorafenib control arm.|Unresectable hepatocellular carcinoma, first line|ANY:Palmar–plantar erythrodysaesthesia=52%;ANY:Diarrhoea=46%;ANY:Hypertension=30%;ANY:Decreased appetite=27%
+ev_celestial|29972759|cabo|related|Hepatocellular carcinoma only. Do not read across to other cancers.|Previously treated advanced hepatocellular carcinoma|AN34:Any adverse event=68%/36% with placebo;HG:Palmar–plantar erythrodysaesthesia=17%;HG:Hypertension=16%;HG:Fatigue=10%;HG:Diarrhoea=10%
+ev_cosmic311|34237250|cabo|related|Differentiated thyroid cancer only.|Radioiodine-refractory differentiated thyroid cancer, after VEGFR therapy|AN34:Any adverse event=57%/26% with placebo;G34:Palmar–plantar erythrodysaesthesia=10%;G34:Hypertension=9%;G34:Fatigue=8%
+ev_resorce|27932229|rego|exact|Hepatocellular carcinoma population.|Hepatocellular carcinoma progressing on sorafenib|TE34s:Hypertension=15%;TE34s:Hand–foot skin reaction=13%;TE34s:Fatigue=9%;TE34s:Diarrhoea=3%
+ev_correct|23177514|rego|exact|Colorectal population.|Refractory metastatic colorectal cancer|TR3s:Hand–foot skin reaction=17%;TR3s:Fatigue=10%;TR3s:Diarrhoea=7%;TR3s:Hypertension=7%
+ev_fresco2|37331369|fruq|exact||Refractory metastatic colorectal cancer|AN3:Any adverse event=63%/50% with placebo;G3:Hypertension=14%;G3:Asthenia=8%;G3:Hand–foot syndrome=6%
+ev_rainbow|25240821|pac_ram|exact||Previously treated advanced gastric / GEJ adenocarcinoma|G3:Neutropenia=41%/19% with paclitaxel alone;G3:Leucopenia=17%/7%;G3:Hypertension=14%/2%;G3:Fatigue=12%/5%;G3:Febrile neutropenia=3%/2%
+ev_dg01|32469182|tdxd_gastric|exact||HER2-positive gastric / GEJ cancer after ≥2 therapies|G3:Decreased neutrophil count=51%;G3:Anaemia=38%;G3:Decreased white-cell count=21%
+ev_dg04|40454632|tdxd_gastric|exact||HER2-positive gastric / GEJ cancer, second line|TR3:Any drug-related adverse event=50.0%/54.1% with ramucirumab + paclitaxel;ANY:Drug-related ILD / pneumonitis (adjudicated)=13.9%/1.3%
+ev_radiant4|26703889|evero|exact|Lung and GI NET population.|Advanced non-functional lung or GI neuroendocrine tumours|TR34s:Stomatitis=9%;TR34s:Diarrhoea=7%;TR34s:Infection=7%;TR34s:Anaemia=4%;TR34s:Fatigue=3%;TR34s:Hyperglycaemia=3%
+ev_clarinet|25014687|lanreo|exact||Non-functioning grade 1–2 GEP-NET|TRANY:Diarrhoea=26%/9% with placebo
+ev_e1199|18420499|ac_t|exact|Rate is for neuropathy only, during the weekly paclitaxel phase.|Early breast cancer, adjuvant after AC|G24:Neuropathy=27%/20% with 3-weekly paclitaxel
+ev_apt|25564897|pac_tras|exact||Small node-negative HER2-positive breast cancer, adjuvant|G3o:Neuropathy=3.2%;NS:Symptomatic congestive heart failure=0.5%
+ev_ddac_peg|30235921|ddac|related|Small study (n = 63) with pegteograstim support. Interpret with caution.|Early breast cancer, dose-dense AC with G-CSF|NS:Febrile neutropenia=1.6%;AN34:Any adverse event=7.9%
+ev_tc_meta|26337685|tc_breast|exact|Meta-analysis. Pooled febrile neutropenia rate has wide uncertainty (95% CI 6.9–55.2%). Risk was lower with primary G-CSF and higher at age ≥65.|Early breast cancer|NS:Febrile neutropenia (pooled mean)=23.2%
+ev_db03|35320644|tdxd_breast|exact||HER2-positive metastatic breast cancer after trastuzumab + taxane|TR34:Any drug-related adverse event=45.1%/39.8% with T-DM1;ANY:Drug-related ILD / pneumonitis (adjudicated)=10.5%/1.9%
+ev_db03_tdm1|35320644|tdm1|exact|Control arm of DESTINY-Breast03.|HER2-positive metastatic breast cancer after trastuzumab + taxane|TR34:Any drug-related adverse event=39.8%;ANY:Drug-related ILD / pneumonitis (adjudicated)=1.9%
+ev_db04|35665782|tdxd_breast|exact|HER2-low population.|HER2-low metastatic breast cancer, previously treated|AN3:Any adverse event=52.6%/67.4% with chemotherapy;ANY:Drug-related ILD / pneumonitis (adjudicated)=12.1%;G5:Drug-related ILD / pneumonitis, fatal=0.8%
+ev_ascent|33882206|sg|exact|Triple-negative breast population. Not equivalent for urothelial cancer.|Metastatic TNBC, relapsed or refractory|TR3s:Neutropenia=51%/33% with chemotherapy;TR3s:Leucopenia=10%/5%;TR3s:Diarrhoea=10%/<1%;TR3s:Anaemia=8%/5%;TR3s:Febrile neutropenia=6%/2%
+ev_emilia|23020162|tdm1|exact||HER2-positive advanced breast cancer after trastuzumab + taxane|AN34:Any adverse event=41%/57% with lapatinib + capecitabine
+ev_kn522|32101663|kn522|exact||Stage II–III TNBC, neoadjuvant|TR3:Any treatment-related adverse event=78.0%/73.0% with placebo + chemotherapy;TD:Treatment-related death=0.4%/0.3%
+ev_kn355|33278935|kn355|exact|Trial allowed nab-paclitaxel, paclitaxel or gemcitabine–carboplatin.|Metastatic TNBC, first line|TR35:Any treatment-related adverse event=68%/67% with placebo + chemotherapy
+ev_paloma2|27959613|palbo_let|exact||HR-positive / HER2-negative advanced breast cancer, first line|G34:Neutropenia=66.4%/1.4% with letrozole alone;G34:Leucopenia=24.8%/0%;G34:Anaemia=5.4%/1.8%;NS:Febrile neutropenia=1.8%
+ev_monaleesa2|27717303|ribo_let|exact||HR-positive / HER2-negative advanced breast cancer, first line|G34:Neutropenia=59.3%/0.9% with letrozole alone;G34:Leucopenia=21.0%/0.6%
+ev_monarch3|28968163|abema_ai|exact|Metastatic setting. Not the adjuvant setting.|HR-positive / HER2-negative advanced breast cancer, first line|G34:Neutropenia=21.1%/1.2% with aromatase inhibitor alone;G34:Diarrhoea=9.5%/1.2%;G34:Leucopenia=7.6%/0.6%;ANY:Diarrhoea=81.3%
+ev_olympiad|28578601|olap_breast|exact|Trial used olaparib tablets in metastatic disease.|gBRCA-mutated HER2-negative metastatic breast cancer|AN3:Any adverse event=36.6%/50.5% with standard therapy
+ev_createx|28564564|cape|exact|Adjuvant breast population after neoadjuvant chemotherapy.|HER2-negative breast cancer with residual disease|ANY:Hand–foot syndrome=73.4%
+ev_embrace|21376385|eribulin|exact|Breast population.|Heavily pretreated metastatic breast cancer|ANY:Asthenia / fatigue=54%/40% with physician's choice;ANY:Neutropenia=52%/30%;OTH:Discontinuation due to neuropathy=5%
+ev_kn189|29658856|carbopem_pembro|exact||Metastatic non-squamous NSCLC, first line|AN3:Any adverse event=67.2%/65.8% with placebo + chemotherapy
+ev_kn189_c|29658856|carbopem;cispem|related|Placebo arm pooled cisplatin or carboplatin with pemetrexed.|Metastatic non-squamous NSCLC, first line|AN3:Any adverse event=65.8%
+ev_kn407|30280635|cp_pembro_lung|exact|Trial allowed paclitaxel or nab-paclitaxel.|Metastatic squamous NSCLC, first line|AN3:Any adverse event=69.8%/68.2% with placebo + chemotherapy
+ev_kn407_c|30280635|cp_lung|related|Placebo arm, squamous NSCLC; paclitaxel or nab-paclitaxel. Do not read across to other cancers.|Metastatic squamous NSCLC, first line|AN3:Any adverse event=68.2%
+ev_caspian|31590988|ce_durva|exact||Extensive-stage SCLC, first line|AE34:Any adverse event=62%/62% with platinum–etoposide;FAE:Adverse event leading to death=5%/6%
+ev_caspian_c|31590988|ce_sclc;ep_sclc|related|Platinum–etoposide control arm (cisplatin or carboplatin).|Extensive-stage SCLC, first line|AE34:Any adverse event=62%;FAE:Adverse event leading to death=6%
+ev_flaura|29151359|osi|exact|Advanced disease. Not the adjuvant setting.|EGFR-mutated advanced NSCLC, first line|AN3:Any adverse event=34%/45% with standard EGFR-TKI
+ev_alex|28586279|alec|exact||ALK-positive advanced NSCLC, first line|AN35:Any adverse event=41%/50% with crizotinib
+ev_crown|33207094|lorla|exact|Mainly altered lipid levels.|ALK-positive advanced NSCLC, first line|AN34:Any adverse event=72%/56% with crizotinib
+ev_pacific|28885881|durva_consol|exact|Stage III NSCLC.|Stage III NSCLC after chemoradiotherapy|AN34:Any adverse event=29.9%/26.1% with placebo;G34:Pneumonia=4.4%/3.8%
+ev_adriatic|39268857|durva_consol|exact|Limited-stage SCLC.|Limited-stage SCLC after chemoradiotherapy|AN34:Any adverse event (maximum grade)=24.4%/24.2% with placebo;G34:Pneumonitis or radiation pneumonitis=3.1%/2.6%;FAE:Adverse event leading to death=2.7%/1.9%
+ev_kn024|27718847|pembro|related|PD-L1 ≥50% NSCLC population only.|Metastatic NSCLC, PD-L1 ≥50%, first line|TR35:Any treatment-related adverse event=26.6%/53.3% with chemotherapy
+ev_cm816|35403841|nivo_cp|related|Trial used several platinum doublets, not only carboplatin–paclitaxel.|Resectable stage IB–IIIA NSCLC, neoadjuvant|TR34:Any treatment-related adverse event=33.5%/36.9% with chemotherapy alone
+ev_kn671|37272513|kn671|exact|All treatment phases combined.|Resectable stage II–IIIB NSCLC, perioperative|TR3:Any treatment-related adverse event=44.9%/37.3% with placebo + chemotherapy;TD:Grade 5 treatment-related event=1.0%/0.8%
+ev_revel|24933332|doc_ram|exact||Stage IV NSCLC after platinum therapy|G3:Neutropenia=49%/40% with docetaxel alone;G3:Febrile neutropenia=16%/10%;G3:Fatigue=14%/10%;G3:Leucopenia=14%/12%;G3:Hypertension=6%/2%
+ev_revel_c|24933332|docetaxel|related|Docetaxel + placebo arm, NSCLC only.|Stage IV NSCLC after platinum therapy|G3:Neutropenia=40%;G3:Febrile neutropenia=10%;G3:Fatigue=10%;G3:Leucopenia=12%
+ev_lurbi|32224306|lurbi|exact|Single-arm phase 2.|Relapsed SCLC after platinum|AE34s:Neutropenia=46%;AE34s:Leucopenia=29%;AE34s:Anaemia=9%;AE34s:Thrombocytopenia=7%;RSAE:Serious treatment-related adverse event=10%
+ev_dl01|34534430|tdxd_lung|related|Trial used 6.4 mg/kg. The regimen listed here is 5.4 mg/kg.|HER2-mutant NSCLC, previously treated|TR3:Any drug-related adverse event=46%;TR3s:Neutropenia=19%;ANY:Drug-related ILD (adjudicated)=26%
+ev_cm743|33485464|nivo_ipi_meso|exact||Unresectable pleural mesothelioma, first line|TR34:Any treatment-related adverse event=30%/32% with platinum + pemetrexed;TD:Treatment-related death=1%/<1%
+ev_cm743_c|33485464|cispem;carbopem|related|Platinum–pemetrexed control arm in mesothelioma (cisplatin or carboplatin).|Unresectable pleural mesothelioma, first line|TR34:Any treatment-related adverse event=32%;TD:Treatment-related death=<1%
+ev_kn048_p|31679945|pembro|related|Head and neck population only.|Recurrent / metastatic HNSCC, first line|AE3:Any adverse event=55%;FAE:Adverse event leading to death=8%
+ev_kn048_pc|31679945|pembro_pf|exact||Recurrent / metastatic HNSCC, first line|AE3:Any adverse event=85%/83% with cetuximab + chemotherapy;FAE:Adverse event leading to death=12%/10%
+ev_kn048_c|31679945|extreme|exact|Control arm of KEYNOTE-048.|Recurrent / metastatic HNSCC, first line|AE3:Any adverse event=83%;FAE:Adverse event leading to death=10%
+ev_extreme|18784101|extreme|exact||Recurrent / metastatic HNSCC, first line|G34:Anaemia=13%/19% with chemotherapy alone;G34:Neutropenia=22%/23%;G34:Thrombocytopenia=11%/11%;G3o:Skin reaction=9%;G34:Infusion-related reaction=3%
+ev_gpnpc|31150573|gp_npc|exact|Includes induction followed by chemoradiotherapy.|Locoregionally advanced nasopharyngeal carcinoma|AN34:Any acute adverse event=75.7%/55.7% with chemoradiotherapy alone;LATE:Any late toxic effect=9.2%/11.4%
+ev_noronha3w|29220295|cis_rt|exact|Mostly adjuvant (93%).|Locally advanced HNSCC, India (Tata Memorial)|AN3:Any acute toxicity=84.6%/71.6% with weekly 30 mg/m²
+ev_noronha1w|29220295|cis_rt_weekly|related|Trial used 30 mg/m² weekly. The regimen listed here is 40 mg/m². Rates are not equivalent.|Locally advanced HNSCC, India (Tata Memorial)|AN3:Any acute toxicity=71.6%/84.6% with 3-weekly 100 mg/m²
+ev_docrt|36706347|doc_rt|exact||Cisplatin-ineligible HNSCC, chemoradiotherapy|G3:Mucositis=49.7%/22.2% with radiotherapy alone;G3:Dysphagia=49.7%/33%
+ev_tpf|17960012|tpf|exact||Unresectable locoregionally advanced HNSCC|TD:Death from toxic effects=2.3%/5.5% with PF
+ev_cm141|27718784|nivo|related|Head and neck population only.|Recurrent HNSCC after platinum|TR34:Any treatment-related adverse event=13.1%/35.1% with standard therapy
+ev_mito7_3w|24582486|cp_gyn|exact|Trial used carboplatin AUC 6.|Advanced ovarian cancer, first line|G34:Neutropenia=50%/42% with weekly schedule;NS:Febrile neutropenia=3%/0.5%;G34:Thrombocytopenia=7%/1%;G2:Neuropathy=17%/6%
+ev_mito7_w|24582486|cp_weekly_gyn|exact||Advanced ovarian cancer, first line|G34:Neutropenia=42%/50% with 3-weekly schedule;NS:Febrile neutropenia=0.5%/3%;G34:Thrombocytopenia=1%/7%;G2:Neuropathy=6%/17%
+ev_calypso|20498395|carbo_pld|exact||Platinum-sensitive relapsed ovarian cancer|SEV:Severe non-haematological toxicity=28.4%/36.8% with carboplatin + paclitaxel;G23:Hand–foot syndrome=12.0%/2.2%;G23:Mucositis=13.9%/7%;G2:Sensory neuropathy=4.9%/26.9%
+ev_calypso_c|20498395|cp_gyn|related|Control arm in relapsed disease.|Platinum-sensitive relapsed ovarian cancer|SEV:Severe non-haematological toxicity=36.8%;G2:Alopecia=83.6%;G2:Hypersensitivity reaction=18.8%;G2:Sensory neuropathy=26.9%
+ev_kn826|34534429|cp_pembro_cx|exact|Trial used cisplatin or carboplatin, with or without bevacizumab.|Persistent, recurrent or metastatic cervical cancer|G35:Anaemia=30.3%/26.9% with placebo + chemotherapy;G35:Neutropenia=12.4%/9.7%
+ev_gog240|24552320|cp_bev_cx|related|Trial used cisplatin–paclitaxel or topotecan–paclitaxel, not carboplatin.|Recurrent, persistent or metastatic cervical cancer|G2:Hypertension=25%/2% with chemotherapy alone;G3:Thromboembolic event=8%/1%;G3:Gastrointestinal fistula=3%/0%
+ev_prima|31562799|nira|exact||Newly diagnosed advanced ovarian cancer after platinum response|G3:Anaemia=31.0%;G3:Thrombocytopenia=28.7%;G3:Neutropenia=12.8%
+ev_kn775|35045221|len_pembro_endo|exact||Advanced endometrial cancer after platinum|AN3:Any adverse event=88.9%/72.7% with chemotherapy
+ev_ruby|36972026|cp_dostar|exact||Primary advanced or recurrent endometrial cancer|TEANY:Nausea=53.9%/45.9% with placebo + chemotherapy;TEANY:Alopecia=53.5%/50.0%;TEANY:Fatigue=51.9%/54.5%
+ev_mirasol|38055253|mirv|exact||Platinum-resistant FRα-positive ovarian cancer|AN3:Any adverse event=41.7%/54.1% with chemotherapy;SAE:Serious adverse event=23.9%/32.9%
+ev_innova|38959480|tiso|exact||Recurrent cervical cancer, second or third line|TE3:Any adverse event=52.0%/62.3% with chemotherapy;OTH:Stopped because of toxic effects=14.8%
+ev_garnet|33001143|dostar|exact|Small early report (n = 104).|dMMR endometrial cancer after platinum|TR3s:Anaemia=2.9%;TR3s:Colitis=1.9%;TR3s:Diarrhoea=1.9%
+ev_emaco|16803542|emaco|exact|Small retrospective series (n = 33).|High-risk gestational trophoblastic neoplasia|G34:Leucopenia (patients)=24.3%;NS:Febrile neutropenia=3%
+ev_mtxgtn|24051171|mtx_gtn|exact|Small single-centre series.|Gestational trophoblastic neoplasia, India|G34:Mucositis=8%;G34:Neutropenia=21%
+ev_chaarted|26244877|doc_adt|exact||Metastatic hormone-sensitive prostate cancer|G34:Febrile neutropenia=6.2%;G34:Infection with neutropenia=2.3%;G3o:Sensory neuropathy=0.5%
+ev_tropic|20888992|caba|exact|Trial used 25 mg/m². Rates do not apply to 20 mg/m².|mCRPC after docetaxel|G3:Neutropenia=82%/58% with mitoxantrone;G3:Diarrhoea=6%/<1%;NS:Febrile neutropenia=8%/1%
+ev_ev302|38446675|ev_pembro|exact||Locally advanced / metastatic urothelial carcinoma, first line|TR3:Any treatment-related adverse event=55.9%/69.5% with platinum chemotherapy
+ev_ev302_c|38446675|gc_bladder;gemcarbo_bl|related|Control arm pooled gemcitabine with cisplatin or carboplatin.|Locally advanced / metastatic urothelial carcinoma, first line|TR3:Any treatment-related adverse event=69.5%
+ev_ev301|33577729|ev|exact||Advanced urothelial carcinoma after platinum and PD-(L)1 therapy|TR3:Any treatment-related adverse event=51.4%/49.8% with chemotherapy
+ev_gcmvac|11001674|gc_bladder|exact|28-day schedule.|Advanced / metastatic bladder cancer|G34:Neutropenia=71%/82% with MVAC;G34:Thrombocytopenia=57%/21%;G34:Anaemia=27%/18%;NS:Neutropenic fever=2%/14%;TD:Toxic death=1%/3%
+ev_gcmvac_m|11001674|ddmvac|related|Classic 28-day MVAC without mandated G-CSF, not the dose-dense schedule.|Advanced / metastatic bladder cancer|G34:Neutropenia=82%;G34:Mucositis=22%;G34:Thrombocytopenia=21%;NS:Neutropenic fever=14%;TD:Toxic death=3%
+ev_jb100|32945632|avel_maint|exact||Advanced urothelial cancer without progression after platinum|AE3:Any adverse event=47.4%/25.2% with best supportive care
+ev_cm274|34077643|nivo|related|Adjuvant urothelial population only.|Muscle-invasive urothelial carcinoma, adjuvant|TR3:Any treatment-related adverse event=17.9%/7.2% with placebo
+ev_cm214|29562145|nivo_ipi_rcc|exact||Advanced clear-cell renal cell carcinoma, first line|TR34:Any treatment-related adverse event=46%/63% with sunitinib;OTH:Discontinuation for treatment-related adverse event=22%/12%
+ev_cm214_s|29562145|suni|related|Renal cell carcinoma only.|Advanced clear-cell renal cell carcinoma, first line|TR34:Any treatment-related adverse event=63%
+ev_kn426|30779529|pembro_axi|exact||Advanced clear-cell renal cell carcinoma, first line|AE3:Any adverse event=75.8%/70.6% with sunitinib
+ev_clear|33616314|len_pembro_rcc|exact||Advanced renal cell carcinoma, first line|TE3:Any adverse event=82.4%/71.8% with sunitinib
+ev_clear_e|33616314|len_eve|related|First-line trial arm. This regimen is listed here for relapsed disease.|Advanced renal cell carcinoma, first line|TE3:Any adverse event=83.1%/71.8% with sunitinib
+ev_cm9er|33657295|nivo_cabo|exact||Advanced renal cell carcinoma, first line|AE3:Any adverse event=75.3%/70.6% with sunitinib;OTH:Stopped at least one drug because of adverse events=19.7%
+ev_kn564|34407342|pembro_rcc|exact||Clear-cell renal cell carcinoma after nephrectomy|AE3:Any adverse event=32.4%/17.7% with placebo
+ev_rchop21|23615461|rchop|exact|G-CSF prophylaxis was not mandated.|Newly diagnosed diffuse large B-cell lymphoma|G34:Neutropenia=60%/31% with R-CHOP-14;G34:Febrile neutropenia=11%/5%;G34:Infection=23%/18%;G34:Thrombocytopenia=5%/9%
+ev_goya|32505213|rchop|exact||Untreated advanced diffuse large B-cell lymphoma|AN35:Any adverse event=65.8%;SAE:Serious adverse event=38.4%;FAE:Fatal adverse event=4.4%
+ev_calgb50303|30939090|daepochr|exact|DLBCL population. Not Burkitt or primary mediastinal lymphoma.|Newly diagnosed diffuse large B-cell lymphoma|G34:Febrile neutropenia=35.0%/17.7% with R-CHOP;G34:Infection=16.9%/10.7%;G34:Neuropathy=18.6%/3.3%;G34:Mucositis=8.4%/2.1%;TD:Treatment-related death=2.1%/2.1%
+ev_echelon1|29224502|aavd|exact|Febrile neutropenia was 11% with primary G-CSF and 21% without.|Untreated stage III–IV classic Hodgkin lymphoma|NS:Febrile neutropenia=19%/8% with ABVD;G3:Peripheral neuropathy=11%/2%;G3:Infection=18%/10%;G3:Pulmonary toxicity=<1%/3%
+ev_echelon1_c|29224502|abvd|exact|Control arm of ECHELON-1.|Untreated stage III–IV classic Hodgkin lymphoma|NS:Febrile neutropenia=8%;G3:Peripheral neuropathy=2%;G3:Infection=10%;G3:Pulmonary toxicity=3%
+ev_hd15|22480758|beacopp|exact|6 cycles of escalated BEACOPP. 8 cycles had 2.1% treatment-related deaths.|Advanced-stage Hodgkin lymphoma|TD:Treatment-related death=0.8%
+ev_stil|23433739|br|exact||Indolent and mantle cell lymphoma, first line|HAEM:Haematological toxicity=30%/68% with R-CHOP;NS:Infection=37%/50%;NS:Peripheral neuropathy=7%/29%;NS:Stomatitis=6%/19%
+ev_relevance|30184451|r2|related|Abstract reports rates from RELEVANCE, which used a different schedule in untreated follicular lymphoma.|Untreated follicular lymphoma|G34:Neutropenia=32%/50% with rituximab + chemotherapy;ANY:Febrile neutropenia=2%/7%;G34:Cutaneous reaction=7%/1%
+ev_echelon2|30522922|achp|exact||Untreated CD30-positive peripheral T-cell lymphoma|NS:Febrile neutropenia=18%/15% with CHOP;ANY:Peripheral neuropathy=52%/55%;FAE:Fatal adverse event=3%/4%
+ev_echelon2_c|30522922|chop|exact|Control arm of ECHELON-2.|Untreated CD30-positive peripheral T-cell lymphoma|NS:Febrile neutropenia=15%;ANY:Peripheral neuropathy=55%;FAE:Fatal adverse event=4%
+ev_polabr|31693429|polabr|exact|Small randomised cohort.|Relapsed / refractory diffuse large B-cell lymphoma|G34:Neutropenia=46.2%/33.3% with BR;G34:Thrombocytopenia=41%/23.1%;G34:Anaemia=28.2%/17.9%;G34:Infection=23.1%/20.5%
+ev_s0777|28017406|vrd|exact||Newly diagnosed myeloma|AN3:Any adverse event=82%/75% with Rd;OTH:Stopped induction because of adverse events=23%/10%
+ev_perseus|38084760|dvrd|exact||Newly diagnosed transplant-eligible myeloma|G34:Neutropenia=62.1%/51.0% with VRd;G34:Thrombocytopenia=29.1%/17.3%;SAE:Serious adverse event=57.0%/49.3%
+ev_maia|31141632|drd|exact|Transplant-ineligible, first line.|Newly diagnosed transplant-ineligible myeloma|G34:Neutropenia=50.0%/35.3% with Rd;G34:Lymphopenia=15.1%/10.7%;G34:Pneumonia=13.7%/7.9%;G34:Anaemia=11.8%/19.7%
+ev_apollo|34087126|dpd|exact||Relapsed / refractory myeloma|G34:Neutropenia=68%/51% with Pd;G34:Anaemia=17%/21%;G34:Thrombocytopenia=17%/18%;SAE:Serious adverse event=50%/39%
+ev_endeavor|26671818|kd|exact||Relapsed / refractory myeloma|G3:Anaemia=14%/10% with Vd;G3:Hypertension=9%/3%;G3:Thrombocytopenia=8%/9%;G3:Pneumonia=7%/8%;SAE:Serious adverse event=48%/36%
+ev_majestec|35661166|tecl|exact|Single-arm phase 1–2.|Relapsed / refractory myeloma, triple-class exposed|ANY:Cytokine release syndrome=72.1%;G3o:Cytokine release syndrome=0.6%;G34:Neutropenia=64.2%;G34:Infection=44.8%;G34:Anaemia=37.0%;ANY:ICANS=3.0%
+ev_viale|32786187|azaven|exact||Untreated AML, ineligible for intensive chemotherapy|G3:Thrombocytopenia=45%/38% with azacitidine alone;G3:Neutropenia=42%/28%;G3:Febrile neutropenia=42%/19%;SAE:Serious adverse event=83%/73%
+ev_admiral|31665578|gilt|exact||Relapsed / refractory FLT3-mutated AML|G3:Febrile neutropenia=45.9%;G3:Anaemia=40.7%;G3:Thrombocytopenia=22.8%
+ev_tower|28249141|blina|exact||Relapsed / refractory B-precursor ALL|AN3:Any adverse event=87%/92% with chemotherapy
+ev_cll14|31166681|venobi|exact||Untreated CLL with coexisting conditions|G34:Neutropenia=52.8%/48.1% with chlorambucil + obinutuzumab;G34:Infection=17.5%/15.0%
+ev_murano|29562156|venr|exact||Relapsed / refractory CLL|G34:Tumour lysis syndrome=3.1%
+ev_elevate|32305093|acala|exact|First-line CLL.|Untreated CLL|G3:Neutropenia=9%/41% with obinutuzumab + chlorambucil;G3:Infection=14%/8%
+ev_elevate_o|32305093|acala_obi|exact||Untreated CLL|G3:Neutropenia=30%/41% with obinutuzumab + chlorambucil;G3:Infection=21%/8%;ANY:Infusion reaction=13%/40%
+ev_eortc62012|24618336|dox|exact||Advanced soft tissue sarcoma, first line|G34:Neutropenia=37%/42% with doxorubicin + ifosfamide;G34:Febrile neutropenia=13%/46%;G34:Leucopenia=18%/43%;G34:Anaemia=5%/35%
+ev_eortc62012_i|24618336|dox_ifos|exact||Advanced soft tissue sarcoma, first line|G34:Febrile neutropenia=46%/13% with doxorubicin alone;G34:Neutropenia=42%/37%;G34:Leucopenia=43%/18%;G34:Anaemia=35%/5%;G34:Thrombocytopenia=33%/<1%
+ev_geddis_d|28882536|dox|exact||Advanced soft tissue sarcoma, first line|G34:Neutropenia=25%;G34:Febrile neutropenia=20%;G34:Oral mucositis=14%;G34:Fatigue=6%
+ev_geddis|28882536|gemdoc|exact||Advanced soft tissue sarcoma, first line|G34:Neutropenia=20%/25% with doxorubicin;G34:Febrile neutropenia=12%/20%;G34:Fatigue=14%/6%;G34:Oral mucositis=2%/14%
+ev_euramos|27569442|map|exact|Postoperative phase, age ≤40 years.|High-grade osteosarcoma with poor histological response|G34:Neutropenia=89%/90% with MAPIE;G34:Thrombocytopenia=78%/83%;G34:Febrile neutropenia without documented infection=50%/73%;G4:Non-haematological toxicity=12%/24%
+ev_cm067|26027431|niv_ipi_mel|exact||Untreated advanced melanoma|TR34:Any treatment-related adverse event=55.0%/27.3% with ipilimumab
+ev_cm067_n|26027431|nivo|related|Advanced melanoma population only.|Untreated advanced melanoma|TR34:Any treatment-related adverse event=16.3%
+ev_cm067_i|26027431|ipi|exact||Untreated advanced melanoma|TR34:Any treatment-related adverse event=27.3%
+ev_rela|34986285|nivo_rela|exact||Untreated advanced melanoma|TR34:Any treatment-related adverse event=18.9%/9.7% with nivolumab
+ev_kn054|29658430|pembro|related|Adjuvant melanoma population only.|Resected stage III melanoma, adjuvant|TR35:Any treatment-related adverse event=14.7%/3.4% with placebo
+ev_cm238|28891423|nivo|related|Adjuvant melanoma population only.|Resected stage IIIB–IV melanoma, adjuvant|TR34:Any treatment-related adverse event=14.4%/45.9% with ipilimumab
+ev_select|25671254|lenva_dtc|exact||Radioiodine-refractory differentiated thyroid cancer|TRANY:Hypertension=67.8%;TRANY:Diarrhoea=59.4%;TRANY:Fatigue / asthenia=59.0%;OTH:Discontinuation for adverse events=14.2%
+ev_stupp|15758009|tmz_rt|exact||Newly diagnosed glioblastoma|G34:Haematological toxicity (concomitant phase)=7%
+ev_palette|22595799|pazo|related|Soft tissue sarcoma population only.|Metastatic soft tissue sarcoma after chemotherapy|ANY:Fatigue=65%/49% with placebo;ANY:Diarrhoea=58%/16%;ANY:Nausea=54%/28%;ANY:Hypertension=41%/7%
+ev_libretto531|37870969|selp|exact|RET-mutant medullary thyroid cancer.|RET-mutant medullary thyroid cancer|OTH:Dose reduction for adverse events=38.9%/77.3% with control;OTH:Discontinuation for adverse events=4.7%/26.8%
+ev_teben|34551229|teben|exact||Metastatic uveal melanoma, HLA-A*02:01 positive|TRANY:Rash=83%;TRANY:Pyrexia=76%;TRANY:Pruritus=69%
+ev_ratify|28644114|aml73_mido|exact||Newly diagnosed FLT3-mutated AML, age 18–59|G35:Anaemia=92.7%/87.8% with placebo + chemotherapy;G35:Rash=14.1%/7.6%

@@ -1,0 +1,374 @@
+{
+"folfox": {
+"oxaliplatin": "33798493",
+"5fu": "33798493"
+},
+"capox": {
+"oxaliplatin": "22226517",
+"capecitabine": "22226517"
+},
+"folfoxiri_bev": {
+"irinotecan": "32164906",
+"oxaliplatin": "32164906",
+"lv": "32164906",
+"5fu": "32164906",
+"bevacizumab": "32164906"
+},
+"folfox_bev": {
+"oxaliplatin": "32164906",
+"lv": "32164906",
+"5fu": "32164906",
+"bevacizumab": "32164906"
+},
+"folfirinox": {
+"oxaliplatin": "21561347",
+"irinotecan": "21561347",
+"lv": "21561347",
+"5fu": "21561347"
+},
+"mfolfirinox": {
+"oxaliplatin": "21561347",
+"irinotecan": "30575490",
+"lv": "21561347",
+"5fu": "21561347"
+},
+"nalirifox": {
+"naliri": "37708904",
+"oxaliplatin": "37708904",
+"lv": "37708904",
+"5fu": "37708904"
+},
+"nal5fu": {
+"naliri": "26615328"
+},
+"gem": {
+"gemcitabine": "24131140"
+},
+"gemcape": {
+"gemcitabine": "28129987",
+"capecitabine": "28129987"
+},
+"gemnabp": {
+"nabpaclitaxel": "24131140",
+"gemcitabine": "24131140"
+},
+"gemcis_pembro": {
+"cisplatin": "37075781",
+"gemcitabine": "37075781",
+"pembrolizumab": "37075781"
+},
+"cape": {
+"capecitabine": "30922733"
+},
+"flot": {
+"docetaxel": "27776843",
+"oxaliplatin": "27776843",
+"lv": "27776843",
+"5fu": "27776843"
+},
+"folfox_nivo": {
+"nivolumab": "34102137"
+},
+"capox_nivo": {
+"nivolumab": "34102137"
+},
+"cf_pembro_eso": {
+"pembrolizumab": "34454674"
+},
+"pac_ram": {
+"paclitaxel": "25240821",
+"ramucirumab": "25240821"
+},
+"tdxd_gastric": {
+"tdxd": "32469182"
+},
+"cross": {
+"carboplatin": "22646630",
+"paclitaxel": "22646630"
+},
+"mmc_5fu_rt": {
+"5fu": "23578724"
+},
+"cp_anal": {
+"carboplatin": "32530769",
+"paclitaxel": "32530769"
+},
+"stride": {
+"tremelimumab": "38319892",
+"durvalumab": "38319892"
+},
+"lenva_hcc": {
+"lenvatinib": "29433850"
+},
+"soraf": {
+"sorafenib": "29433850"
+},
+"cabo": {
+"cabozantinib": "29972759"
+},
+"rego": {
+"regorafenib": "27932229"
+},
+"fruq": {
+"fruquintinib": "37331369"
+},
+"pembro_msi": {
+"pembrolizumab": "33264544"
+},
+"suni": {
+"sunitinib": "29562145"
+},
+"lanreo": {
+"lanreotide": "25014687"
+},
+"evero": {
+"everolimus": "26703889"
+},
+"ddac": {
+"doxorubicin": "30235921",
+"cyclophosphamide": "30235921"
+},
+"tc_breast": {
+"docetaxel": "26337685",
+"cyclophosphamide": "26337685"
+},
+"kn522": {
+"pembrolizumab": "32101663"
+},
+"kn355": {
+"pembrolizumab": "33278935"
+},
+"eribulin": {
+"eribulin": "21376385"
+},
+"ribo_let": {
+"ribociclib": "27717303",
+"letrozole": "27717303"
+},
+"abema_ai": {
+"abemaciclib": "28968163",
+"letrozole": "28968163"
+},
+"olap_breast": {
+"olaparib": "28578601"
+},
+"carbopem_pembro": {
+"pembrolizumab": "29658856"
+},
+"cp_pembro_lung": {
+"pembrolizumab": "30280635"
+},
+"carbopem": {
+"carboplatin": "33485464",
+"pemetrexed": "33485464"
+},
+"cispem": {
+"cisplatin": "33485464",
+"pemetrexed": "33485464"
+},
+"osi": {
+"osimertinib": "29151359"
+},
+"alec": {
+"alectinib": "28586279"
+},
+"kn671": {
+"pembrolizumab": "37272513"
+},
+"pembro": {
+"pembrolizumab": "27718847"
+},
+"pembro_rcc": {
+"pembrolizumab": "34407342"
+},
+"durva_consol": {
+"durvalumab": "28885881"
+},
+"doc_ram": {
+"docetaxel": "24933332",
+"ramucirumab": "24933332"
+},
+"docetaxel": {
+"docetaxel": "24933332"
+},
+"ce_sclc": {
+"carboplatin": "31590988",
+"etoposide": "31590988"
+},
+"ep_sclc": {
+"etoposide": "31590988"
+},
+"ce_durva": {
+"carboplatin": "31590988",
+"durvalumab": "31590988"
+},
+"lurbi": {
+"lurbinectedin": "32224306"
+},
+"nivo_ipi_meso": {
+"nivolumab": "33485464",
+"ipilimumab": "33485464"
+},
+"cis_rt": {
+"cisplatin": "29220295"
+},
+"doc_rt": {
+"docetaxel": "36706347"
+},
+"extreme": {
+"cetuximab": "18784101",
+"carboplatin": "18784101",
+"5fu": "18784101"
+},
+"nivo": {
+"nivolumab": "34077643"
+},
+"gp_npc": {
+"cisplatin": "31150573"
+},
+"cp_gyn": {
+"carboplatin": "20498395",
+"paclitaxel": "24582486"
+},
+"cp_weekly_gyn": {
+"carboplatin": "24582486",
+"paclitaxel": "24582486"
+},
+"carbo_pld": {
+"carboplatin": "20498395",
+"pld": "20498395"
+},
+"cp_pembro_cx": {
+"pembrolizumab": "34534429"
+},
+"cp_bev_cx": {
+"paclitaxel": "24552320",
+"bevacizumab": "24552320"
+},
+"cp_dostar": {
+"carboplatin": "36972026",
+"paclitaxel": "36972026",
+"dostarlimab": "36972026"
+},
+"len_pembro_endo": {
+"lenvatinib": "35045221",
+"pembrolizumab": "35045221"
+},
+"dostar": {
+"dostarlimab": "33001143"
+},
+"doc_adt": {
+"docetaxel": "26244877"
+},
+"caba": {
+"prednisone": "20888992"
+},
+"gc_bladder": {
+"cisplatin": "11001674"
+},
+"ddmvac": {
+"cisplatin": "11001674"
+},
+"ev_pembro": {
+"enfortumab": "38446675",
+"pembrolizumab": "38446675"
+},
+"ev": {
+"enfortumab": "33577729"
+},
+"pembro_axi": {
+"pembrolizumab": "30779529",
+"axitinib": "30779529"
+},
+"nivo_cabo": {
+"nivolumab": "33657295",
+"cabozantinib": "33657295"
+},
+"nivo_ipi_rcc": {
+"nivolumab": "29562145",
+"ipilimumab": "29562145"
+},
+"len_pembro_rcc": {
+"lenvatinib": "33616314",
+"pembrolizumab": "33616314"
+},
+"len_eve": {
+"lenvatinib": "33616314",
+"everolimus": "33616314"
+},
+"rchop": {
+"rituximab": "23615461",
+"cyclophosphamide": "23615461",
+"doxorubicin": "23615461",
+"vincristine": "23615461"
+},
+"br": {
+"bendamustine": "23433739",
+"rituximab": "23433739"
+},
+"chop": {
+"cyclophosphamide": "30522922",
+"doxorubicin": "30522922",
+"vincristine": "30522922",
+"prednisone": "30522922"
+},
+"achp": {
+"brentuximab": "30522922",
+"cyclophosphamide": "30522922",
+"doxorubicin": "30522922",
+"prednisone": "30522922"
+},
+"acala": {
+"acalabrutinib": "32305093"
+},
+"acala_obi": {
+"acalabrutinib": "32305093",
+"obinutuzumab": "32305093"
+},
+"azaven": {
+"azacitidine": "32786187",
+"venetoclax": "32786187"
+},
+"gilt": {
+"gilteritinib": "31665578"
+},
+"vrd": {
+"bortezomib": "28017406",
+"lenalidomide": "28017406",
+"dexamethasone": "28017406"
+},
+"dpd": {
+"daratumumab": "34087126",
+"pomalidomide": "34087126",
+"dexamethasone": "34087126"
+},
+"kd": {
+"carfilzomib": "26671818",
+"dexamethasone": "26671818"
+},
+"tecl": {
+"teclistamab": "35661166"
+},
+"dox": {
+"doxorubicin": "24618336"
+},
+"dox_ifos": {
+"doxorubicin": "24618336"
+},
+"gemdoc": {
+"gemcitabine": "28882536",
+"docetaxel": "28882536"
+},
+"pazo": {
+"pazopanib": "22595799"
+},
+"map": {
+"cisplatin": "27569442"
+},
+"tmz_rt": {
+"temozolomide": "15758009"
+},
+"lenva_dtc": {
+"lenvatinib": "25671254"
+}
+}

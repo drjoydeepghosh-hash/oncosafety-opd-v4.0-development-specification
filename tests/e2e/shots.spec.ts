@@ -1,0 +1,3 @@
+import { test } from '@playwright/test'; import { SCENARIOS } from '../scenarios'; import { fillScenario, generate } from './helpers';
+test('shots', async ({ page }, i) => { test.skip(!process.env.SHOTS); await page.goto('/'); const s = SCENARIOS.find((x) => x.id === (process.env.SC ?? 'older'))!;
+  const d = process.env.SHOTS!; await page.screenshot({ path: `${d}/${i.project.name}-0.png` }); await fillScenario(page, s); await page.screenshot({ path: `${d}/${i.project.name}-1.png` }); await generate(page); await page.waitForTimeout(300); await page.screenshot({ path: `${d}/${i.project.name}-2.png` }); });

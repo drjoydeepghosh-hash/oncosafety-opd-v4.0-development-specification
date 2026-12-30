@@ -1,0 +1,13 @@
+/** Additional risk factors that are not Charlson items (or are more specific than them). `modules` limits display to regimens where the factor matters; empty = always shown. */
+export interface FlagDef { id: string; label: string; always?: boolean }
+export const FLAGS: FlagDef[] = [
+  { id: 'hypertension', label: 'Hypertension', always: true }, { id: 'infection', label: 'Active infection now', always: true }, { id: 'neuropathy', label: 'Existing peripheral neuropathy', always: true },
+  { id: 'priorFN', label: 'Previous febrile neutropenia', always: true }, { id: 'priorReaction', label: 'Previous severe drug or infusion reaction', always: true }, { id: 'liveAlone', label: 'Limited support, or cannot reach hospital quickly', always: true },
+  { id: 'anticoag', label: 'Anticoagulant or antiplatelet use', always: true }, { id: 'vte', label: 'Previous venous thromboembolism', always: true },
+  { id: 'angina', label: 'Angina or coronary disease without infarction' }, { id: 'qt', label: 'Long QT, atrial fibrillation or other arrhythmia' }, { id: 'ild', label: 'Interstitial lung disease / previous pneumonitis' },
+  { id: 'autoimmune', label: 'Autoimmune disease' }, { id: 'transplant', label: 'Organ or stem-cell transplant' }, { id: 'priorICI', label: 'Recent checkpoint inhibitor' }, { id: 'priorIrAE', label: 'Previous immune-related adverse event' }, { id: 'steroidUse', label: 'Long-term steroid use' },
+  { id: 'hearing', label: 'Hearing loss or tinnitus' }, { id: 'priorPlatinum', label: 'Previous platinum exposure' }, { id: 'priorAnthra', label: 'Previous anthracycline exposure' }, { id: 'priorChestRT', label: 'Previous chest radiotherapy' }, { id: 'priorPelvicRT', label: 'Previous pelvic radiotherapy' },
+  { id: 'recentSurgery', label: 'Surgery within 4 weeks, or open wound' }, { id: 'bleedingRisk', label: 'Recent bleeding or untreated varices' }, { id: 'warfarin', label: 'Warfarin' }, { id: 'nephrotoxicMeds', label: 'NSAIDs or other nephrotoxic medicines' }, { id: 'azole', label: 'Azole antifungal or other strong CYP3A4 inhibitor' },
+  { id: 'effusion', label: 'Pleural effusion or ascites' }, { id: 'ibd', label: 'Inflammatory bowel disease' }, { id: 'smoker', label: 'Current or heavy previous smoker', always: true }, { id: 'ocular', label: 'Existing eye disease' }, { id: 'osteoporosis', label: 'Osteoporosis or fragility fracture' }, { id: 'seizure', label: 'Seizure disorder' }, { id: 'fertility', label: 'Pregnancy possible, or fertility preservation wanted', always: true },
+];
+export const FLAG_LABEL = Object.fromEntries(FLAGS.map((f) => [f.id, f.label])) as Record<string, string>;

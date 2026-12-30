@@ -1,0 +1,119 @@
+# id|name|group|CARG site (gi, gu, other, heme)|Khorana site (very_high, high, standard, na)|staging system id|setting family (solid, heme)|V3.2 names (;)|search aliases (;)
+esophageal|Esophageal cancer|Gastrointestinal|gi|standard|tnm_ajcc8|solid|Esophageal cancer|oesophageal;ESCC
+gej|Gastroesophageal junction (GEJ) cancer|Gastrointestinal|gi|standard|tnm_ajcc8|solid|Gastric / GEJ cancer|GOJ;Siewert
+gastric|Gastric cancer|Gastrointestinal|gi|very_high|tnm_ajcc8|solid|Gastric / GEJ cancer|stomach
+colon|Colon cancer|Gastrointestinal|gi|standard|tnm_crc|solid|Colorectal cancer|colorectal;CRC;large bowel
+rectal|Rectal cancer|Gastrointestinal|gi|standard|tnm_crc|solid|Rectal cancer|colorectal;CRC
+anal|Anal cancer|Gastrointestinal|gi|standard|tnm_clin|solid|Anal cancer|anal canal;SCCA
+pdac|Pancreatic ductal adenocarcinoma|Gastrointestinal|gi|very_high|tnm_pancreas8|solid|Pancreatic ductal adenocarcinoma|pancreas;PDAC;pancreatic cancer
+hcc|Hepatocellular carcinoma|Gastrointestinal|gi|standard|bclc|solid|Hepatocellular carcinoma|HCC;liver;hepatoma
+icca|Intrahepatic cholangiocarcinoma|Gastrointestinal|gi|standard|tnm_ajcc8|solid|Cholangiocarcinoma (intrahepatic);Biliary tract cancer|iCCA;bile duct
+ecca_d|Extrahepatic cholangiocarcinoma – distal bile duct|Gastrointestinal|gi|standard|tnm_distalbd8|solid|Cholangiocarcinoma (extrahepatic);Biliary tract cancer|dCCA;CBD;bile duct
+ecca_p|Extrahepatic cholangiocarcinoma – perihilar|Gastrointestinal|gi|standard|tnm_ajcc8|solid|Cholangiocarcinoma (extrahepatic);Biliary tract cancer|Klatskin;hilar;bile duct
+gallbladder|Gallbladder cancer|Gastrointestinal|gi|standard|tnm_ajcc8|solid|Gallbladder carcinoma;Biliary tract cancer|GBC
+ampullary|Ampullary carcinoma|Gastrointestinal|gi|standard|tnm_ajcc8|solid|Ampullary carcinoma|ampulla of Vater;periampullary
+smallbowel|Small bowel adenocarcinoma|Gastrointestinal|gi|standard|tnm_ajcc8|solid|Small bowel cancer|duodenal;jejunal;small intestine
+appendix|Appendiceal carcinoma|Gastrointestinal|gi|standard|tnm_ajcc8|solid|Appendiceal carcinoma|appendix;pseudomyxoma
+gist|Gastrointestinal stromal tumour (GIST)|Gastrointestinal|gi|standard|gist|solid|Gastrointestinal stromal tumour (GIST);Gastrointestinal stromal sarcoma|GIST
+gepnet|GEP neuroendocrine tumour (well-differentiated)|Gastrointestinal|gi|standard|net|solid|Neuroendocrine tumour (well-differentiated)|NET;carcinoid;GEP-NET
+pnet|Pancreatic neuroendocrine tumour|Gastrointestinal|gi|standard|net|solid|Pancreatic neuroendocrine tumour|pNET;PanNET;islet cell
+gepnec|GEP neuroendocrine carcinoma (poorly differentiated)|Gastrointestinal|gi|standard|net|solid|Gastroenteropancreatic neuroendocrine carcinoma|NEC;small cell GI
+pnec|Pancreatic neuroendocrine carcinoma (poorly differentiated)|Gastrointestinal|gi|very_high|net|solid|Pancreatic neuroendocrine carcinoma (poorly differentiated)|PanNEC
+hepatoblastoma|Hepatoblastoma (adult)|Gastrointestinal|gi|standard|generic|solid|Hepatoblastoma (adult)|
+br_hrpos|Breast cancer – HR-positive / HER2-negative|Breast|other|standard|breast8|solid||luminal;ER positive;hormone receptor
+br_her2|Breast cancer – HER2-positive|Breast|other|standard|breast8|solid||ERBB2
+br_tnbc|Breast cancer – triple-negative (TNBC)|Breast|other|standard|breast8|solid||TNBC;basal
+br_other|Breast cancer – other subtype / receptors pending|Breast|other|standard|breast8|solid|Breast cancer|carcinoma breast;HER2-low
+phyllodes|Breast phyllodes tumour (malignant)|Breast|other|standard|sarcoma|solid|Breast phyllodes tumour (malignant)|phylloides
+nsclc|Non-small cell lung cancer (NSCLC)|Thoracic|other|high|tnm_lung9|solid|Non-small cell lung cancer|lung adenocarcinoma;squamous lung;NSCLC
+sclc|Small-cell lung cancer (SCLC)|Thoracic|other|high|vaLung|solid|Small-cell lung cancer|SCLC;small cell
+mesothelioma|Malignant pleural mesothelioma|Thoracic|other|standard|tnm_ajcc8|solid|Mesothelioma|MPM;pleural
+thymoma|Thymoma|Thoracic|other|standard|masaoka|solid|Thymoma|thymic
+thymic_ca|Thymic carcinoma|Thoracic|other|standard|masaoka|solid|Thymic carcinoma|thymus
+trachea|Tracheal carcinoma|Thoracic|other|standard|generic|solid|Tracheal carcinoma|
+pleural_other|Pleural malignancy (other)|Thoracic|other|standard|generic|solid|Pleural malignancy (other)|
+pulm_carcinoid|Pulmonary carcinoid tumour|Thoracic|other|high|net|solid|Pulmonary carcinoid tumour|typical carcinoid;atypical carcinoid
+oral|Oral cavity squamous carcinoma|Head and neck|other|standard|tnm_ajcc8|solid|Oral cavity squamous carcinoma|tongue;buccal mucosa;mouth
+oropharynx|Oropharyngeal squamous carcinoma|Head and neck|other|standard|tnm_ajcc8|solid|Oropharyngeal squamous carcinoma (HPV-associated)|tonsil;base of tongue;HPV;p16
+hypopharynx|Hypopharyngeal carcinoma|Head and neck|other|standard|tnm_ajcc8|solid|Hypopharyngeal carcinoma|pyriform
+larynx|Laryngeal carcinoma|Head and neck|other|standard|tnm_ajcc8|solid|Laryngeal carcinoma|glottis;supraglottis
+nasopharynx|Nasopharyngeal carcinoma|Head and neck|other|standard|tnm_npc|solid|Nasopharyngeal carcinoma|NPC
+sinonasal|Sinonasal carcinoma|Head and neck|other|standard|tnm_ajcc8|solid|Sinonasal carcinoma|maxillary;paranasal;nasal cavity
+salivary|Salivary gland carcinoma|Head and neck|other|standard|tnm_ajcc8|solid|Salivary gland carcinoma|parotid;submandibular
+hnscc|Head and neck squamous carcinoma – unspecified / unknown primary|Head and neck|other|standard|tnm_ajcc8|solid|Head and neck squamous carcinoma|HNSCC;H&N
+ovarian|Ovarian cancer (epithelial)|Gynaecological|other|high|figo_ovary|solid|Ovarian / fallopian / peritoneal cancer|ovary;HGSC
+fallopian|Fallopian tube cancer|Gynaecological|other|high|figo_ovary|solid|Ovarian / fallopian / peritoneal cancer|tubal
+peritoneal|Primary peritoneal cancer|Gynaecological|other|high|figo_ovary|solid|Ovarian / fallopian / peritoneal cancer|peritoneum
+endometrial|Endometrial cancer|Gynaecological|other|high|figo_endo|solid|Endometrial cancer|uterine;corpus uteri
+cervical|Cervical cancer|Gynaecological|other|high|figo_cervix|solid|Cervical cancer|cervix
+vulvar|Vulvar cancer|Gynaecological|other|high|figo_generic|solid|Vulvar cancer|vulva
+vaginal|Vaginal cancer|Gynaecological|other|high|figo_generic|solid|Vaginal cancer|vagina
+gtn|Gestational trophoblastic neoplasia|Gynaecological|other|high|figo_gtn|solid|Gestational trophoblastic neoplasia|GTN;choriocarcinoma;molar
+ut_sarcoma|Uterine sarcoma|Gynaecological|other|high|figo_generic|solid|Uterine sarcoma|leiomyosarcoma uterus
+ov_gct|Ovarian germ cell tumour|Gynaecological|other|high|figo_ovary|solid|Ovarian germ cell tumour|dysgerminoma;yolk sac
+ov_sct|Ovarian sex cord–stromal tumour|Gynaecological|other|high|figo_ovary|solid|Ovarian sex cord–stromal tumour|granulosa cell
+perit_meso|Primary peritoneal mesothelioma|Gynaecological|other|standard|generic|solid|Primary peritoneal mesothelioma|
+prostate|Prostate cancer|Genitourinary|gu|standard|prostate|solid|Prostate cancer|mCRPC;mHSPC
+bladder|Bladder cancer (urothelial)|Genitourinary|gu|high|tnm_ajcc8|solid|Urothelial carcinoma|urothelial;MIBC
+utuc|Upper tract urothelial carcinoma|Genitourinary|gu|standard|tnm_ajcc8|solid|Upper tract urothelial carcinoma|renal pelvis;ureter;UTUC
+rcc|Renal cell carcinoma|Genitourinary|gu|standard|tnm_rcc|solid|Renal cell carcinoma|kidney;RCC;clear cell
+testicular|Testicular germ cell tumour|Genitourinary|gu|high|igcccg|solid|Testicular germ-cell tumour|seminoma;NSGCT;testis
+penile|Penile cancer|Genitourinary|gu|standard|tnm_ajcc8|solid|Penile squamous carcinoma|penis
+bladder_sc|Bladder small cell / neuroendocrine carcinoma|Genitourinary|gu|high|vaLung|solid|Bladder small cell / neuroendocrine carcinoma|
+acc|Adrenocortical carcinoma|Genitourinary|other|standard|tnm_ajcc8|solid|Adrenocortical carcinoma|adrenal;ACC
+pheo|Pheochromocytoma / paraganglioma|Genitourinary|other|standard|generic|solid|Pheochromocytoma / paraganglioma|PPGL
+urethral|Urethral carcinoma|Genitourinary|gu|standard|tnm_ajcc8|solid|Urethral carcinoma|
+hl|Hodgkin lymphoma|Haematological|heme|high|lugano|heme|Hodgkin lymphoma|HL;Hodgkin's
+dlbcl|Diffuse large B-cell lymphoma|Haematological|heme|high|lugano|heme|Diffuse large B-cell lymphoma|DLBCL;NHL
+fl|Follicular lymphoma|Haematological|heme|high|lugano|heme|Follicular lymphoma|FL;NHL
+mcl|Mantle cell lymphoma|Haematological|heme|high|lugano|heme|Mantle cell lymphoma|MCL;NHL
+mzl|Marginal zone lymphoma|Haematological|heme|high|lugano|heme|Marginal zone lymphoma|MALT;MZL;NHL
+burkitt|Burkitt lymphoma|Haematological|heme|high|lugano|heme|Burkitt lymphoma|NHL
+pmbcl|Primary mediastinal B-cell lymphoma|Haematological|heme|high|lugano|heme|Primary mediastinal B-cell lymphoma|PMBL
+ptcl|Peripheral T-cell lymphoma|Haematological|heme|high|lugano|heme|Peripheral T-cell lymphoma|PTCL;ALCL;AITL;NHL
+nhl_other|Other non-Hodgkin lymphoma|Haematological|heme|high|lugano|heme||NHL;HIV lymphoma
+testis_lymph|Primary testicular lymphoma|Haematological|heme|high|lugano|heme|Primary testicular lymphoma|
+pcnsl|Primary CNS lymphoma|Haematological|heme|na|disease|heme|Primary CNS lymphoma|PCNSL
+ctcl|Cutaneous T-cell lymphoma / mycosis fungoides|Haematological|heme|high|tnmb|heme|Cutaneous T-cell lymphoma / mycosis fungoides|CTCL;Sezary
+atll|Adult T-cell leukaemia/lymphoma|Haematological|heme|na|disease|heme|Adult T-cell leukaemia/lymphoma|ATLL;HTLV
+mm|Multiple myeloma|Haematological|heme|na|riss|heme|Multiple myeloma|plasma cell;MM
+pcl|Plasma cell leukaemia|Haematological|heme|na|riss|heme|Plasma cell leukaemia|
+wm|Waldenström macroglobulinemia / LPL|Haematological|heme|high|disease|heme|Waldenström macroglobulinemia / LPL|WM;lymphoplasmacytic
+aml|Acute myeloid leukaemia|Haematological|heme|na|eln_aml|heme|Acute myeloid leukaemia|AML;leukemia
+apl|Acute promyelocytic leukaemia|Haematological|heme|na|apl|heme||APL;AML M3
+all|Acute lymphoblastic leukaemia (unspecified lineage)|Haematological|heme|na|all_risk|heme|Acute lymphoblastic leukaemia|ALL;leukemia
+ball|B-cell acute lymphoblastic leukaemia|Haematological|heme|na|all_risk|heme|B-cell acute lymphoblastic leukaemia|B-ALL
+tall|T-cell acute lymphoblastic leukaemia|Haematological|heme|na|all_risk|heme|T-cell acute lymphoblastic leukaemia|T-ALL
+cml|Chronic myeloid leukaemia|Haematological|heme|na|cml|heme|Chronic myeloid leukaemia|CML
+cll|Chronic lymphocytic leukaemia / SLL|Haematological|heme|na|rai_binet|heme|Chronic lymphocytic leukaemia|CLL;SLL
+mds|Myelodysplastic neoplasm (MDS)|Haematological|heme|na|ipss|heme|Myelodysplastic neoplasm|MDS;myelodysplasia
+cmml|Chronic myelomonocytic leukaemia|Haematological|heme|na|disease|heme|Chronic myelomonocytic leukaemia|CMML
+mpn|Myeloproliferative neoplasm (unspecified)|Haematological|heme|na|mpn|heme|Myeloproliferative neoplasm|MPN
+et_mpn|Essential thrombocythaemia|Haematological|heme|na|mpn|heme|Essential thrombocythaemia|ET
+pv|Polycythaemia vera|Haematological|heme|na|mpn|heme|Polycythaemia vera|PV
+pmf|Primary myelofibrosis|Haematological|heme|na|mpn|heme|Primary myelofibrosis|MF
+hcl|Hairy cell leukaemia|Haematological|heme|na|disease|heme|Hairy cell leukaemia|HCL
+mastocytosis|Systemic mastocytosis|Haematological|heme|na|disease|heme|Systemic mastocytosis|
+lch|Langerhans cell histiocytosis|Haematological|heme|na|disease|heme|Langerhans cell histiocytosis|LCH
+histiocytic|Histiocytic / dendritic cell neoplasm|Haematological|heme|na|disease|heme|Histiocytic / dendritic cell neoplasm|Erdheim-Chester
+sts|Soft tissue sarcoma|Other|other|standard|sarcoma|solid|Soft tissue sarcoma|STS;liposarcoma;leiomyosarcoma
+osteosarcoma|Osteosarcoma|Other|other|standard|sarcoma|solid|Osteosarcoma|bone sarcoma
+ewing|Ewing sarcoma (adult)|Other|other|standard|sarcoma|solid|Ewing sarcoma (adult)|bone sarcoma;PNET
+chondrosarcoma|Chondrosarcoma|Other|other|standard|sarcoma|solid|Chondrosarcoma|bone sarcoma
+dfsp|Dermatofibrosarcoma protuberans|Other|other|standard|sarcoma|solid|Dermatofibrosarcoma protuberans|DFSP
+desmoid|Desmoid-type fibromatosis|Other|other|standard|generic|solid|Desmoid-type fibromatosis|desmoid
+melanoma|Melanoma (cutaneous)|Other|other|standard|tnm_ajcc8|solid|Melanoma|skin
+uveal|Ocular / uveal melanoma|Other|other|standard|tnm_ajcc8|solid|Ocular / uveal melanoma|choroidal
+cscc|Cutaneous squamous carcinoma|Other|other|standard|tnm_ajcc8|solid|Cutaneous squamous carcinoma|skin SCC
+merkel|Merkel cell carcinoma|Other|other|standard|tnm_ajcc8|solid|Merkel cell carcinoma|MCC
+bcc|Basal cell carcinoma (advanced)|Other|other|standard|generic|solid|Basal cell carcinoma (advanced)|BCC
+thyroid_dtc|Thyroid carcinoma – differentiated / unspecified|Other|other|standard|tnm_ajcc8|solid|Thyroid carcinoma|papillary;follicular thyroid;DTC
+thyroid_mtc|Medullary thyroid carcinoma|Other|other|standard|tnm_ajcc8|solid|Medullary thyroid carcinoma|MTC
+thyroid_atc|Anaplastic thyroid carcinoma|Other|other|standard|tnm_ajcc8|solid|Anaplastic thyroid carcinoma|ATC
+gbm|Glioblastoma / high-grade glioma|Other|other|na|who_cns|solid|Glioblastoma / high-grade glioma|GBM;brain tumour
+lgg|Low-grade glioma|Other|other|na|who_cns|solid|Low-grade glioma|brain tumour;oligodendroglioma
+meningioma|Meningioma (high grade)|Other|other|na|who_cns|solid|Meningioma (high grade)|brain tumour
+medulloblastoma|Medulloblastoma (adult)|Other|other|na|who_cns|solid|Medulloblastoma (adult)|brain tumour
+retinoblastoma|Retinoblastoma (adult/rare)|Other|other|standard|generic|solid|Retinoblastoma (adult/rare)|
+cup|Cancer of unknown primary (CUP)|Other|other|standard|generic|solid|Cancer of unknown primary (CUP)|unknown primary
+other|Other malignancy (enter diagnosis)|Other|other|standard|generic|solid|Other / unlisted malignancy (specify diagnosis)|custom;unlisted

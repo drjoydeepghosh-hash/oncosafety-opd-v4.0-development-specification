@@ -1,0 +1,163 @@
+# id|name|class|type (cytotoxic, adc, ici, targeted, antibody, bispecific, cellular, endocrine, imid, proteasome, supportive, other)|common toxicities|serious toxicities|safety modules
+5fu|5-Fluorouracil|Antimetabolite (fluoropyrimidine)|cytotoxic|fatigue,nausea,diarrhoea,mucositis,neutropenia|coronary,hfs|fluoropyrimidine
+lv|Leucovorin (folinic acid)|Folate modulator|supportive|||
+capecitabine|Capecitabine|Antimetabolite (oral fluoropyrimidine)|cytotoxic|hfs,diarrhoea,nausea,fatigue,mucositis|coronary,neutropenia|fluoropyrimidine
+s1|S-1 (tegafur / gimeracil / oteracil)|Antimetabolite (oral fluoropyrimidine)|cytotoxic|diarrhoea,nausea,fatigue,mucositis,appetite|neutropenia,coronary|fluoropyrimidine
+tas102|Trifluridine / tipiracil|Antimetabolite|cytotoxic|neutropenia,nausea,fatigue,diarrhoea,anaemia|febrile_neutropenia,infection|
+oxaliplatin|Oxaliplatin|Platinum|cytotoxic|cold_neuropathy,neuropathy,nausea,neutropenia,thrombocytopenia|infusion|oxaliplatin
+cisplatin|Cisplatin|Platinum|cytotoxic|nausea,nephrotoxicity,electrolytes,neuropathy,anaemia,fatigue|ototoxicity,vte,neutropenia|cisplatin
+carboplatin|Carboplatin|Platinum|cytotoxic|neutropenia,thrombocytopenia,anaemia,nausea,fatigue|infusion,infection|carboplatin
+irinotecan|Irinotecan|Topoisomerase I inhibitor|cytotoxic|diarrhoea,nausea,neutropenia,alopecia,fatigue|febrile_neutropenia|irinotecan
+naliri|Liposomal irinotecan|Topoisomerase I inhibitor|cytotoxic|diarrhoea,nausea,neutropenia,fatigue,appetite|febrile_neutropenia|irinotecan
+topotecan|Topotecan|Topoisomerase I inhibitor|cytotoxic|neutropenia,thrombocytopenia,anaemia,nausea,alopecia,fatigue|febrile_neutropenia,ild|
+gemcitabine|Gemcitabine|Antimetabolite|cytotoxic|neutropenia,thrombocytopenia,fatigue,nausea,rash|ild,hepatotoxicity|gemcitabine
+pemetrexed|Pemetrexed|Antifolate|cytotoxic|fatigue,nausea,neutropenia,anaemia,mucositis,rash|nephrotoxicity,ild|pemetrexed
+methotrexate|Methotrexate|Antifolate|cytotoxic|mucositis,nausea,neutropenia,fatigue|nephrotoxicity,hepatotoxicity,ild|methotrexate
+hdmtx|High-dose methotrexate|Antifolate|cytotoxic|mucositis,nausea,neutropenia,fatigue,hepatotoxicity|nephrotoxicity,neurotoxicity|hdmethotrexate
+pralatrexate|Pralatrexate|Antifolate|cytotoxic|mucositis,thrombocytopenia,nausea,fatigue,anaemia|neutropenia,rash|
+cytarabine|Cytarabine|Antimetabolite|cytotoxic|neutropenia,thrombocytopenia,anaemia,nausea,mucositis|infection,neurotoxicity,ocular|cytarabine
+fludarabine|Fludarabine|Antimetabolite (purine analogue)|cytotoxic|neutropenia,thrombocytopenia,anaemia,fatigue|infection,opportunistic,neurotoxicity|
+cladribine|Cladribine|Antimetabolite (purine analogue)|cytotoxic|neutropenia,fatigue,nausea,rash|infection,opportunistic|
+azacitidine|Azacitidine|Hypomethylating agent|cytotoxic|neutropenia,thrombocytopenia,anaemia,nausea,constipation,injection|infection|
+decitabine|Decitabine|Hypomethylating agent|cytotoxic|neutropenia,thrombocytopenia,anaemia,fatigue,nausea|infection|
+hydroxyurea|Hydroxyurea|Antimetabolite|cytotoxic|neutropenia,anaemia,thrombocytopenia,nausea|thickening|
+mercaptopurine|6-Mercaptopurine|Antimetabolite (thiopurine)|cytotoxic|neutropenia,nausea,hepatotoxicity|infection|
+lasparaginase|Pegaspargase / L-asparaginase|Enzyme|cytotoxic|hepatotoxicity,nausea,hyperglycaemia|vte,infusion,bleeding|asparaginase
+paclitaxel|Paclitaxel|Taxane|cytotoxic|alopecia,neuropathy,neutropenia,fatigue,arthralgia|infusion,infection|taxane
+nabpaclitaxel|Nab-paclitaxel|Taxane (albumin-bound)|cytotoxic|alopecia,neuropathy,neutropenia,fatigue,diarrhoea|infection,ild|taxane
+docetaxel|Docetaxel|Taxane|cytotoxic|alopecia,neutropenia,fatigue,mucositis,oedema,neuropathy|febrile_neutropenia,infusion|taxane
+cabazitaxel|Cabazitaxel|Taxane|cytotoxic|neutropenia,diarrhoea,fatigue,nausea,anaemia|febrile_neutropenia,infusion|taxane
+eribulin|Eribulin|Microtubule inhibitor|cytotoxic|neutropenia,fatigue,alopecia,neuropathy,nausea|febrile_neutropenia,arrhythmia|
+vincristine|Vincristine|Vinca alkaloid|cytotoxic|neuropathy,constipation,alopecia|neurotoxicity|vinca
+vinblastine|Vinblastine|Vinca alkaloid|cytotoxic|neutropenia,constipation,alopecia,neuropathy|infection|vinca
+vinorelbine|Vinorelbine|Vinca alkaloid|cytotoxic|neutropenia,fatigue,constipation,nausea,neuropathy|febrile_neutropenia|vinca
+doxorubicin|Doxorubicin|Anthracycline|cytotoxic|alopecia,nausea,neutropenia,mucositis,fatigue|cardiac,febrile_neutropenia,secondary|anthracycline
+epirubicin|Epirubicin|Anthracycline|cytotoxic|alopecia,nausea,neutropenia,mucositis,fatigue|cardiac,febrile_neutropenia,secondary|anthracycline
+daunorubicin|Daunorubicin|Anthracycline|cytotoxic|alopecia,nausea,neutropenia,thrombocytopenia,mucositis|cardiac,febrile_neutropenia,infection|anthracycline
+idarubicin|Idarubicin|Anthracycline|cytotoxic|alopecia,nausea,neutropenia,thrombocytopenia,mucositis|cardiac,febrile_neutropenia,infection|anthracycline
+pld|Pegylated liposomal doxorubicin|Anthracycline (liposomal)|cytotoxic|hfs,mucositis,fatigue,nausea,neutropenia|infusion,cardiac|anthracycline
+mitoxantrone|Mitoxantrone|Anthracenedione|cytotoxic|neutropenia,nausea,alopecia,mucositis|cardiac,infection,secondary|anthracycline
+cyclophosphamide|Cyclophosphamide|Alkylating agent|cytotoxic|nausea,neutropenia,alopecia,fatigue|cystitis,infection,secondary|alkylator
+ifosfamide|Ifosfamide|Alkylating agent|cytotoxic|nausea,neutropenia,alopecia,anaemia|cystitis,neurotoxicity,nephrotoxicity|ifosfamide
+bendamustine|Bendamustine|Alkylating agent|cytotoxic|neutropenia,fatigue,nausea,thrombocytopenia,rash|infection,opportunistic|
+melphalan|Melphalan|Alkylating agent|cytotoxic|neutropenia,thrombocytopenia,anaemia,mucositis,nausea|infection,secondary|
+dacarbazine|Dacarbazine|Alkylating agent|cytotoxic|nausea,neutropenia,fatigue|hepatotoxicity|
+procarbazine|Procarbazine|Alkylating agent|cytotoxic|nausea,neutropenia,thrombocytopenia|neurotoxicity,secondary|
+temozolomide|Temozolomide|Alkylating agent|cytotoxic|nausea,fatigue,constipation,thrombocytopenia,neutropenia|opportunistic,hepatotoxicity|temozolomide
+lomustine|Lomustine|Nitrosourea|cytotoxic|thrombocytopenia,neutropenia,nausea,fatigue|pulmonary,hepatotoxicity|
+carmustine|Carmustine|Nitrosourea|cytotoxic|nausea,thrombocytopenia,neutropenia|pulmonary,hepatotoxicity|
+streptozocin|Streptozocin|Nitrosourea|cytotoxic|nausea,nephrotoxicity|hyperglycaemia,hepatotoxicity|
+etoposide|Etoposide|Topoisomerase II inhibitor|cytotoxic|neutropenia,alopecia,nausea,fatigue|infusion,secondary|
+bleomycin|Bleomycin|Antitumour antibiotic|cytotoxic|rash,pyrexia,mucositis|pulmonary,infusion|bleomycin
+dactinomycin|Dactinomycin (actinomycin D)|Antitumour antibiotic|cytotoxic|nausea,mucositis,neutropenia,alopecia|hepatotoxicity|
+mitomycin|Mitomycin C|Antitumour antibiotic|cytotoxic|neutropenia,thrombocytopenia,fatigue,nausea|nephrotoxicity,ild|
+trabectedin|Trabectedin|DNA-binding agent|cytotoxic|nausea,fatigue,neutropenia,hepatotoxicity|cardiac,febrile_neutropenia|
+lurbinectedin|Lurbinectedin|DNA-binding agent|cytotoxic|neutropenia,anaemia,fatigue,nausea,thrombocytopenia|febrile_neutropenia,hepatotoxicity|
+mitotane|Mitotane|Adrenolytic|other|nausea,fatigue,diarrhoea,appetite|adrenal,neurotoxicity|
+bevacizumab|Bevacizumab|Anti-VEGF antibody|antibody|hypertension,proteinuria,bleeding,fatigue|vte,perforation|antiangiogenic
+ramucirumab|Ramucirumab|Anti-VEGFR2 antibody|antibody|hypertension,proteinuria,bleeding,fatigue|vte,perforation|antiangiogenic
+cetuximab|Cetuximab|Anti-EGFR antibody|antibody|rash,diarrhoea,electrolytes,fatigue|infusion,ild|egfr_ab
+panitumumab|Panitumumab|Anti-EGFR antibody|antibody|rash,diarrhoea,electrolytes,fatigue|infusion,ild|egfr_ab
+trastuzumab|Trastuzumab|Anti-HER2 antibody|antibody|fatigue,diarrhoea|cardiac,infusion|her2
+pertuzumab|Pertuzumab|Anti-HER2 antibody|antibody|diarrhoea,rash,fatigue|cardiac,infusion|her2
+rituximab|Rituximab|Anti-CD20 antibody|antibody|infusion,infection|hbv,neutropenia|antiCD20
+obinutuzumab|Obinutuzumab|Anti-CD20 antibody|antibody|infusion,infection,neutropenia|hbv,tls,thrombocytopenia|antiCD20
+daratumumab|Daratumumab|Anti-CD38 antibody|antibody|infusion,infection,neutropenia,fatigue|hbv|antiCD38
+elotuzumab|Elotuzumab|Anti-SLAMF7 antibody|antibody|fatigue,infection,infusion|infection|
+nivolumab|Nivolumab|Immune checkpoint inhibitor (PD-1)|ici|fatigue,imm_skin,hypothyroid,arthralgia|colitis,ild,imm_hepatitis,endocrine,imm_other|ici
+pembrolizumab|Pembrolizumab|Immune checkpoint inhibitor (PD-1)|ici|fatigue,imm_skin,hypothyroid,arthralgia|colitis,ild,imm_hepatitis,endocrine,imm_other|ici
+cemiplimab|Cemiplimab|Immune checkpoint inhibitor (PD-1)|ici|fatigue,imm_skin,hypothyroid,arthralgia|colitis,ild,imm_hepatitis,endocrine,imm_other|ici
+dostarlimab|Dostarlimab|Immune checkpoint inhibitor (PD-1)|ici|fatigue,imm_skin,hypothyroid,nausea|colitis,ild,imm_hepatitis,endocrine,imm_other|ici
+pd1|PD-1 inhibitor (agent to be specified)|Immune checkpoint inhibitor (PD-1)|ici|fatigue,imm_skin,hypothyroid|colitis,ild,imm_hepatitis,endocrine,imm_other|ici
+atezolizumab|Atezolizumab|Immune checkpoint inhibitor (PD-L1)|ici|fatigue,imm_skin,hypothyroid|colitis,ild,imm_hepatitis,endocrine,imm_other|ici
+durvalumab|Durvalumab|Immune checkpoint inhibitor (PD-L1)|ici|fatigue,imm_skin,hypothyroid|colitis,ild,imm_hepatitis,endocrine,imm_other|ici
+avelumab|Avelumab|Immune checkpoint inhibitor (PD-L1)|ici|fatigue,infusion,imm_skin,hypothyroid|colitis,ild,imm_hepatitis,endocrine,imm_other|ici
+ipilimumab|Ipilimumab|Immune checkpoint inhibitor (CTLA-4)|ici|imm_skin,fatigue,diarrhoea|colitis,imm_hepatitis,endocrine,ild,imm_other|ici
+tremelimumab|Tremelimumab|Immune checkpoint inhibitor (CTLA-4)|ici|imm_skin,diarrhoea,fatigue|colitis,imm_hepatitis,endocrine,ild,imm_other|ici
+relatlimab|Relatlimab|Immune checkpoint inhibitor (LAG-3)|ici|imm_skin,fatigue,arthralgia|colitis,imm_hepatitis,endocrine,ild,imm_other|ici
+tdxd|Trastuzumab deruxtecan|Antibody–drug conjugate (HER2 / topoisomerase I)|adc|nausea,fatigue,neutropenia,alopecia,anaemia,diarrhoea|ild,cardiac,febrile_neutropenia|tdxd
+tdm1|Trastuzumab emtansine|Antibody–drug conjugate (HER2 / microtubule)|adc|fatigue,thrombocytopenia,nausea,hepatotoxicity|cardiac,ild,bleeding|her2,tdm1
+sacituzumab|Sacituzumab govitecan|Antibody–drug conjugate (TROP2 / SN-38)|adc|neutropenia,diarrhoea,nausea,alopecia,fatigue|febrile_neutropenia,infusion|sacituzumab
+enfortumab|Enfortumab vedotin|Antibody–drug conjugate (Nectin-4 / MMAE)|adc|rash,neuropathy,fatigue,hyperglycaemia,alopecia,diarrhoea|ild,ocular|enfortumab
+tisotumab|Tisotumab vedotin|Antibody–drug conjugate (tissue factor / MMAE)|adc|ocular,neuropathy,nausea,fatigue,alopecia|bleeding,ild|ocular_adc
+mirvetuximab|Mirvetuximab soravtansine|Antibody–drug conjugate (folate receptor α / DM4)|adc|ocular,fatigue,nausea,neuropathy|ild|ocular_adc
+brentuximab|Brentuximab vedotin|Antibody–drug conjugate (CD30 / MMAE)|adc|neuropathy,neutropenia,fatigue,nausea|febrile_neutropenia,ild,neurotoxicity|vedotin
+polatuzumab|Polatuzumab vedotin|Antibody–drug conjugate (CD79b / MMAE)|adc|neutropenia,neuropathy,thrombocytopenia,diarrhoea|infection,infusion|vedotin
+inotuzumab|Inotuzumab ozogamicin|Antibody–drug conjugate (CD22 / calicheamicin)|adc|neutropenia,thrombocytopenia,fatigue,hepatotoxicity|vod,infection|inotuzumab
+osimertinib|Osimertinib|EGFR tyrosine kinase inhibitor|targeted|diarrhoea,rash,mucositis,fatigue|ild,arrhythmia,cardiac|egfr_tki
+alectinib|Alectinib|ALK inhibitor|targeted|constipation,oedema,arthralgia,fatigue|hepatotoxicity,ild,arrhythmia|
+lorlatinib|Lorlatinib|ALK / ROS1 inhibitor|targeted|hyperlipidaemia,oedema,neuropathy,fatigue|neurotoxicity,ild,arrhythmia|
+sotorasib|Sotorasib|KRAS G12C inhibitor|targeted|diarrhoea,nausea,fatigue,hepatotoxicity|ild|
+crizotinib|Crizotinib|ALK / ROS1 inhibitor|targeted|ocular,nausea,diarrhoea,oedema|hepatotoxicity,ild,arrhythmia|
+capmatinib|Capmatinib|MET inhibitor|targeted|oedema,nausea,fatigue|ild,hepatotoxicity|
+dabrafenib|Dabrafenib|BRAF inhibitor|targeted|pyrexia,rash,arthralgia,fatigue|thickening,ocular|brafmek
+trametinib|Trametinib|MEK inhibitor|targeted|rash,diarrhoea,oedema,hypertension|cardiac,ocular,ild|brafmek
+encorafenib|Encorafenib|BRAF inhibitor|targeted|fatigue,nausea,arthralgia,rash|arrhythmia,thickening|brafmek
+sorafenib|Sorafenib|Multikinase / VEGFR inhibitor|targeted|hfs,diarrhoea,hypertension,fatigue,rash|bleeding,cardiac|antiangiogenic
+lenvatinib|Lenvatinib|Multikinase / VEGFR inhibitor|targeted|hypertension,diarrhoea,appetite,fatigue,proteinuria,hypothyroid|bleeding,vte,perforation|antiangiogenic
+sunitinib|Sunitinib|Multikinase / VEGFR inhibitor|targeted|fatigue,diarrhoea,hfs,hypertension,mucositis,hypothyroid|cardiac,bleeding,thrombocytopenia|antiangiogenic
+regorafenib|Regorafenib|Multikinase / VEGFR inhibitor|targeted|hfs,fatigue,hypertension,diarrhoea|hepatotoxicity,bleeding|antiangiogenic
+cabozantinib|Cabozantinib|Multikinase / VEGFR inhibitor|targeted|hfs,diarrhoea,hypertension,fatigue,appetite|vte,perforation,bleeding|antiangiogenic
+axitinib|Axitinib|VEGFR inhibitor|targeted|hypertension,diarrhoea,fatigue,hfs,hypothyroid|vte,hepatotoxicity|antiangiogenic
+pazopanib|Pazopanib|VEGFR inhibitor|targeted|fatigue,diarrhoea,hypertension,nausea|hepatotoxicity,vte,cardiac|antiangiogenic
+fruquintinib|Fruquintinib|VEGFR inhibitor|targeted|hypertension,fatigue,hfs,diarrhoea|bleeding,vte|antiangiogenic
+vandetanib|Vandetanib|RET / VEGFR / EGFR inhibitor|targeted|diarrhoea,rash,hypertension,fatigue|arrhythmia,ild|antiangiogenic,qt
+selpercatinib|Selpercatinib|RET inhibitor|targeted|hypertension,diarrhoea,fatigue,oedema|hepatotoxicity,arrhythmia|qt
+everolimus|Everolimus|mTOR inhibitor|targeted|mucositis,rash,fatigue,hyperglycaemia,hyperlipidaemia|ild,infection|mtor
+imatinib|Imatinib|BCR-ABL / KIT inhibitor|targeted|oedema,nausea,arthralgia,diarrhoea,rash|hepatotoxicity,neutropenia,cardiac|bcrabl
+dasatinib|Dasatinib|BCR-ABL inhibitor|targeted|neutropenia,thrombocytopenia,diarrhoea,oedema,fatigue|bleeding,arrhythmia|bcrabl
+nilotinib|Nilotinib|BCR-ABL inhibitor|targeted|rash,hyperglycaemia,hyperlipidaemia,hepatotoxicity|arrhythmia,vte|bcrabl,qt
+bosutinib|Bosutinib|BCR-ABL inhibitor|targeted|diarrhoea,nausea,hepatotoxicity,rash|thrombocytopenia,nephrotoxicity|bcrabl
+ponatinib|Ponatinib|BCR-ABL inhibitor|targeted|hypertension,rash,thrombocytopenia,arthralgia|vte,cardiac,hepatotoxicity|bcrabl
+asciminib|Asciminib|BCR-ABL inhibitor (STAMP)|targeted|thrombocytopenia,fatigue,hypertension,arthralgia|arrhythmia|bcrabl
+ivosidenib|Ivosidenib|IDH1 inhibitor|targeted|nausea,diarrhoea,fatigue|arrhythmia,differentiation|qt,idh
+pemigatinib|Pemigatinib|FGFR inhibitor|targeted|hyperphosphataemia,alopecia,mucositis,diarrhoea|ocular|fgfr
+midostaurin|Midostaurin|FLT3 inhibitor|targeted|nausea,rash,mucositis|ild,arrhythmia|qt
+gilteritinib|Gilteritinib|FLT3 inhibitor|targeted|hepatotoxicity,anaemia,arthralgia,fatigue|differentiation,arrhythmia,febrile_neutropenia|qt,idh
+venetoclax|Venetoclax|BCL-2 inhibitor|targeted|neutropenia,nausea,diarrhoea,fatigue|tls,infection|venetoclax
+ibrutinib|Ibrutinib|BTK inhibitor|targeted|diarrhoea,rash,arthralgia,hypertension|bleeding,arrhythmia,infection|btk
+acalabrutinib|Acalabrutinib|BTK inhibitor|targeted|diarrhoea,arthralgia,fatigue,neutropenia|bleeding,arrhythmia,infection|btk
+zanubrutinib|Zanubrutinib|BTK inhibitor|targeted|neutropenia,infection,rash,diarrhoea|bleeding,arrhythmia|btk
+pirtobrutinib|Pirtobrutinib|BTK inhibitor (non-covalent)|targeted|fatigue,diarrhoea,neutropenia|bleeding,arrhythmia,infection|btk
+ruxolitinib|Ruxolitinib|JAK inhibitor|targeted|anaemia,thrombocytopenia,fatigue|infection,opportunistic|jak
+fedratinib|Fedratinib|JAK inhibitor|targeted|nausea,diarrhoea,anaemia|neurotoxicity,thrombocytopenia|jak
+avapritinib|Avapritinib|KIT / PDGFRA inhibitor|targeted|oedema,nausea,fatigue,anaemia|neurotoxicity,bleeding|
+vemurafenib|Vemurafenib|BRAF inhibitor|targeted|rash,arthralgia,fatigue|thickening,arrhythmia,hepatotoxicity|brafmek
+nirogacestat|Nirogacestat|Gamma-secretase inhibitor|targeted|diarrhoea,rash,nausea,fatigue|electrolytes|
+vismodegib|Vismodegib|Hedgehog inhibitor|targeted|arthralgia,alopecia,fatigue,appetite|hepatotoxicity|
+bexarotene|Bexarotene|Retinoid|other|hyperlipidaemia,hypothyroid,rash|hepatotoxicity|
+olaparib|Olaparib|PARP inhibitor|targeted|nausea,fatigue,anaemia|secondary,ild,neutropenia|parp
+niraparib|Niraparib|PARP inhibitor|targeted|thrombocytopenia,anaemia,nausea,fatigue,hypertension|secondary,neutropenia|parp
+palbociclib|Palbociclib|CDK4/6 inhibitor|targeted|neutropenia,fatigue,nausea,mucositis|ild,infection|cdk46
+ribociclib|Ribociclib|CDK4/6 inhibitor|targeted|neutropenia,nausea,fatigue|arrhythmia,hepatotoxicity,ild|cdk46,qt
+abemaciclib|Abemaciclib|CDK4/6 inhibitor|targeted|diarrhoea,neutropenia,fatigue,nausea|vte,ild,hepatotoxicity|cdk46
+cdk46|CDK4/6 inhibitor (agent to be specified)|CDK4/6 inhibitor|targeted|neutropenia,fatigue,nausea,diarrhoea|ild,vte,hepatotoxicity|cdk46
+lenalidomide|Lenalidomide|Immunomodulatory drug|imid|neutropenia,thrombocytopenia,fatigue,rash,constipation,diarrhoea|vte,secondary|imid
+pomalidomide|Pomalidomide|Immunomodulatory drug|imid|neutropenia,fatigue,constipation|vte,infection|imid
+thalidomide|Thalidomide|Immunomodulatory drug|imid|constipation,neuropathy,fatigue,rash|vte,arrhythmia|imid
+bortezomib|Bortezomib|Proteasome inhibitor|proteasome|neuropathy,thrombocytopenia,constipation,diarrhoea,fatigue|opportunistic|bortezomib
+carfilzomib|Carfilzomib|Proteasome inhibitor|proteasome|fatigue,anaemia,thrombocytopenia,hypertension|cardiac,nephrotoxicity|carfilzomib
+dexamethasone|Dexamethasone|Corticosteroid|supportive|steroid|infection|
+prednisone|Prednisone / prednisolone|Corticosteroid|supportive|steroid|infection|
+teclistamab|Teclistamab|Bispecific antibody (BCMA × CD3)|bispecific|crs,neutropenia,infection,injection,fatigue|icans,opportunistic|bispecific
+mosunetuzumab|Mosunetuzumab|Bispecific antibody (CD20 × CD3)|bispecific|crs,rash,neutropenia,fatigue|icans,infection|bispecific
+blinatumomab|Blinatumomab|Bispecific antibody (CD19 × CD3)|bispecific|pyrexia,infection,neutropenia|crs,icans|bispecific
+tebentafusp|Tebentafusp|Bispecific protein (gp100 × CD3)|bispecific|rash,pyrexia,fatigue,nausea|crs,hepatotoxicity|bispecific
+cart|CAR-T cell therapy (product-specific)|Cellular therapy|cellular|crs,neutropenia,thrombocytopenia,fatigue|icans,infection,opportunistic|bispecific
+tarlatamab|Tarlatamab|Bispecific antibody (DLL3 × CD3)|bispecific|crs,appetite,fatigue|icans,neutropenia|bispecific
+fulvestrant|Fulvestrant|Oestrogen receptor degrader|endocrine|hotflush,injection,arthralgia,fatigue|hepatotoxicity|endocrine_breast
+letrozole|Letrozole|Aromatase inhibitor|endocrine|hotflush,arthralgia,fatigue|bone|endocrine_breast
+anastrozole|Anastrozole|Aromatase inhibitor|endocrine|hotflush,arthralgia,fatigue|bone|endocrine_breast
+exemestane|Exemestane|Aromatase inhibitor|endocrine|hotflush,arthralgia,fatigue|bone|endocrine_breast
+et|Endocrine therapy (agent to be specified)|Endocrine therapy|endocrine|hotflush,arthralgia,fatigue|bone|endocrine_breast
+tamoxifen|Tamoxifen|Selective oestrogen receptor modulator|endocrine|hotflush,fatigue|vte|endocrine_breast,tamoxifen
+adt|Androgen-deprivation therapy (GnRH agonist / antagonist)|Androgen deprivation|endocrine|hotflush,fatigue|bone|adt
+abiraterone|Abiraterone + prednisone|Androgen synthesis inhibitor|endocrine|fatigue,hypertension,oedema,electrolytes|hepatotoxicity,cardiac|abiraterone
+enzalutamide|Enzalutamide|Androgen receptor inhibitor|endocrine|fatigue,hotflush,hypertension|neurotoxicity,bone|enzalutamide
+octreotide|Octreotide LAR|Somatostatin analogue|endocrine|diarrhoea,nausea,injection,hyperglycaemia|gallstones|ssa
+lanreotide|Lanreotide|Somatostatin analogue|endocrine|diarrhoea,nausea,injection,hyperglycaemia|gallstones|ssa
+megestrol|Megestrol acetate|Progestogen|endocrine|oedema,hotflush,hyperglycaemia|vte|
+lutetium|Lutetium-177 DOTATATE|Radioligand therapy|other|nausea,fatigue,thrombocytopenia|nephrotoxicity,secondary|
+ifn|Pegylated interferon alfa|Interferon|other|fatigue,pyrexia,arthralgia,injection|neurotoxicity,hepatotoxicity,hypothyroid|
+atra|Tretinoin (ATRA)|Retinoid|other|rash,nausea|differentiation|apl
+ato|Arsenic trioxide|Arsenical|other|fatigue,nausea,hepatotoxicity|differentiation,arrhythmia|apl,qt

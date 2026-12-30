@@ -1,0 +1,658 @@
+<!doctype html>    
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#103353"><title>OncoSafety OPD | Treatment toxicity review</title>    
+<style>    
+:root{--ink:#193044;--muted:#526577;--blue:#096f9c;--navy:#102f4d;--light:#eff6f8;--line:#d4e2e9;--warn:#fff3df;--danger:#fff0ee;--ok:#eaf7ee;--paper:#fff}*{box-sizing:border-box}body{margin:0;background:#eef3f6;color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Arial,sans-serif}header{background:linear-gradient(120deg,#0e2d49,#0b6578);color:#fff;padding:18px max(16px,calc((100vw - 1260px)/2))}h1{font-size:clamp(23px,3vw,32px);margin:0}h2{font-size:21px;margin:0 0 10px}h3{font-size:16px;margin:0 0 6px}p{margin:8px 0}small,.muted{color:var(--muted)}header small{color:#d5eaf1}.shell{max-width:1260px;margin:22px auto;padding:0 16px}.notice{background:#fef7e7;border:1px solid #eacb81;border-radius:12px;padding:12px 15px;margin-bottom:18px}.layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(310px,.85fr);gap:18px}.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px;box-shadow:0 2px 10px #0d304008}.card h2 span{font-size:12px;color:#fff;background:var(--blue);border-radius:100px;padding:3px 9px;vertical-align:middle;margin-right:6px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px}.wide{grid-column:1/-1}label{display:block;font-weight:650;font-size:13px;color:#26435a;margin-bottom:4px}input,select,textarea{font:inherit;width:100%;border:1px solid #bacbd6;border-radius:8px;padding:10px 11px;background:#fff;color:var(--ink);min-height:43px}textarea{min-height:70px;resize:vertical}input:focus,select:focus,textarea:focus{outline:3px solid #c9e7f6;border-color:var(--blue)}.help{font-size:12px;color:#596e7b;margin-top:3px}.pill{display:inline-block;background:#e4f3f8;color:#075d75;border-radius:20px;padding:3px 10px;font-size:12px;font-weight:700}.state{border-radius:10px;padding:11px 12px;margin:10px 0;background:var(--light);border:1px solid var(--line)}.state.warn{background:var(--warn);border-color:#efce90}.state.bad{background:var(--danger);border-color:#e8b3ad}.state.good{background:var(--ok);border-color:#b9d9c7}button{font:inherit;font-weight:650;cursor:pointer;border:0;border-radius:9px;padding:10px 13px;min-height:42px;background:#0a668a;color:#fff}button.secondary{background:#eaf1f5;color:#17435c;border:1px solid #cbdde7}button:focus-visible{outline:3px solid #f2a751;outline-offset:2px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin:10px 0}#doctorText,#patientText{white-space:pre-wrap;overflow-wrap:anywhere;font:13px/1.55 ui-monospace,Consolas,monospace;background:#f8fbfd;border:1px solid var(--line);border-radius:9px;padding:15px;max-height:440px;overflow:auto}.scroll{max-height:320px;overflow:auto}.tip{color:#667e8b;font-size:12px}.section-head{display:flex;justify-content:space-between;gap:12px;align-items:center}.sticky{position:sticky;top:10px;align-self:start}.source-list{font-size:12px;padding-left:18px;margin:8px 0}.source-list a{color:#006b92}.cols{display:grid;grid-template-columns:1fr 1fr;gap:14px}.hidden{display:none!important}.subheading{font-weight:750;color:#31546c;margin:12px 0 7px}.badge{font-weight:750;letter-spacing:.01em}.footer{padding:8px 0 30px;color:#536b7c;font-size:12px}.btnrow{margin:0 0 12px}.check{display:flex;align-items:center;gap:9px}.check input{width:auto;min-height:auto}.meta{font-size:13px;color:#4d6d7d}.break{height:10px}@media(max-width:950px){.layout{display:block}.sticky{position:static}}@media(max-width:560px){.grid,.cols{grid-template-columns:1fr}.card{padding:16px}.shell{margin:12px auto}.wide{grid-column:auto}header{padding:15px}input,select{font-size:16px}}@media print{header,.notice,.form-column,.actions,.source-list,.footer,.no-print{display:none!important}body{background:white;font-size:12px}.shell{max-width:none;margin:0;padding:0}.layout{display:block}.card{border:none;box-shadow:none;margin:0;padding:0}.sticky{position:static}#resultDoctor,#resultPatient{display:none}body.print-doctor #resultDoctor,body.print-patient #resultPatient{display:block}#doctorText,#patientText{max-height:none;overflow:visible;border:0;padding:0;background:none;font:12pt/1.4 Arial, sans-serif;white-space:pre-wrap}.card h2{padding:10px 0}button{display:none}}    
+</style></head><body><header><h1>OncoSafety <span style="font-weight:400;color:#bde8ee">OPD</span></h1><small>Adult systemic anticancer therapy · Rapid clinical assessment · v3.2, 30 Dec 2026 — integrated formatted reports + Word</small></header>    
+<main class="shell"><div class="notice"><b>Clinical decision support — not a prescribing or treatment-clearance system.</b> Numeric severe-toxicity risk is shown only when a cited model or matching clinical trial supports it. For many younger adults, haematological cancers, targeted agents, ADCs and immunotherapies, a validated personal percentage is not available. Review protocol, local guidelines and baseline organ function before treating. Nothing is sent to a server; entries are not saved.</div>    
+<div class="layout"><div class="form-column">    
+<section class="card"><h2><span>1</span> Disease &amp; intent</h2><div class="grid">  <div><label for="patientId">Patient label (optional; avoid identifiers)</label><input id="patientId" placeholder="e.g. OPD-001"></div><div><label for="cancer">Malignancy</label><select id="cancer" required><option value="">Choose a malignancy…</option><optgroup label="SOLID — gastrointestinal"><option value="Pancreatic ductal adenocarcinoma">Pancreatic ductal adenocarcinoma</option><option value="Colorectal cancer">Colorectal cancer</option><option value="Rectal cancer">Rectal cancer</option><option value="Gastric / GEJ cancer">Gastric / GEJ cancer</option><option value="Esophageal cancer">Esophageal cancer</option><option value="Hepatocellular carcinoma">Hepatocellular carcinoma</option><option value="Biliary tract cancer">Biliary tract cancer</option><option value="Small bowel cancer">Small bowel cancer</option><option value="Anal cancer">Anal cancer</option><option value="Pancreatic neuroendocrine carcinoma (poorly differentiated)">Pancreatic neuroendocrine carcinoma (poorly differentiated)</option><option value="Pancreatic neuroendocrine tumour">Pancreatic neuroendocrine tumour</option><option value="Appendiceal carcinoma">Appendiceal carcinoma</option><option value="Gastrointestinal stromal tumour (GIST)">Gastrointestinal stromal tumour (GIST)</option><option value="Gallbladder carcinoma">Gallbladder carcinoma</option><option value="Ampullary carcinoma">Ampullary carcinoma</option><option value="Cholangiocarcinoma (intrahepatic)">Cholangiocarcinoma (intrahepatic)</option><option value="Cholangiocarcinoma (extrahepatic)">Cholangiocarcinoma (extrahepatic)</option><option value="Hepatoblastoma (adult)">Hepatoblastoma (adult)</option><option value="Gastroenteropancreatic neuroendocrine carcinoma">Gastroenteropancreatic neuroendocrine carcinoma</option></optgroup><optgroup label="SOLID — thoracic / breast"><option value="Non-small cell lung cancer">Non-small cell lung cancer</option><option value="Small-cell lung cancer">Small-cell lung cancer</option><option value="Breast cancer">Breast cancer</option><option value="Thymic carcinoma">Thymic carcinoma</option><option value="Mesothelioma">Mesothelioma</option><option value="Breast phyllodes tumour (malignant)">Breast phyllodes tumour (malignant)</option><option value="Thymoma">Thymoma</option><option value="Tracheal carcinoma">Tracheal carcinoma</option><option value="Pleural malignancy (other)">Pleural malignancy (other)</option><option value="Pulmonary carcinoid tumour">Pulmonary carcinoid tumour</option></optgroup><optgroup label="SOLID — genitourinary"><option value="Prostate cancer">Prostate cancer</option><option value="Urothelial carcinoma">Urothelial carcinoma</option><option value="Renal cell carcinoma">Renal cell carcinoma</option><option value="Testicular germ-cell tumour">Testicular germ-cell tumour</option><option value="Penile squamous carcinoma">Penile squamous carcinoma</option><option value="Upp  
+er tract urothelial carcinoma">Upper tract urothelial carcinoma</option><option value="Bladder small cell / neuroendocrine carcinoma">Bladder small cell / neuroendocrine carcinoma</option><option value="Adrenocortical carcinoma">Adrenocortical carcinoma</option><option value="Pheochromocytoma / paraganglioma">Pheochromocytoma / paraganglioma</option><option value="Urethral carcinoma">Urethral carcinoma</option><option value="Primary testicular lymphoma">Primary testicular lymphoma</option></optgroup><optgroup label="SOLID — gynaecology"><option value="Ovarian / fallopian / peritoneal cancer">Ovarian / fallopian / peritoneal cancer</option><option value="Cervical cancer">Cervical cancer</option><option value="Endometrial cancer">Endometrial cancer</option><option value="Vulvar cancer">Vulvar cancer</option><option value="Vaginal cancer">Vaginal cancer</option><option value="Gestational trophoblastic neoplasia">Gestational trophoblastic neoplasia</option><option value="Uterine sarcoma">Uterine sarcoma</option><option value="Ovarian germ cell tumour">Ovarian germ cell tumour</option><option value="Ovarian sex cord–stromal tumour">Ovarian sex cord–stromal tumour</option><option value="Primary peritoneal mesothelioma">Primary peritoneal mesothelioma</option></optgroup><optgroup label="SOLID — head, neck, skin &amp; other"><option value="Head and neck squamous carcinoma">Head and neck squamous carcinoma</option><option value="Thyroid carcinoma">Thyroid carcinoma</option><option value="Melanoma">Melanoma</option><option value="Cutaneous squamous carcinoma">Cutaneous squamous carcinoma</option><option value="Soft tissue sarcoma">Soft tissue sarcoma</option><option value="Osteosarcoma">Osteosarcoma</option><option value="Glioblastoma / high-grade glioma">Glioblastoma / high-grade glioma</option><option value="Neuroendocrine tumour (well-differentiated)">Neuroendocrine tumour (well-differentiated)</option><option value="Oropharyngeal squamous carcinoma (HPV-associated)">Oropharyngeal squamous carcinoma (HPV-associated)</option><option value="Nasopharyngeal carcinoma">Nasopharyngeal carcinoma</option><option value="Salivary gland carcinoma">Salivary gland carcinoma</option><option value="Oral cavity squamous carcinoma">Oral cavity squamous carcinoma</option><option value="Laryngeal carcinoma">Laryngeal carcinoma</option><option value="Hypopharyngeal carcinoma">Hypopharyngeal carcinoma</option><option value="Sinonasal carcinoma">Sinonasal carcinoma</option><option value="Anaplastic thyroid carcinoma">Anaplastic thyroid carcinoma</option><option value="Medullary thyroid carcinoma">Medullary thyroid carcinoma</option><option value="Merkel cell carcinoma">Merkel cell carcinoma</option><option value="Basal cell carcinoma (advanced)">Basal cell carcinoma (advanced)</option><option value="Cutaneous T-cell lymphoma / mycosis fungoides">Cutaneous T-cell lymphoma / mycosis fungoides</option><option value="Ewing sarcoma (adult)">Ewing sarcoma (adult)</option><option value="Chondrosarcoma">Chondrosarcoma</option><option value="Gastrointestinal stromal sarcoma">Gastrointestinal stromal sarcoma</option><option value="Dermatofibrosarcoma protuberans">Dermatofibrosarcoma protuberans</option><option value="Desmoid-type fibromatosis">Desmoid-type fibromatosis</option><option value="Primary CNS lymphoma">Primary CNS lymphoma</option><option value="Meningioma (high grade)">Meningioma (high grade)</option><option value="Medulloblastoma (adult)">Medulloblastoma (adult)</option><option value="Low-grade glioma">Low-grade glioma</option><option value="Cancer of unknown primary (CUP)">Cancer of unknown primary (CUP)</option><option value="Ocular / uveal melanoma">Ocular / uveal melanoma</option><option value="Retinoblastoma (adult/rare)">Retinoblastoma (adult/rare)</option></optgroup><optgroup label="HAEMATOLOGICAL"><option value="Diffuse large B-cell lymphoma">Diffuse large B-cell lymphoma</option><option value="Follicular lymphoma">Follicular lymphoma</option><option value="Hodgkin lymphoma">Hodgkin lymphoma</option><option value="Chronic lymphocytic leukaemia">Chronic lymphocytic leukaemia</option><option value="Acute myeloid leukaemia">Acute myeloid leukaemia</option><option value="Acute lymphoblastic leukaemia">Acute lymphoblastic leukaemia</option><option value="Chronic myeloid leukaemia">Chronic myeloid leukaemia</option><option value="Multiple myeloma">Multiple myeloma</option><option value="Myelodysplastic neoplasm">Myelodysplastic neoplasm</option><option value="Myeloproliferative neoplasm">Myeloproliferative neoplasm</option><option value="Peripheral T-cell lymphoma">Peripheral T-cell lymphoma</option><option value="Mantle cell lymphoma">Mantle cell lymphoma</option><option value="Marginal zone lymphoma">Marginal zone lymphoma</option><option value="Burkitt lymphoma">Burkitt lymphoma</option><option value="Primary mediastinal B-cell lymphoma">Primary mediastinal B-cell lymphoma</option><option value="Waldenström macroglobulinemia / LPL">Waldenström macroglobulinemia / LPL</option><option value="Hairy cell leukaemia">Hairy cell leukaemia</option><option value="T-cell acute lymphoblastic leukaemia">T-cell acute lymphoblastic leukaemia</option><option value="B-cell acute lymphoblastic leukaemia">B-cell acute lymphoblastic leukaemia</option><option value="Adult T-cell leukaemia/lymphoma">Adult T-cell leukaemia/lymphoma</option><option value="Plasma cell leukaemia">Plasma cell leukaemia</option><option value="Systemic mastocytosis">Systemic mastocytosis</option><option value="Chronic myelomonocytic leukaemia">Chronic myelomonocytic leukaemia</option><option value="Essential thrombocythaemia">Essential thrombocythaemia</option><option value="Polycythaemia vera">Polycythaemia vera</option><option value="Primary myelofibrosis">Primary myelofibrosis</option><option value="Langerhans cell histiocytosis">Langerhans cell histiocytosis</option><option value="Histiocytic / dendritic cell neoplasm">Histiocytic / dendritic cell neoplasm</option></optgroup><optgroup label="OTHER / rare / unlisted"><option value="Other / unlisted malignancy (specify diagnosis)">Other / unlisted malignancy (specify diagnosis)</option></optgroup></select><div class="help">111 diagnosis families; choose “Other / unlisted” for rare entities. If using a phone, download the HTML and open it in Safari/Chrome, not a cloud document preview.</div></div>    
+<div><label for="intent">Treatment setting</label><select id="intent"><option value="metastatic">Metastatic / advanced systemic</option><option value="locally">Locally advanced / unresectable</option><option value="neo">Neoadjuvant</option><option value="adj">Adjuvant / post-operative</option><option value="def">Definitive / curative systemic</option><option value="relapse">Relapsed / refractory</option><option value="maint">Maintenance / consolidation</option></select></div>    
+<div><label for="histology">Pathology / subtype (free text)</label><input id="histology" placeholder="e.g. ductal adenocarcinoma, ER+/HER2−"></div><div><label for="biomarkers">Biomarker status (optional)</label><input id="biomarkers" placeholder="e.g. BRCA, EGFR, PD-L1, MSI, CD30"></div><div><label for="line">Systemic treatment line</label><select id="line"><option value="">Not recorded</option><option value="first">First line / treatment-naive for this setting</option><option value="later">Second or subsequent line</option><option value="retreatment">Retreatment after prior exposure</option></select></div>    
+<div class="wide" id="rareBox" hidden><label for="rareCancer">Specify exact rare / unlisted diagnosis *</label><input id="rareCancer" placeholder="e.g. NUT carcinoma; add site, histology"></div>  
+<div class="wide"><label for="stageSystem">Disease staging / prognostic framework</label><select id="stageSystem"><option>AJCC / UICC site-specific TNM</option><option>FIGO (gynaecological)</option><option>Lugano / Ann Arbor (lymphoma)</option><option>R-ISS / R2-ISS (myeloma)</option><option>ELN 2022 / MRD / disease status (AML)</option><option>Other / clinician-specified</option></select><div class="help" id="stageHelp">Cancer type determines the relevant staging framework. Record clinician-confirmed stage; group calculation is not universal.</div></div>  
+<div id="pancreasT"><label for="tStage">Primary tumour — T (site-specific meaning)</label><select id="tStage"><option value="">TX / not assessed</option><option>Tis</option><option>T0</option><option>T1</option><option>T2</option><option>T3</option><option>T4</option><option>TX</option></select></div>  
+<div id="pancreasN"><label for="nStage">Regional nodes — N (site-specific meaning)</label><select id="nStage"><option value="">NX / not assessed</option><option>N0</option><option>N1</option><option>N2</option><option>N3</option><option>NX</option></select></div>  
+<div id="pancreasM"><label for="mStage">Distant metastases — M</label><select id="mStage"><option value="">MX / not assessed</option><option>M0</option><option>M1</option><option>MX</option></select></div>  
+<div class="wide"><label for="genericStage">Clinician-confirmed stage / risk category</label><select id="genericStage"><option value="">Not assessed / unknown</option><option>Stage 0</option><option>Stage I</option><option>Stage IA</option><option>Stage IB</option><option>Stage II</option><option>Stage IIA</option><option>Stage IIB</option><option>Stage IIC</option><option>Stage III</option><option>Stage IIIA</option><option>Stage IIIB</option><option>Stage IIIC</option><option>Stage IV</option><option>Stage IVA</option><option>Stage IVB</option><option>Limited stage</option><option>Extensive stage</option><option>Low risk</option><option>Intermediate risk</option><option>High risk</option><option>Very high risk</option><option>Chronic phase</option><option>Accelerated phase</option><option>Blast phase</option><option>Remission / MRD-negative</option><option>Relapsed / refractory</option><option value="other">Other (describe below)</option></select></div>  
+<div class="wide"><label for="stageDetail">Subtype / stage details / additional prognostic risk</label><input id="stageDetail" placeholder="e.g. FIGO IIIC1; R-ISS II; Rai III; ELN adverse; HPV+ / p16+; PSA/Gleason grade"></div>  
+<div id="panStageLabel" class="wide state">Select staging information for this malignancy.</div>  
+<div class="wide help"><b>Only pancreatic ductal adenocarcinoma has an automatic AJCC 8 stage-group calculation in this edition.</b> For all other cancers, a stage can be recorded using the appropriate system; a generic TNM-to-stage conversion would be misleading. Lymphoma/leukaemia and myeloma do not use standard solid-tumour TNM staging.</div></div></section>    
+<section class="card"><h2><span>2</span> Regimen &amp; therapy type</h2><div class="grid"><div class="wide"><label for="regimen">Common regimens for selected diagnosis and setting</label><select id="regimen"><option value="">Enable JavaScript in your browser to load regimens; or enter a custom drug after opening the HTML locally</option></select><div class="help">Examples only. Stage, molecular eligibility, line of therapy, histology and local availability must be checked by the treating oncologist.</div></div><div class="wide hidden" id="customRegBox"><label for="customReg">Other regimen / exact drug names</label><input id="customReg" placeholder="Enter exact generic drug(s)"></div><div><label for="modality">Therapy class</label><select id="modality"><option value="cyto">Cytotoxic chemotherapy</option><option value="ici">Immunotherapy / checkpoint inhibitor</option><option value="target">Targeted therapy</option><option value="adc">Antibody–drug conjugate</option><option value="mixed">Combination / mixed classes</option></select></div><div><label for="dose">Initial dose intensity</label><select id="dose"><option value="">Select</option><option value="standard">Full / standard</option><option value="reduced">Reduced / modified</option></select></div><div><label for="fnRisk">Protocol febrile-neutropenia (FN) risk</label><select id="fnRisk"><option value="unknown">Unknown / verify protocol</option><option value="high">≥20%</option><option value="medium">10–&lt;20%</option><option value="low">&lt;10%</option><option value="na">Not applicable</option></select></div><div><label for="emetogenic">Emetic risk (verify protocol)</label><select id="emetogenic"><option value="unknown">Unknown</option><option value="high">High</option><option value="moderate">Moderate</option><option value="low">Low / minimal</option><option value="na">Not applicable</option></select></div></div><div id="regInfo" class="state"></div></section>    
+<section class="card"><h2><span>3</span> Patient &amp; baseline labs</h2><div class="grid">    
+<div><label for="age">Age (years) *</label><input id="age" inputmode="numeric" type="number" min="18" max="110" placeholder="e.g. 58"></div><div><label for="sex">Sex for Hb threshold (CARG) *</label><select id="sex"><option value="">Select</option><option value="female">Female</option><option value="male">Male</option><option value="other">Threshold not specified / needs review</option></select></div>    
+<div><label for="ecog">ECOG performance status</label><select id="ecog"><option value="">Unknown</option><option>0</option><option>1</option><option>2</option><option>3</option><option>4</option></select></div><div><label for="charlson">Charlson comorbidity index (optional)</label><input id="charlson" type="number" min="0" max="30" placeholder="Total; do not add age twice"></div>    
+<div><label for="hb">Haemoglobin (g/dL) *</label><input id="hb" type="number" min="1" max="25" step="0.1" placeholder="e.g. 10.5"></div><div><label for="anc">ANC (×10⁹/L)</label><input id="anc" type="number" min="0" max="80" step="0.1" placeholder="e.g. 2.5"></div>    
+<div><label for="platelets">Platelets (×10⁹/L)</label><input id="platelets" type="number" min="0" max="1600" step="1" placeholder="e.g. 185"></div><div><label for="albumin">Albumin (g/dL)</label><input id="albumin" type="number" min="0" max="8" step="0.1" placeholder="e.g. 3.5"></div>    
+<div><label for="bili">Total bilirubin (mg/dL)</label><input id="bili" type="number" min="0" max="100" step="0.1" placeholder="e.g. 0.9"></div><div><label for="ast">AST or ALT (×ULN, higher value)</label><input id="ast" type="number" min="0" max="100" step="0.1" placeholder="e.g. 1.2"></div>    
+<div><label for="crcl">Creatinine clearance (mL/min) *</label><input id="crcl" type="number" min="1" max="250" step="0.1" placeholder="Estimate / measured CrCl"></div><div><label for="sodium">Sodium (mmol/L)</label><input id="sodium" type="number" min="100" max="180" step="1" placeholder="Optional"></div>    
+<div class="wide help">* Required for CARG when applicable. Input CrCl, not eGFR, for the original CARG item; verify estimation method. Lab flags are screening prompts and not protocol-specific dose thresholds. Add other tests (e.g. ECG, LVEF, HBV, LFTs, thyroid, pregnancy testing) when required by the drug.</div></div></section>    
+<section class="card"><h2><span>4</span> Five quick functional questions</h2><p class="help">Choose Yes, No or Unknown. These items are essential for calculating CARG in adults ≥65 with solid cancers on cytotoxic chemotherapy.</p><div class="grid" id="functionGrid"><div><label for="hearing">Hearing fair/poor or deaf?</label><select id="hearing" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="falls">At least one fall in last 6 months?</label><select id="falls" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="medHelp">Need help taking medicines?</label><select id="medHelp" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="walk">Limited walking one block?</label><select id="walk" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="social">Health limits social activities?</label><select id="social" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div></div><div class="subheading">Additional risk flags</div><div class="grid"><div><label for="infection">Active infection / fever now?</label><select id="infection" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="priorFN">Prior neutropenic fever?</label><select id="priorFN" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="neuropathy">Significant baseline neuropathy?</label><select id="neuropathy" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="cardiac">Important cardiac / pulmonary disease?</label><select id="cardiac" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="allergy">Prior severe drug reaction?</label><select id="allergy" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div><div><label for="support">Limited home support / poor oral intake?</label><select id="support" class="tri"><option value="">Unknown / not assessed</option><option value="no">No</option><option value="yes">Yes</option></select></div></div></section>    
+<section class="card"><h2><span>5</span> Generate</h2><div class="actions"><button id="generate">Generate assessments</button><button class="secondary" id="reset">Clear all</button></div><p class="help">Neither the CARG percentage nor published trial adverse-event rates measure an individual's exact chance of toxicity; they should not be combined or used to clear a patient for therapy.</p></section>    
+</div><div class="results-column sticky"><section class="card" id="resultDoctor"><div class="section-head"><h2>Doctor assessment</h2><span class="pill">Clinical</span></div><div id="status" class="state">Fill in the form and select <b>Generate assessments</b>.</div><div class="actions"><button class="secondary" id="copyDoctor">Copy doctor's text</button><button class="secondary" id="printDoctor">Print</button></div><div id="doctorText" role="region" aria-live="polite">No assessment generated yet.</div></section><section class="card" id="resultPatient"><div class="section-head"><h2>Patient counselling</h2><span class="pill">Plain language</span></div><div class="actions"><button class="secondary" id="copyPatient">Copy patient text</button><button class="secondary" id="printPatient">Print</button></div><div id="patientText" role="region" aria-live="polite">No counselling sheet generated yet.</div></section><section class="card no-print"><h3>Evidence and limitations</h3><ul class="source-list"><li><a href="https://pubmed.ncbi.nlm.nih.gov/21810685/" target="_blank" rel="noopener">Original CARG study (Hurria 2011)</a>: 500 adults ≥65 with solid cancers; severe grade 3–5 cytotoxic chemotherapy adverse events; 30%, 52%, 83% by score band.</li><li><a href="https://cardvasc.org/docs/tools/calculators/carg-chemotherapy-toxicity-tool" target="_blank" rel="noopener">CARG item weights and thresholds</a>.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/37459573/" target="_blank" rel="noopener">ASCO geriatric assessment update</a> and <a href="https://acsjournals.onlinelibrary.wiley.com/doi/10.1002/cncr.26646" target="_blank" rel="noopener">CRASH development</a> (more extensive; not implemented).</li><li><a href="https://www.cancer.gov/about-cancer/diagnosis-staging/staging" target="_blank" rel="noopener">NCI cancer staging overview</a>: TNM, specific staging and prognostic schemes vary by malignancy.</li><li><a href="https://www.pathologyoutlines.com/topic/pancreastnm.html" target="_blank" rel="noopener">AJCC 8 pancreatic stage groups</a>; <a href="https://www.cancer.gov/types/pancreatic/hp/pancreatic-treatment-pdq" target="_blank" rel="noopener">NCI pancreatic treatment</a>.</li><li><a href="https://pubmed.ncbi.nlm.nih.gov/37708904/" target="_blank" rel="noopener">NAPOLI 3</a> (regimen trial, selected first-line metastatic PDAC participants with ECOG 0–1); <a href="https://pubmed.ncbi.nlm.nih.gov/21561347/" target="_blank" rel="noopener">ACCORD 11</a> (full-dose FOLFIRINOX); <a href="https://pubmed.ncbi.nlm.nih.gov/24131140/" target="_blank" rel="noopener">MPACT</a> (gemcitabine + nab-paclitaxel).</li><li><a href="https://www.guidelinecentral.com/insights/mar-2026-asco-whitebloodcellgrowthfactors-guideline-spotlight/" target="_blank" rel="noopener">ASCO 2026 G-CSF guidance</a>; <a href="https://pubmed.ncbi.nlm.nih.gov/38127246/" target="_blank" rel="noopener">MASCC/ESMO high-emetic-risk prophylaxis</a>.</li><li><a href="https://dctd.cancer.gov/research/ctep-trials/for-sites/adverse-events/ctcae-v5-8x11.pdf" target="_blank" rel="noopener">CTCAE v5 severity terminology</a>.</li></ul><p class="tip">All listed diseases have an explicit staging framework selector and clinician-recorded stage. Only exocrine pancreatic cancer has an automated stage-group calculation. An unlisted malignancy can be specified manually; no universal site-independent TNM stage computation is implied. Offline single-file application. Outputs are generated on your device.</p></section></div></div><div class="footer">For clinicians. Not a medical device or validated integrated risk model. No prescription doses, automated medical clearance, or data persistence.</div></main>    
+<script>    
+'use strict';    
+const D = (id)=>document.getElementById(id);    
+const cancerCategories = {  
+  "SOLID — gastrointestinal": [  
+    "Pancreatic ductal adenocarcinoma",  
+    "Colorectal cancer",  
+    "Rectal cancer",  
+    "Gastric / GEJ cancer",  
+    "Esophageal cancer",  
+    "Hepatocellular carcinoma",  
+    "Biliary tract cancer",  
+    "Small bowel cancer",  
+    "Anal cancer",  
+    "Pancreatic neuroendocrine carcinoma (poorly differentiated)",  
+    "Pancreatic neuroendocrine tumour",  
+    "Appendiceal carcinoma",  
+    "Gastrointestinal stromal tumour (GIST)",  
+    "Gallbladder carcinoma",  
+    "Ampullary carcinoma",  
+    "Cholangiocarcinoma (intrahepatic)",  
+    "Cholangiocarcinoma (extrahepatic)",  
+    "Hepatoblastoma (adult)",  
+    "Gastroenteropancreatic neuroendocrine carcinoma"  
+  ],  
+  "SOLID — thoracic / breast": [  
+    "Non-small cell lung cancer",  
+    "Small-cell lung cancer",  
+    "Breast cancer",  
+    "Thymic carcinoma",  
+    "Mesothelioma",  
+    "Breast phyllodes tumour (malignant)",  
+    "Thymoma",  
+    "Tracheal carcinoma",  
+    "Pleural malignancy (other)",  
+    "Pulmonary carcinoid tumour"  
+  ],  
+  "SOLID — genitourinary": [  
+    "Prostate cancer",  
+    "Urothelial carcinoma",  
+    "Renal cell carcinoma",  
+    "Testicular germ-cell tumour",  
+    "Penile squamous carcinoma",  
+    "Upper tract urothelial carcinoma",  
+    "Bladder small cell / neuroendocrine carcinoma",  
+    "Adrenocortical carcinoma",  
+    "Pheochromocytoma / paraganglioma",  
+    "Urethral carcinoma",  
+    "Primary testicular lymphoma"  
+  ],  
+  "SOLID — gynaecology": [  
+    "Ovarian / fallopian / peritoneal cancer",  
+    "Cervical cancer",  
+    "Endometrial cancer",  
+    "Vulvar cancer",  
+    "Vaginal cancer",  
+    "Gestational trophoblastic neoplasia",  
+    "Uterine sarcoma",  
+    "Ovarian germ cell tumour",  
+    "Ovarian sex cord–stromal tumour",  
+    "Primary peritoneal mesothelioma"  
+  ],  
+  "SOLID — head, neck, skin & other": [  
+    "Head and neck squamous carcinoma",  
+    "Thyroid carcinoma",  
+    "Melanoma",  
+    "Cutaneous squamous carcinoma",  
+    "Soft tissue sarcoma",  
+    "Osteosarcoma",  
+    "Glioblastoma / high-grade glioma",  
+    "Neuroendocrine tumour (well-differentiated)",  
+    "Oropharyngeal squamous carcinoma (HPV-associated)",  
+    "Nasopharyngeal carcinoma",  
+    "Salivary gland carcinoma",  
+    "Oral cavity squamous carcinoma",  
+    "Laryngeal carcinoma",  
+    "Hypopharyngeal carcinoma",  
+    "Sinonasal carcinoma",  
+    "Anaplastic thyroid carcinoma",  
+    "Medullary thyroid carcinoma",  
+    "Merkel cell carcinoma",  
+    "Basal cell carcinoma (advanced)",  
+    "Cutaneous T-cell lymphoma / mycosis fungoides",  
+    "Ewing sarcoma (adult)",  
+    "Chondrosarcoma",  
+    "Gastrointestinal stromal sarcoma",  
+    "Dermatofibrosarcoma protuberans",  
+    "Desmoid-type fibromatosis",  
+    "Primary CNS lymphoma",  
+    "Meningioma (high grade)",  
+    "Medulloblastoma (adult)",  
+    "Low-grade glioma",  
+    "Cancer of unknown primary (CUP)",  
+    "Ocular / uveal melanoma",  
+    "Retinoblastoma (adult/rare)"  
+  ],  
+  "HAEMATOLOGICAL": [  
+    "Diffuse large B-cell lymphoma",  
+    "Follicular lymphoma",  
+    "Hodgkin lymphoma",  
+    "Chronic lymphocytic leukaemia",  
+    "Acute myeloid leukaemia",  
+    "Acute lymphoblastic leukaemia",  
+    "Chronic myeloid leukaemia",  
+    "Multiple myeloma",  
+    "Myelodysplastic neoplasm",  
+    "Myeloproliferative neoplasm",  
+    "Peripheral T-cell lymphoma",  
+    "Mantle cell lymphoma",  
+    "Marginal zone lymphoma",  
+    "Burkitt lymphoma",  
+    "Primary mediastinal B-cell lymphoma",  
+    "Waldenström macroglobulinemia / LPL",  
+    "Hairy cell leukaemia",  
+    "T-cell acute lymphoblastic leukaemia",  
+    "B-cell acute lymphoblastic leukaemia",  
+    "Adult T-cell leukaemia/lymphoma",  
+    "Plasma cell leukaemia",  
+    "Systemic mastocytosis",  
+    "Chronic myelomonocytic leukaemia",  
+    "Essential thrombocythaemia",  
+    "Polycythaemia vera",  
+    "Primary myelofibrosis",  
+    "Langerhans cell histiocytosis",  
+    "Histiocytic / dendritic cell neoplasm"  
+  ],  
+  "OTHER / rare / unlisted": [  
+    "Other / unlisted malignancy (specify diagnosis)"  
+  ]  
+};    
+const regimens = {    
+'Pancreatic ductal adenocarcinoma':{    
+ adj:['mFOLFIRINOX','Gemcitabine + capecitabine','Gemcitabine'],neo:['mFOLFIRINOX','Gemcitabine + nab-paclitaxel'],locally:['mFOLFIRINOX','Gemcitabine + nab-paclitaxel','FOLFIRINOX'],metastatic:['mFOLFIRINOX','FOLFIRINOX','NALIRIFOX','Gemcitabine + nab-paclitaxel','Gemcitabine'],relapse:['Liposomal irinotecan + 5-FU/LV','Gemcitabine + nab-paclitaxel','FOLFOX']},    
+'Colorectal cancer':{adj:['FOLFOX','CAPOX','Capecitabine'],metastatic:['FOLFOX + bevacizumab','FOLFIRI + bevacizumab','CAPOX','FOLFOXIRI + bevacizumab','Pembrolizumab (MSI-H/dMMR)','Cetuximab + FOLFIRI (RAS WT)'],relapse:['Trifluridine/tipiracil + bevacizumab','Regorafenib','Fruquintinib']},    
+'Rectal cancer':{neo:['FOLFOX','CAPOX','FOLFIRINOX'],adj:['FOLFOX','CAPOX'],metastatic:['FOLFOX','FOLFIRI','Pembrolizumab (MSI-H/dMMR)'],def:['Capecitabine with radiation']},    
+'Gastric / GEJ cancer':{adj:['CAPOX','FOLFOX'],neo:['FLOT'],metastatic:['FOLFOX + nivolumab','CAPOX + pembrolizumab','Trastuzumab + FOLFOX (HER2+)','FOLFOX'],relapse:['Paclitaxel + ramucirumab','Trastuzumab deruxtecan (HER2+)']},    
+'Esophageal cancer':{neo:['Carboplatin + paclitaxel with radiation','FLOT'],def:['Carboplatin + paclitaxel with radiation','Cisplatin + 5-FU with radiation'],metastatic:['FOLFOX + nivolumab','FOLFOX + pembrolizumab','Cisplatin + 5-FU']},    
+'Hepatocellular carcinoma':{metastatic:['Atezolizumab + bevacizumab','Durvalumab + tremelimumab','Lenvatinib','Sorafenib'],relapse:['Cabozantinib','Regorafenib']},    
+'Biliary tract cancer':{adj:['Capecitabine'],metastatic:['Gemcitabine + cisplatin + durvalumab','Gemcitabine + cisplatin + pembrolizumab','Gemcitabine + cisplatin'],relapse:['FOLFOX','Ivosidenib (IDH1-mutant)','Pemigatinib (FGFR2 fusion)']},    
+'Small bowel cancer':{adj:['FOLFOX','CAPOX'],metastatic:['FOLFOX','CAPOX','FOLFIRI']},    
+'Anal cancer':{def:['5-FU + mitomycin with radiation','Capecitabine + mitomycin with radiation'],metastatic:['Carboplatin + paclitaxel','Cisplatin + 5-FU']},    
+'Non-small cell lung cancer':{adj:['Cisplatin + pemetrexed (non-squamous)','Cisplatin + vinorelbine','Atezolizumab (selected PD-L1+)','Osimertinib (EGFR-mutant)'],neo:['Nivolumab + carboplatin + paclitaxel','Platinum doublet + pembrolizumab'],metastatic:['Carboplatin + pemetrexed + pembrolizumab','Carboplatin + paclitaxel + pembrolizumab','Osimertinib (EGFR-mutant)','Alectinib (ALK+)','Pembrolizumab (PD-L1 eligible)'],relapse:['Docetaxel + ramucirumab','Trastuzumab deruxtecan (HER2-mutant)']},    
+'Small-cell lung cancer':{def:['Cisplatin + etoposide with radiation','Carboplatin + etoposide with radiation'],metastatic:['Carboplatin + etoposide + atezolizumab','Carboplatin + etoposide + durvalumab'],relapse:['Lurbinectedin','Topotecan']},    
+'Breast cancer':{adj:['AC → paclitaxel','Docetaxel + cyclophosphamide','Paclitaxel + trastuzumab (HER2+)','TCHP (HER2+)','Capecitabine (selected residual TNBC)'],neo:['AC → paclitaxel','Carboplatin + paclitaxel + pembrolizumab (TNBC)','TCHP (HER2+)'],metastatic:['Paclitaxel','Capecitabine','Trastuzumab deruxtecan (HER2 eligible)','Sacituzumab govitecan (eligible)','Pembrolizumab + chemotherapy (PD-L1+ TNBC)','CDK4/6 inhibitor + endocrine therapy (HR+)'],relapse:['Eribulin','Trastuzumab emtansine (HER2+)']},    
+'Thymic carcinoma':{metastatic:['Carboplatin + paclitaxel','Cisplatin + doxorubicin + cyclophosphamide'],relapse:['Lenvatinib','Sunitinib']},    
+'Mesothelioma':{metastatic:['Nivolumab + ipilimumab','Pemetrexed + cisplatin','Pemetrexed + carboplatin'],relapse:['Gemcitabine','Vinorelbine']},    
+'Prostate cancer':{metastatic:['Docetaxel + ADT','Abiraterone + ADT','Enzalutamide + ADT','Cabazitaxel (mCRPC)','Olaparib (HRR-mutant eligible)'],relapse:['Cabazitaxel','Docetaxel']},    
+'Urothelial carcinoma':{neo:['Gemcitabine + cisplatin','Dose-dense MVAC'],adj:['Nivolumab (selected)','Gemcitabine + cisplatin'],metastatic:['Enfortumab vedotin + pembrolizumab','Gemcitabine + cisplatin','Gemcitabine + carboplatin','Avelumab maintenance'],relapse:['Enfortumab vedotin','Sacituzumab govitecan (local approval)']},    
+'Renal cell carcinoma':{metastatic:['Pembrolizumab + axitinib','Nivolumab + cabozantinib','Nivolumab + ipilimumab','Lenvatinib + pembrolizumab'],adj:['Pembrolizumab (selected clear cell)'],relapse:['Cabozantinib','Lenvatinib + everolimus']},    
+'Testicular germ-cell tumour':{adj:['Carboplatin (selected seminoma)','BEP (risk-adapted)'],metastatic:['BEP','EP','VIP'],relapse:['TIP','High-dose chemotherapy (specialist protocol)']},    
+'Ovarian / fallopian / peritoneal cancer':{neo:['Carboplatin + paclitaxel'],adj:['Carboplatin + paclitaxel'],metastatic:['Carboplatin + paclitaxel','Carboplatin + pegylated liposomal doxorubicin','Bevacizumab-containing regimen'],maint:['Olaparib (BRCA eligible)','Niraparib (eligible)'],relapse:['Pegylated liposomal doxorubicin','Gemcitabine + carboplatin']},    
+'Cervical cancer':{def:['Cisplatin with radiation'],metastatic:['Carboplatin + paclitaxel + pembrolizumab ± bevacizumab','Carboplatin + paclitaxel + bevacizumab'],relapse:['Tisotumab vedotin','Topotecan']},    
+'Endometrial cancer':{adj:['Carboplatin + paclitaxel'],metastatic:['Carboplatin + paclitaxel + pembrolizumab','Carboplatin + paclitaxel + dostarlimab'],relapse:['Lenvatinib + pembrolizumab (pMMR)','Dostarlimab (dMMR eligible)']},    
+'Vulvar cancer':{def:['Cisplatin with radiation'],metastatic:['Carboplatin + paclitaxel','Cisplatin + 5-FU']},    
+'Head and neck squamous carcinoma':{def:['Cisplatin with radiation'],neo:['TPF'],metastatic:['Pembrolizumab','Pembrolizumab + platinum + 5-FU','Cetuximab + platinum + 5-FU'],relapse:['Nivolumab','Docetaxel']},    
+'Thyroid carcinoma':{metastatic:['Lenvatinib (differentiated)','Sorafenib (differentiated)','Vandetanib (medullary)','Selpercatinib (RET altered)'],relapse:['Cabozantinib']},    
+'Melanoma':{adj:['Pembrolizumab','Nivolumab','Dabrafenib + trametinib (BRAF V600)'],metastatic:['Nivolumab + ipilimumab','Pembrolizumab','Nivolumab + relatlimab','Dabrafenib + trametinib (BRAF V600)'],relapse:['Ipilimumab']},    
+'Cutaneous squamous carcinoma':{metastatic:['Cemiplimab','Pembrolizumab'],relapse:['Cetuximab']},    
+'Soft tissue sarcoma':{adj:['Doxorubicin + ifosfamide (selected)'],metastatic:['Doxorubicin','Doxorubicin + ifosfamide','Gemcitabine + docetaxel'],relapse:['Pazopanib','Trabectedin','Eribulin (liposarcoma)']},    
+'Osteosarcoma':{neo:['MAP (methotrexate + doxorubicin + cisplatin)'],adj:['MAP (methotrexate + doxorubicin + cisplatin)'],relapse:['Ifosfamide + etoposide']},    
+'Glioblastoma / high-grade glioma':{def:['Temozolomide with radiation'],adj:['Temozolomide'],relapse:['Bevacizumab','Lomustine']},    
+'Neuroendocrine tumour (well-differentiated)':{metastatic:['Octreotide LAR','Lanreotide','Everolimus','Sunitinib (pancreatic NET)','CAPTEM'],relapse:['CAPTEM']},    
+'Diffuse large B-cell lymphoma':{def:['R-CHOP','Pola-R-CHP'],relapse:['R-GDP','R-ICE','Polatuzumab + bendamustine + rituximab','CAR-T referral (specialist)']},    
+'Follicular lymphoma':{def:['Bendamustine + rituximab','R-CHOP','Obinutuzumab + bendamustine'],relapse:['Lenalidomide + rituximab','Mosunetuzumab (eligible)']},    
+'Hodgkin lymphoma':{def:['ABVD','Brentuximab vedotin + AVD','Nivolumab + AVD (eligible)'],relapse:['ICE','Brentuximab vedotin','Pembrolizumab']},    
+'Chronic lymphocytic leukaemia':{def:['Acalabrutinib ± obinutuzumab','Venetoclax + obinutuzumab','Zanubrutinib'],relapse:['Venetoclax + rituximab','Pirtobrutinib (eligible)']},    
+'Acute myeloid leukaemia':{def:['7+3 (cytarabine + anthracycline)','Azacitidine + venetoclax','Decitabine + venetoclax'],relapse:['FLAG-IDA','Gilteritinib (FLT3+)']},    
+'Acute lymphoblastic leukaemia':{def:['Hyper-CVAD','Paediatric-inspired ALL protocol','Blinatumomab (protocol-specific)'],relapse:['Blinatumomab','Inotuzumab ozogamicin','CAR-T referral (eligible)']},    
+'Chronic myeloid leukaemia':{def:['Imatinib','Dasatinib','Nilotinib','Bosutinib'],relapse:['Asciminib (eligible)','Ponatinib (eligible)']},    
+'Multiple myeloma':{def:['Daratumumab + bortezomib + lenalidomide + dexamethasone','VRd','Daratumumab + lenalidomide + dexamethasone'],maint:['Lenalidomide'],relapse:['Daratumumab + pomalidomide + dexamethasone','Carfilzomib + dexamethasone','Teclistamab (eligible)']},    
+'Myelodysplastic neoplasm':{def:['Azacitidine','Decitabine','Lenalidomide (del5q)'],relapse:['Clinical trial / specialist protocol']},    
+'Myeloproliferative neoplasm':{def:['Hydroxyurea','Ruxolitinib','Pegylated interferon alfa'],relapse:['Fedratinib (myelofibrosis)']},    
+'Peripheral T-cell lymphoma':{def:['CHOP','CHOEP','Brentuximab vedotin + CHP (CD30+)'],relapse:['Gemcitabine-containing salvage','Pralatrexate (availability dependent)']}    
+};    
+// Site-specific selection does not imply that these categories share stage-group rules.  
+const STAGING_SYSTEMS = {"Diffuse large B-cell lymphoma": "Lugano / Ann Arbor (lymphoma)", "Follicular lymphoma": "Lugano / Ann Arbor (lymphoma)", "Hodgkin lymphoma": "Lugano / Ann Arbor (lymphoma)", "Peripheral T-cell lymphoma": "Lugano / Ann Arbor (lymphoma)", "Mantle cell lymphoma": "Lugano / Ann Arbor (lymphoma)", "Marginal zone lymphoma": "Lugano / Ann Arbor (lymphoma)", "Burkitt lymphoma": "Lugano / Ann Arbor (lymphoma)", "Primary mediastinal B-cell lymphoma": "Lugano / Ann Arbor (lymphoma)", "Primary testicular lymphoma": "Lugano / Ann Arbor (lymphoma)", "Primary CNS lymphoma": "Lugano / Ann Arbor (lymphoma)", "Chronic lymphocytic leukaemia": "Rai / Binet (CLL)", "Acute myeloid leukaemia": "ELN 2022 / MRD / disease status (AML)", "Acute lymphoblastic leukaemia": "ALL risk / MRD / disease status", "T-cell acute lymphoblastic leukaemia": "ALL risk / MRD / disease status", "B-cell acute lymphoblastic leukaemia": "ALL risk / MRD / disease status", "Chronic myeloid leukaemia": "CML disease phase / molecular response", "Multiple myeloma": "R-ISS / R2-ISS (myeloma)", "Plasma cell leukaemia": "R-ISS / R2-ISS (myeloma)", "Myelodysplastic neoplasm": "IPSS-R / IPSS-M (MDS)", "Myeloproliferative neoplasm": "MIPSS70 / DIPSS / subtype risk (MPN)", "Primary myelofibrosis": "MIPSS70 / DIPSS / subtype risk (MPN)", "Essential thrombocythaemia": "MIPSS70 / DIPSS / subtype risk (MPN)", "Polycythaemia vera": "MIPSS70 / DIPSS / subtype risk (MPN)", "Hepatocellular carcinoma": "BCLC / liver function (HCC)", "Ovarian / fallopian / peritoneal cancer": "FIGO (gynaecological)", "Cervical cancer": "FIGO (gynaecological)", "Endometrial cancer": "FIGO (gynaecological)", "Vulvar cancer": "FIGO (gynaecological)", "Vaginal cancer": "FIGO (gynaecological)", "Uterine sarcoma": "FIGO (gynaecological)", "Ovarian germ cell tumour": "FIGO (gynaecological)", "Ovarian sex cord–stromal tumour": "FIGO (gynaecological)", "Gestational trophoblastic neoplasia": "FIGO / WHO risk score (GTN)", "Prostate cancer": "AJCC / prognostic grade group + PSA (prostate)", "Breast cancer": "AJCC prognostic staging + receptor/grade (breast)", "Small-cell lung cancer": "Limited / extensive (SCLC)", "Bladder small cell / neuroendocrine carcinoma": "Limited / extensive (SCLC)", "Glioblastoma / high-grade glioma": "WHO CNS tumour classification / grade", "Low-grade glioma": "WHO CNS tumour classification / grade", "Meningioma (high grade)": "WHO CNS tumour classification / grade", "Medulloblastoma (adult)": "WHO CNS tumour classification / grade", "Gastrointestinal stromal tumour (GIST)": "GIST stage/risk (size, mitoses, site)", "Neuroendocrine tumour (well-differentiated)": "ENETS / AJCC + WHO grade (neuroendocrine)", "Pancreatic neuroendocrine tumour": "ENETS / AJCC + WHO grade (neuroendocrine)", "Pancreatic neuroendocrine carcinoma (poorly differentiated)": "ENETS / AJCC + WHO grade (neuroendocrine)", "Pulmonary carcinoid tumour": "ENETS / AJCC + WHO grade (neuroendocrine)", "Gastroenteropancreatic neuroendocrine carcinoma": "ENETS / AJCC + WHO grade (neuroendocrine)", "Soft tissue sarcoma": "AJCC + grade/site (sarcoma)", "Osteosarcoma": "AJCC + grade/site (sarcoma)", "Chondrosarcoma": "AJCC + grade/site (sarcoma)", "Ewing sarcoma (adult)": "AJCC + grade/site (sarcoma)", "Gastrointestinal stromal sarcoma": "AJCC + grade/site (sarcoma)", "Testicular germ-cell tumour": "IGCCCG / AJCC (germ cell)", "Cutaneous T-cell lymphoma / mycosis fungoides": "TNMB / stage (cutaneous T-cell lymphoma)", "Waldenström macroglobulinemia / LPL": "ISSWM / disease status", "Chronic myelomonocytic leukaemia": "CMML risk (CPSS / CPSS-Mol)", "Hairy cell leukaemia": "Risk / disease status (haematological)", "Adult T-cell leukaemia/lymphoma": "Risk / disease status (haematological)", "Systemic mastocytosis": "Risk / disease status (haematological)", "Langerhans cell histiocytosis": "Risk / disease status (haematological)", "Histiocytic / dendritic cell neoplasm": "Risk / disease status (haematological)", "Desmoid-type fibromatosis": "No universal anatomic stage / disease extent", "Cancer of unknown primary (CUP)": "No universal anatomic stage / disease extent", "Retinoblastoma (adult/rare)": "No universal anatomic stage / disease extent"};  
+const NO_TNM_SYSTEMS = ['Lugano / Ann Arbor (lymphoma)','Rai / Binet (CLL)','ELN 2022 / MRD / disease status (AML)','ALL risk / MRD / disease status','CML disease phase / molecular response','R-ISS / R2-ISS (myeloma)','IPSS-R / IPSS-M (MDS)','MIPSS70 / DIPSS / subtype risk (MPN)','BCLC / liver function (HCC)','FIGO / WHO risk score (GTN)','WHO CNS tumour classification / grade','GIST stage/risk (size, mitoses, site)','ISSWM / disease status','CMML risk (CPSS / CPSS-Mol)','Risk / disease status (haematological)','No universal anatomic stage / disease extent'];  
+const STAGE_SYSTEM_OPTIONS=['AJCC / UICC site-specific TNM','AJCC prognostic staging + receptor/grade (breast)','AJCC / prognostic grade group + PSA (prostate)','FIGO (gynaecological)','FIGO / WHO risk score (GTN)','Limited / extensive (SCLC)','BCLC / liver function (HCC)','ENETS / AJCC + WHO grade (neuroendocrine)','GIST stage/risk (size, mitoses, site)','AJCC + grade/site (sarcoma)','IGCCCG / AJCC (germ cell)','WHO CNS tumour classification / grade','Lugano / Ann Arbor (lymphoma)','Rai / Binet (CLL)','ELN 2022 / MRD / disease status (AML)','ALL risk / MRD / disease status','CML disease phase / molecular response','R-ISS / R2-ISS (myeloma)','IPSS-R / IPSS-M (MDS)','MIPSS70 / DIPSS / subtype risk (MPN)','TNMB / stage (cutaneous T-cell lymphoma)','ISSWM / disease status','CMML risk (CPSS / CPSS-Mol)','Risk / disease status (haematological)','No universal anatomic stage / disease extent','Other / clinician-specified'];  
+function chosenCancer(){return D('cancer').value==='Other / unlisted malignancy (specify diagnosis)' ? D('rareCancer').value.trim() : D('cancer').value;}  
+function selectedStage(){  
+ const c=D('cancer').value;  
+ const manual=D('genericStage').value==='other'?'':D('genericStage').value;  
+ const additional=D('stageDetail').value.trim();  
+ if(c==='Pancreatic ductal adenocarcinoma')return pancreaticStage(D('tStage').value,D('nStage').value,D('mStage').value)||manual||additional||'Not entered';  
+ return [manual,additional].filter(Boolean).join(' — ')||'Not entered';  
+}  
+const EXTRA_REGIMENS={"Thymoma": {"metastatic": ["CAP (cisplatin + doxorubicin + cyclophosphamide)", "Carboplatin + paclitaxel"]}, "Nasopharyngeal carcinoma": {"def": ["Cisplatin + radiation"], "metastatic": ["Gemcitabine + cisplatin", "Gemcitabine + cisplatin + PD-1 inhibitor (protocol-specific)"]}, "Salivary gland carcinoma": {"metastatic": ["Carboplatin + paclitaxel", "Trastuzumab-based therapy (HER2 eligible)"]}, "Oropharyngeal squamous carcinoma (HPV-associated)": {"def": ["Cisplatin with radiation"], "metastatic": ["Pembrolizumab + platinum + 5-FU", "Pembrolizumab"]}, "Ovarian germ cell tumour": {"def": ["BEP"], "adj": ["BEP"], "metastatic": ["BEP"], "relapse": ["TIP"]}, "Gestational trophoblastic neoplasia": {"def": ["Methotrexate (low-risk; protocol-specific)", "Actinomycin D (low-risk; protocol-specific)", "EMA-CO (high-risk; protocol-specific)"], "relapse": ["EMA-EP (specialist protocol)"]}, "Mantle cell lymphoma": {"def": ["Bendamustine + rituximab", "R-CHOP (protocol-specific)"], "relapse": ["Acalabrutinib", "Zanubrutinib"]}, "Marginal zone lymphoma": {"def": ["Rituximab", "Bendamustine + rituximab"], "relapse": ["Zanubrutinib (eligible)"]}, "Burkitt lymphoma": {"def": ["DA-EPOCH-R (specialist protocol)", "CODOX-M/IVAC (specialist protocol)"]}, "Primary mediastinal B-cell lymphoma": {"def": ["DA-EPOCH-R", "R-CHOP (protocol-specific)"]}, "Waldenström macroglobulinemia / LPL": {"def": ["Bendamustine + rituximab", "Zanubrutinib"], "relapse": ["Zanubrutinib"]}, "Primary CNS lymphoma": {"def": ["High-dose methotrexate-based combination (specialist protocol)"]}, "Gastrointestinal stromal tumour (GIST)": {"adj": ["Imatinib (mutation eligible)"], "metastatic": ["Imatinib (mutation eligible)"], "relapse": ["Sunitinib", "Regorafenib"]}, "Adrenocortical carcinoma": {"metastatic": ["EDP + mitotane (specialist protocol)", "Mitotane"]}, "Anaplastic thyroid carcinoma": {"metastatic": ["Dabrafenib + trametinib (BRAF V600E)"], "locally": ["Dabrafenib + trametinib (BRAF V600E)"]}, "Medullary thyroid carcinoma": {"metastatic": ["Selpercatinib (RET eligible)", "Vandetanib", "Cabozantinib"]}, "Penile squamous carcinoma": {"neo": ["TIP (specialist protocol)"], "metastatic": ["TIP", "Cisplatin + 5-FU"]}, "Upper tract urothelial carcinoma": {"neo": ["Gemcitabine + cisplatin"], "adj": ["Gemcitabine + platinum"], "metastatic": ["Enfortumab vedotin + pembrolizumab", "Gemcitabine + cisplatin"]}, "Merkel cell carcinoma": {"metastatic": ["Avelumab", "Pembrolizumab"]}, "Ocular / uveal melanoma": {"metastatic": ["Tebentafusp (HLA-A*02:01 eligible)"]}};  
+for(const [c,settings] of Object.entries(EXTRA_REGIMENS))regimens[c]=settings;  
+const INTENTS={metastatic:'Metastatic / advanced',locally:'Locally advanced',adj:'Adjuvant',neo:'Neoadjuvant',def:'Definitive / curative',relapse:'Relapsed / refractory',maint:'Maintenance'};    
+// Regimen class and side effect inference: broad education only; never an eligibility or dose prescription.    
+function regimenProfile(name, manuallySelected){    
+ const r=name.toLowerCase();let type='cyto', effects=['low blood counts / infection','fatigue','nausea'], cautions=[];    
+ const has=(...terms)=>terms.some(t=>r.includes(t));    
+ const immune=['pembrolizumab','nivolumab','atezolizumab','durvalumab','dostarlimab','cemiplimab','ipilimumab','relatlimab','tremelimumab'];    
+ const targets=['osimertinib','alectinib','lenvatinib','sorafenib','cabozantinib','olaparib','niraparib','abiraterone','enzalutamide','acalabrutinib','zanubrutinib','imatinib','dasatinib','nilotinib','bosutinib','ruxolitinib','everolimus','selpercatinib','ivosidenib','pemigatinib','venetoclax','pazopanib','sunitinib','regorafenib','fruquintinib','axitinib','trametinib','dabrafenib','pirtobrutinib','ponatinib','asciminib','lenalidomide','pomalidomide','hydroxyurea','fedratinib','octreotide','lanreotide','acalabrutinib','rituximab','obinutuzumab','daratumumab','trastuzumab','cetuximab','blinatumomab'];    
+ const cytos=['cisplatin','carboplatin','oxaliplatin','paclitaxel','docetaxel','gemcitabine','capecitabine','doxorubicin','cyclophosphamide','irinotecan','5-fu','etoposide','vinorelbine','vincristine','ifosfamide','bendamustine','pemetrexed','cytarabine','methotrexate','temozolomide','topotecan','eribulin','azacitidine','decitabine','folfirinox','nalirifox','folfox','folfiri','capox','flot','abvd','r-chop','vr d','vrd','bep','chop','choep','tpf','map ','7+3'];    
+ const adcs=['vedotin','deruxtecan','govitecan','emtansine','ozogamicin'];    
+ const isImm=has(...immune),isTar=has(...targets),isCyto=has(...cytos),isAdc=has(...adcs);    
+ if(isImm&&!isCyto&&!isAdc&&!isTar)type='ici';    
+ else if(isTar&&!isCyto&&!isImm&&!isAdc)type='target';    
+ else if(isAdc&&!isCyto&&!isImm)type='adc';    
+ else if(isImm||isAdc||(isTar&&isCyto))type='mixed';    
+ if(type==='ici'){effects=['immune-related diarrhoea/colitis','pneumonitis (new cough or breathlessness)','hepatitis / endocrine inflammation','rash / fatigue'];cautions.push('Assess autoimmune history, steroid use, organ transplants and drug-specific immune monitoring.');}    
+ if(type==='target'){effects=['fatigue / gastrointestinal symptoms','rash or blood-pressure changes','agent-specific heart, liver, lung or metabolic effects'];cautions.push('Check biomarker eligibility, interactions, ECG/BP and organ-specific monitoring relevant to this exact drug.');}    
+ if(type==='adc'){effects=['low blood counts / infection','nausea / diarrhoea','neuropathy or interstitial lung disease (agent-specific)'];cautions.push('Review the exact ADC prescribing information for ILD, ocular, neuropathy and other boxed warnings.');}    
+ if(type==='mixed'){effects=['myelosuppression and infection','gastrointestinal symptoms','immune-mediated or agent-specific events'];cautions.push('Combination treatment adds class-specific risks; check every component.');}    
+ if(has('oxaliplatin','folfox','capox','folfirinox','nalirifox','bep','cisplatin','carboplatin','paclitaxel','docetaxel','vincristine','bortezomib','enfortumab','brentuximab')) effects.push('numbness or tingling (neuropathy)');    
+ if(has('irinotecan','nalirifox','folfiri','capecitabine','fluorouracil','5-fu','sacituzumab','abemaciclib')) effects.push('diarrhoea');    
+ if(has('5-fu','capecitabine','doxorubicin','methotrexate')) effects.push('mouth ulcers / mucositis');    
+ if(has('cisplatin','high-dose methotrexate','ifosfamide')) cautions.push('Review renal function, hydration and electrolytes: agent-specific hydration may be needed.');    
+ if(has('doxorubicin','epirubicin','trastuzumab')) cautions.push('Consider baseline cardiac assessment/LVEF according to protocol.');    
+ if(has('fluorouracil','5-fu','capecitabine','folfox','folfiri','folfirinox','flot','nalirifox','capox')) cautions.push('Consider DPD/DPYD assessment per local fluoropyrimidine policy.');    
+ if(has('bleomycin')) cautions.push('Review pulmonary function and bleomycin-specific risk.');    
+ if(has('venetoclax','hyper-cvad','7+3','all','burkitt')) cautions.push('Tumour-lysis assessment and hydration strategy required.');    
+ if(has('rituximab','obinutuzumab','daratumumab')) cautions.push('HBV screening and infusion/infection prophylaxis per protocol.');    
+ if(has('bevacizumab','ramucirumab')) cautions.push('Assess BP, bleeding, proteinuria, thrombosis and wound-healing risks.');    
+ if(has('trastuzumab deruxtecan')) cautions.push('Interstitial lung disease / pneumonitis vigilance essential.');    
+ if(has('cisplatin')) cautions.push('Assess hearing and neuropathy in addition to renal/electrolyte effects.');    
+ if(manuallySelected) cautions.push('Custom regimen: these effects are broad keyword prompts only, not a complete drug-specific toxicity profile.');    
+ return {type,effects:[...new Set(effects)],cautions:[...new Set(cautions)]};    
+}    
+function pancreaticStage(t,n,m){    
+ if(m==='M1')return 'Stage IV';    
+ if(!t||!n||!m)return null;    
+ if(m!=='M0')return null;    
+ if(t==='Tis'&&n==='N0')return 'Stage 0';    
+ if(t==='T4'||n==='N2')return 'Stage III';    
+ if(n==='N1'&&['T1','T2','T3'].includes(t))return 'Stage IIB';    
+ if(n==='N0'&&t==='T1')return 'Stage IA';    
+ if(n==='N0'&&t==='T2')return 'Stage IB';    
+ if(n==='N0'&&t==='T3')return 'Stage IIA';    
+ return null;    
+}    
+const GER_ITEMS=[['hearing','Hearing fair/poor or deaf?',2],['falls','At least one fall in last 6 months?',3],['medHelp','Need help taking medicines?',1],['walk','Limited walking one block?',2],['social','Health limits social activities?',1]];    
+function cargScore(v){    
+ if(v.age<65||v.hematology||v.modality!=='cyto')return {eligible:false,reason:'Original CARG is for adults ≥65 with solid tumours starting cytotoxic chemotherapy (not validated for this disease/therapy/age).'};    
+ const need=['sex','hb','crcl','dose','hearing','falls','medHelp','walk','social'];const missing=need.filter(k=>v[k]===''||v[k]===null||v[k]===undefined || (k==='sex'&&!['male','female'].includes(v[k])));    
+ if(missing.length)return {eligible:true,complete:false,missing};    
+ let score=0;const details=[];function add(n,p){score+=p;if(p)details.push(`${n} +${p}`)}    
+ add('Age ≥72',v.age>=72?2:0);add('GI/GU cancer',v.gigu?2:0);add('Full dose',v.dose==='standard'?2:0);add('Multiple cytotoxic drugs',v.multi?2:0);add('Low Hb',v.hb<(v.sex==='male'?11:10)?3:0);add('CrCl <34',v.crcl<34?3:0);    
+ for(const [k,label,p] of GER_ITEMS)add(label,v[k]==='yes'?p:0);    
+ let band=score<=5?'Lower':score<=9?'Intermediate':'Higher';let pct=score<=5?30:score<=9?52:83;    
+ return {eligible:true,complete:true,score,band,pct,details};    
+}    
+function numerical(v){if(v===null||v===undefined||String(v).trim()==='')return null;let x=Number(v);return Number.isFinite(x)?x:null;}    
+function tri(v){return v==='yes'?'Yes':v==='no'?'No':'Unknown';}    
+function warningFlags(v,p){let flags=[];    
+ if(v.ecog!==null&&v.ecog>=2)flags.push(`ECOG ${v.ecog}: reduced performance status`);    
+ if(v.hb!==null&&v.hb<10)flags.push(`Haemoglobin ${v.hb} g/dL: anaemia`);    
+ if(v.anc!==null&&v.anc<1.5)flags.push(`ANC ${v.anc} ×10⁹/L: low neutrophils`);    
+ if(v.platelets!==null&&v.platelets<100)flags.push(`Platelets ${v.platelets} ×10⁹/L: thrombocytopenia`);    
+ if(v.albumin!==null&&v.albumin<3.5)flags.push(`Albumin ${v.albumin} g/dL: low albumin / possible frailty`);    
+ if(v.crcl!==null&&v.crcl<60)flags.push(`CrCl ${v.crcl} mL/min: renal function limitation`);    
+ if(v.bili!==null&&v.bili>1.2)flags.push(`Bilirubin ${v.bili} mg/dL: elevated; confirm lab ULN and biliary obstruction`);    
+ if(v.ast!==null&&v.ast>3)flags.push(`Transaminase ${v.ast} ×ULN: significant elevation`);    
+ if(v.sodium!==null&&(v.sodium<130||v.sodium>150))flags.push(`Sodium ${v.sodium} mmol/L: marked abnormality`);    
+ if(v.charlson!==null&&v.charlson>=3)flags.push(`Charlson index ${v.charlson}: substantial comorbidity; not part of CARG`);    
+ for(const [key,desc] of [['infection','Active infection / current fever'],['priorFN','Previous febrile neutropenia'],['neuropathy','Baseline neuropathy'],['cardiac','Cardiorespiratory comorbidity'],['allergy','Prior severe drug reaction'],['support','Poor oral intake / limited support']])if(v[key]==='yes')flags.push(desc);    
+ if(v.age>=75)flags.push('Age ≥75: review geriatric vulnerabilities and treatment tolerance');    
+ return flags;    
+}    
+function guidance(v,p,flags){let g=['Confirm eligibility, full protocol, dose adjustments, interactions and baseline organ-specific monitoring.'];    
+ if(v.modality==='cyto'||v.modality==='mixed'){    
+  if(v.fnRisk==='high')g.push('G-CSF: offer primary prophylaxis (protocol FN risk ≥20%, unless suitable alternative regimen).');    
+  else if(v.fnRisk==='medium'||v.fnRisk==='low')g.push('G-CSF: assess secondary risk factors (age, comorbidity, prior FN, disease); prophylaxis may be appropriate despite lower regimen FN risk.');    
+  else if(v.fnRisk==='unknown')g.push('G-CSF: determine protocol-level FN risk first; do not infer it from CARG overall severe-toxicity risk.');    
+  if(v.emetogenic==='high')g.push('Antiemetic prophylaxis: high-emetic-risk regimen — consider 5-HT3 RA + NK1 RA + dexamethasone + olanzapine per MASCC/ESMO; check dosing/contraindications.');    
+  else if(v.emetogenic==='moderate')g.push('Antiemetic prophylaxis: moderate-emetic-risk protocol, generally 5-HT3 RA + dexamethasone; tailor to agent and local guideline.');    
+  else if(v.emetogenic==='unknown')g.push('Antiemetic prophylaxis: verify emetogenic classification and match local antiemetic protocol.');    
+ }    
+ if(p.cautions.some(s=>s.includes('hydration')))g.push('Consider agent-specific IV hydration / electrolyte monitoring; avoid reflex hydration in heart/renal failure.');    
+ if(v.infection==='yes')g.unshift('POTENTIAL URGENT ISSUE: assess active infection/fever before anticancer treatment; investigate and manage promptly.');    
+ if(v.anc!==null&&v.anc<1.0)g.unshift('POTENTIAL TREATMENT HOLD: ANC markedly low. Compare protocol thresholds and assess infection urgently if febrile.');    
+ if(v.platelets!==null&&v.platelets<75)g.unshift('POTENTIAL TREATMENT HOLD: platelets markedly low; compare regimen thresholds.');    
+ if(v.bili!==null&&v.bili>2)g.unshift('REVIEW BEFORE DOSING: hyperbilirubinaemia may alter drug clearance or reflect obstruction; check regimen-specific instructions.');    
+ if(v.crcl!==null&&v.crcl<30)g.unshift('REVIEW BEFORE DOSING: severe renal impairment; confirm current CrCl and regimen-specific requirements.');    
+ g.push('All patients: written fever/infection precautions, emergency contact, symptom monitoring, hydration/nutrition advice, and scheduled blood tests as indicated.');    
+ return g;    
+}    
+function trialEstimate(v){    
+ if(v.cancer!=='Pancreatic ductal adenocarcinoma'||v.intent!=='metastatic'||v.m!=='M1'||v.line!=='first'||(v.ecog!==0&&v.ecog!==1)||v.dose!=='standard')return null;    
+ if(v.regimen==='NALIRIFOX')return {value:87,desc:'NAPOLI 3 NALIRIFOX arm: 322/370 (87%) grade ≥3 treatment-emergent adverse events; not necessarily treatment-caused; first-line metastatic PDAC trial, ECOG 0–1.',reference:'https://pubmed.ncbi.nlm.nih.gov/37708904/'};    
+ if(v.regimen==='Gemcitabine + nab-paclitaxel')return {value:86,desc:'NAPOLI 3 gemcitabine + nab-paclitaxel arm: 326/379 (86%) grade ≥3 treatment-emergent adverse events; not necessarily treatment-caused; first-line metastatic PDAC trial, ECOG 0–1.',reference:'https://pubmed.ncbi.nlm.nih.gov/37708904/'};    
+ return null;    
+}    
+function trialToxicities(v){    
+ if(v.cancer!=='Pancreatic ductal adenocarcinoma'||v.intent!=='metastatic'||v.m!=='M1'||v.line!=='first'||v.ecog>1||v.ecog===null||v.dose!=='standard')return [];    
+ if(v.regimen==='FOLFIRINOX'&&v.age<=75)return [{name:'Grade ≥3 neutropenia',pct:45.7},{name:'Febrile neutropenia',pct:5.4},{name:'Grade ≥3 diarrhoea',pct:12.7},{name:'Grade ≥3 fatigue',pct:23.6},{name:'Grade ≥3 neuropathy',pct:9.0}].map(x=>({...x,source:'PRODIGE 4 / ACCORD 11 (first-line metastatic, fit patients aged ≤75; standard FOLFIRINOX)'}));    
+ if(v.regimen==='Gemcitabine + nab-paclitaxel')return [{name:'Grade ≥3 neutropenia',pct:38},{name:'Febrile neutropenia',pct:3},{name:'Grade ≥3 fatigue',pct:17},{name:'Grade ≥3 neuropathy',pct:17}].map(x=>({...x,source:'MPACT (first-line metastatic)'}));    
+ return [];    
+}    
+function regimenDrugCount(name){ // Heuristic for CARG polychemotherapy: >1 cytotoxic agent; do not count antibody/IO plus one cytotoxic as polychemo.    
+ const n=name.toLowerCase();    
+ return ['folfirinox','nalirifox','folfox','folfiri','capox','flot','bep','r-chop','r-gdp','r-ice','hyper-cvad','vrd','tchp','abvd','map ','7+3','chop','choep','ac →','tpf','carboplatin + paclitaxel','carboplatin + pemetrexed','gemcitabine + cisplatin','gemcitabine + nab-paclitaxel','docetaxel + cyclophosphamide','cisplatin + 5-fu','cisplatin + etoposide','carboplatin + etoposide','carboplatin + pegylated','gemcitabine + carboplatin'].some(s=>n.includes(s)) || (name.includes(' + ') && !/pembrolizumab|nivolumab|durvalumab|atezolizumab|dostarlimab|ipilimumab|vedotin|deruxtecan|govitecan|rituximab|trastuzumab|obinutuzumab|daratumumab|bevacizumab|ramucirumab|olaparib|lenvatinib|axitinib|endocrine/i.test(name));    
+}    
+function buildReport(v){    
+ let stage=v.stage;    
+ let p=regimenProfile(v.regimen,v.custom); p.type=v.modality;    
+ const mixedComponent=/\\b(pembrolizumab|nivolumab|durvalumab|atezolizumab|dostarlimab|ipilimumab|vedotin|deruxtecan|govitecan|emtansine)\\b/i.test(v.regimen);    
+ if(mixedComponent&&v.modality==='cyto')p.cautions.unshift('Regimen includes immunotherapy or an ADC; review class selection. CARG withheld because applicability is uncertain.');    
+ if(v.custom&&p.type!=='cyto'&&p.effects[0]==='low blood counts / infection')p.effects=['Agent-specific side effects — clinician must verify exact drug information'];    
+ let score=cargScore({...v,modality:mixedComponent?'mixed':v.modality,gigu:!!v.gigu,multi:v.multi});    
+ let flags=warningFlags(v,p),g=guidance({...v,modality:p.type},p,flags);let trial=trialEstimate(v),specificTox=trialToxicities(v);    
+ let riskLine='No validated patient-specific severe-toxicity probability can be calculated for this age / cancer / therapy from the CARG model.';    
+ if(score.eligible&&score.complete)riskLine=`CARG ${score.score}/23 (${score.band} band): observed grade 3–5 chemotherapy toxicity ${score.pct}% in original older-adult derivation cohort (over chemotherapy course; not an individualized or regimen-specific probability).`;    
+ else if(score.eligible&&!score.complete)riskLine=`CARG eligible but incomplete: no percentage calculated. Missing: ${score.missing.join(', ')}.`;    
+ let check=[];if(v.stage==='Not entered')check.push('Stage / risk is not yet confirmed; do not infer disease stage from regimen or treatment setting.');if(v.custom)check.push('Custom regimen has not been checked against a tumour guideline or drug-specific safety label.');    
+ if(v.cancer==='Pancreatic ductal adenocarcinoma'&&stage==='Not entered')check.push('AJCC pancreatic stage cannot be grouped from entered T/N/M; verify combination and complete staging.');    
+ if(v.cancer==='Pancreatic ductal adenocarcinoma'&&v.intent==='adj'&&v.m==='M1')check.push('Metastatic TNM and adjuvant intent disagree. Reconcile treatment setting before use.');    
+ if(v.cancer==='Pancreatic ductal adenocarcinoma'&&v.intent==='metastatic'&&v.m==='M0')check.push('Metastatic intent entered with M0; confirm recurrence/clinical context.');    
+ if(v.age<65)check.push('CARG is not validated in adults younger than 65. Do not extrapolate the 30/52/83% bands.');    
+ if(v.hematology)check.push('Original CARG did not derive its risk bands for haematological malignancies.');    
+ if(p.type!=='cyto')check.push('CARG is not validated for this selected therapy class (including mixed regimens).');    
+ if(trial)check.push('NAPOLI-3 trial percentage describes treatment-emergent grade ≥3 events in a trial cohort, not a personal prediction; prior lines of therapy or dose modifications can reduce comparability.');    
+ let doctor=[`ONCOSAFETY OPD — DOCTOR ASSESSMENT`,`Date: ${new Date().toLocaleDateString('en-IN')}`,    
+ `Patient label: ${v.id||'Not entered'} | Age: ${v.age} | Sex (Hb threshold): ${v.sex||'Not entered'} | ECOG: ${v.ecog??'Unknown'}`,    
+ `Diagnosis: ${v.diagnosis}${v.histology?' — '+v.histology:''} | Biomarkers: ${v.biomarkers||'not recorded'} | Line: ${v.line||'not recorded'}`,     
+ `Stage system: ${v.stageSystem} | Disease: ${v.cancer==='Pancreatic ductal adenocarcinoma'?`${v.t||'TX'} ${v.n||'NX'} ${v.m||'MX'}; recorded AJCC 8 stage ${stage}`:stage} | Intent: ${INTENTS[v.intent]}`,    
+ `Regimen: ${v.regimen} | Class: ${p.type} | Initial intensity: ${v.dose||'Unknown'}`,    
+ `\\nSEVERE TOXICITY (CTCAE GRADE 3–5)`,riskLine, ...(v.modality==='cyto'&&v.age>=65&&v.multi&&/\\b(pembrolizumab|nivolumab|durvalumab|atezolizumab|dostarlimab|ipilimumab|vedotin|deruxtecan|govitecan)\\b/i.test(v.regimen)?['WARNING: This contains an immunotherapy/ADC component; classification as pure cytotoxic chemotherapy may invalidate CARG. Recheck modality.']:[]),    
+ ...(score.complete?[`CARG contributing items: ${score.details.length?score.details.join('; '):'none'}.`]:[]),    
+ ...(trial?[`Regimen-specific trial context (different endpoint): ${trial.desc}`]:['Regimen-specific overall grade ≥3 event rate: no directly comparable verified total available in this app.']),    
+ ...(specificTox.length?[`Specific toxicities observed in ${specificTox[0].source}: ${specificTox.map(x=>`${x.name}: ${x.pct}%`).join('; ')}. These rates overlap; do not sum them.`]:[]),    
+ `\\nBASELINE: Hb ${f(v.hb,'g/dL')}; ANC ${f(v.anc,'×10⁹/L')}; platelets ${f(v.platelets,'×10⁹/L')}; albumin ${f(v.albumin,'g/dL')}; CrCl ${f(v.crcl,'mL/min')}; bilirubin ${f(v.bili,'mg/dL')}; transaminases ${f(v.ast,'×ULN')}; Na ${f(v.sodium,'mmol/L')}; Charlson ${v.charlson??'not assessed'}.`,    
+ `\\nPATIENT-SPECIFIC FLAGS:\\n${flags.length?flags.map(x=>'- '+x).join('\\n'):'- No flags detected from completed fields (blank fields are not normal results).'}\\n`,    
+ `REGIMEN-RELATED TOXICITIES (qualitative; not incidence estimates):\\n${p.effects.map(x=>'- '+x).join('\\n')}`,    
+ ...(p.cautions.length?[`DRUG-SPECIFIC CHECKS:\\n${p.cautions.map(x=>'- '+x).join('\\n')}`]:[]),    
+ `\\nSUPPORTIVE CARE / SAFETY:\\n${g.map(x=>'- '+x).join('\\n')}`,    
+ `\\nLIMITATIONS / REVIEW:\\n${(check.length?check:['Treatment eligibility, biomarker status and regimen/organ-specific safety review remain the clinician’s responsibility.']).map(x=>'- '+x).join('\\n')}`,    
+ 'GRADE GUIDE: Grade 1 = mild; grade 2 = moderate; grade 3 = severe; grade 4 = life-threatening; grade 5 = death related to an adverse event. Grade is not cancer stage.',    
+ 'Source model: Hurria et al JCO 2011 PMID 21810685; 2026 ASCO CSF guideline; MASCC/ESMO antiemetic 2023; CTCAE v5; pancreatic stage AJCC8.'];    
+ let severity=score.complete?`In older adults with similar risk scores, about ${score.pct} out of 100 had serious side effects in the study. This is a group average, not your personal chance.`:    
+ trial?`In a study of people receiving this treatment, about ${trial.value} out of 100 had at least one serious medical problem during treatment. Some problems may not have been caused by treatment. This does not tell us your personal chance.`:    
+ 'Your exact chance of a serious side effect cannot be reliably given from the information and validated tools available here. Your team will assess it using your health, tests and treatment plan.';    
+ // For CARG eligible also show trial rate, but separate endpoints.    
+ let pt=[`YOUR TREATMENT SAFETY INFORMATION`,`Date: ${new Date().toLocaleDateString('en-IN')}`,    
+ `Treatment: ${v.regimen}`,`Cancer: ${v.diagnosis}${stage?' | Stage/classification: '+stage:''}`,    
+ 'What does the stage mean? The cancer stage describes how far the cancer has spread. It is not the severity of treatment side effects.',    
+ `\\nHOW LIKELY ARE SERIOUS SIDE EFFECTS?\\n${severity}`,    
+ ...(score.complete&&trial?[`A separate trial of this regimen reported ${trial.value} in 100 patients with grade 3 or higher medical problems during treatment. These are different measurements and must not be added together.`]:[]),    
+ ...(specificTox.length?[`In a study of patients given this regimen, some specific problems occurred at these rates: ${specificTox.map(x=>`${simplify(x.name)}: about ${x.pct} in 100`).join('; ')}. You may have different risks. The figures overlap and should not be added.`]:[]),    
+ 'A serious side effect is one that may need hospital treatment or urgent medical help. Many less serious side effects can also occur.',    
+ `\\nPOSSIBLE SIDE EFFECTS\\n${p.effects.map(x=>'• '+simplify(x)).join('\\n')}`,    
+ `\\nWHAT YOU CAN DO\\n• Keep your blood-test and review appointments.\\n• Drink fluids and eat regularly if your team says it is safe.\\n• Take only the anti-sickness and other medicines your team prescribes.\\n• Wash hands, avoid close contact with unwell people, and report infection symptoms early.\\n• Tell the team about new numbness, diarrhoea, rashes or difficulty eating.`,    
+ `\\nGET URGENT MEDICAL HELP\\n• Temperature of 38°C or more, shaking chills or feeling acutely unwell (especially after chemotherapy).\\n• New shortness of breath, chest pain, confusion, uncontrolled bleeding or fainting.\\n• Severe diarrhoea, persistent vomiting, inability to drink, very little urine, or rapidly worsening weakness.\\n• If receiving immunotherapy: new persistent diarrhoea, cough, breathlessness, jaundice or marked weakness can be immune-related. Do not wait for the next visit.`,    
+ `\\nEmergency/on-call oncology number: _______________________\\nNext blood test / review: _______________________`,    
+ 'This handout is a discussion aid. It cannot predict exactly what will happen to you; ask your oncology team before changing treatment or medicines.'];    
+ return {doctor:doctor.join('\\n'),patient:pt.join('\\n'),score,trial,flags,check,stage};    
+}    
+function simplify(s){return s.replace('Grade ≥3 neutropenia','seriously low infection-fighting white cells').replace('Febrile neutropenia','fever with very low white cells').replace('Grade ≥3 diarrhoea','severe diarrhoea').replace('Grade ≥3 fatigue','severe tiredness').replace('Grade ≥3 neuropathy','severe numbness or tingling').replace('low blood counts / infection','low blood counts, making infections or bleeding easier').replace('pneumonitis (new cough or breathlessness)','lung inflammation (new cough or breathing trouble)').replace('hepatitis / endocrine inflammation','liver or hormone-gland inflammation').replace('myelosuppression and infection','low blood counts and infection risk').replace('gastrointestinal symptoms','stomach or bowel problems').replace('agent-specific heart, liver, lung or metabolic effects','possible heart, liver, lung or blood-sugar changes').replace('interstitial lung disease (agent-specific)','lung inflammation (with certain medicines)');}    
+function f(v,unit){return v===null?'not entered':`${v} ${unit}`;}    
+function opt(list){return `<option value="">Select</option>`+list.map(x=>`<option value="${x}">${x}</option>`).join('');}    
+function init(){  
+ const picker=D('cancer');  
+ // All disease options are in HTML, so cloud preview/script failures cannot erase the catalogue.  
+ if(!picker.options.length){picker.add(new Option('Choose a malignancy…',''));for(const [group,values] of Object.entries(cancerCategories)){const g=document.createElement('optgroup');g.label=group;for(const v of values)g.append(new Option(v,v));picker.append(g);}}  
+ D('stageSystem').replaceChildren(...STAGE_SYSTEM_OPTIONS.map(x=>new Option(x,x)));  
+ // Clinical Yes/No/Unknown choices are embedded in the HTML for offline and mobile reliability.  
+ for(const id of ['cancer','intent'])D(id).addEventListener('change',updateRegimens);  
+ D('stageSystem').addEventListener('change',updateStage);  
+ for(const id of ['tStage','nStage','mStage','genericStage'])D(id).addEventListener('change',updateStage);  
+ D('stageDetail').addEventListener('input',updateStage);  
+ D('rareCancer').addEventListener('input',updateStage);  
+ D('regimen').addEventListener('change',updateRegimenInfo);  
+ D('customReg').addEventListener('input',updateRegimenInfo);  
+ D('generate').addEventListener('click',generate);  
+ D('reset').addEventListener('click',()=>{document.querySelectorAll('input,textarea').forEach(e=>e.value='');document.querySelectorAll('select').forEach(e=>e.selectedIndex=0);D('cancer').value='';D('intent').value='metastatic';updateRegimens();D('doctorText').textContent='No assessment generated yet.';D('patientText').textContent='No counselling sheet generated yet.';D('status').textContent='Ready for a new assessment.';});  
+ D('copyDoctor').addEventListener('click',()=>copy('doctorText'));D('copyPatient').addEventListener('click',()=>copy('patientText'));  
+ D('printDoctor').addEventListener('click',()=>print('doctor'));D('printPatient').addEventListener('click',()=>print('patient'));  
+ updateRegimens();  
+}  
+function updateStage(){  
+ const c=D('cancer').value;  
+ const rare=c==='Other / unlisted malignancy (specify diagnosis)';  
+ D('rareBox').hidden=!rare;  
+ const sys=STAGING_SYSTEMS[c]||(cancerCategories['HAEMATOLOGICAL'].includes(c)?'Risk / disease status (haematological)':'AJCC / UICC site-specific TNM');  
+ // Only reset the suggested system if the diagnosis itself changes.  
+ if(D('stageSystem').dataset.cancer!==c){D('stageSystem').value=sys;D('stageSystem').dataset.cancer=c;  
+ D('genericStage').value='';D('stageDetail').value='';D('tStage').value='';D('nStage').value='';D('mStage').value='';}  
+ const stageSys=D('stageSystem').value;  
+ const pan=c==='Pancreatic ductal adenocarcinoma';  
+ const tnm=!NO_TNM_SYSTEMS.includes(stageSys)&&!rare&&c!=='';  
+ for(const id of ['pancreasT','pancreasN','pancreasM'])D(id).classList.toggle('hidden',!tnm);  
+ const panStage=pan?pancreaticStage(D('tStage').value,D('nStage').value,D('mStage').value):null;  
+ D('stageHelp').textContent=stageSys+(pan?' — AJCC 8 pancreatic exocrine group calculator.': ' — enter a confirmed stage/risk; site-specific details and sometimes biomarkers are needed.');  
+ D('panStageLabel').textContent=pan?(panStage?'Automatic AJCC 8 group: '+panStage+'. Confirm histology and clinical/pathological basis.':'Pancreatic AJCC 8 group unresolved: provide valid T, N and M.'):(c?'Selected framework: '+stageSys+'. Recorded stage: '+selectedStage()+'. No automatic group calculated.':'First select a malignancy.');  
+}  
+function updateRegimens(){updateStage();const c=D('cancer').value,i=D('intent').value, groups=regimens[c]||{}, names=groups[i]||[];D('regimen').replaceChildren(new Option(names.length?'Choose a regimen':'No curated regimen in this setting — choose Other',''));  
+ for(const n of names)D('regimen').append(new Option(n,n));  
+ D('regimen').append(new Option('Other / custom drug or regimen','custom'));updateRegimenInfo();}  
+function updateRegimenInfo(){let custom=D('regimen').value==='custom';D('customRegBox').classList.toggle('hidden',!custom);let n=custom?D('customReg').value.trim():D('regimen').value;if(!n){D('regInfo').textContent='Select a regimen to preview key toxicity domains.';return;}let p=regimenProfile(n,custom);D('modality').value=p.type;D('regInfo').textContent=`Educational toxicity prompts: ${p.effects.slice(0,4).join(' · ')}. ${p.cautions.join(' ')}`;}    
+function val(id){return D(id).value.trim();}    
+function readInputs(){let custom=val('regimen')==='custom',n=custom?val('customReg'):val('regimen');let c=val('cancer'),hemo=cancerCategories['HAEMATOLOGICAL'].includes(c),profile=regimenProfile(n,custom);    
+ // Selected modality is authoritative; the catalogue only suggests a default.    
+ let obj={id:val('patientId'),cancer:c,diagnosis:chosenCancer(),stageSystem:val('stageSystem'),stage:selectedStage(),hematology:hemo,intent:val('intent'),histology:val('histology'),biomarkers:val('biomarkers'),line:val('line'),t:val('tStage'),n:val('nStage'),m:val('mStage'),genericStage:val('genericStage'),stageDetail:val('stageDetail'),regimen:n,custom,modality:val('modality'),dose:val('dose'),fnRisk:val('fnRisk'),emetogenic:val('emetogenic'),age:numerical(val('age')),sex:val('sex'),ecog:numerical(val('ecog')),charlson:numerical(val('charlson')),hb:numerical(val('hb')),anc:numerical(val('anc')),platelets:numerical(val('platelets')),albumin:numerical(val('albumin')),bili:numerical(val('bili')),ast:numerical(val('ast')),crcl:numerical(val('crcl')),sodium:numerical(val('sodium')),gigu:['Pancreatic ductal adenocarcinoma','Colorectal cancer','Rectal cancer','Gastric / GEJ cancer','Esophageal cancer','Hepatocellular carcinoma','Biliary tract cancer','Small bowel cancer','Anal cancer','Prostate cancer','Urothelial carcinoma','Renal cell carcinoma','Testicular germ-cell tumour'].includes(c),multi:regimenDrugCount(n)};    
+ for(const [k] of GER_ITEMS)obj[k]=val(k);for(const k of ['infection','priorFN','neuropathy','cardiac','allergy','support'])obj[k]=val(k);return obj;}    
+function generate(){let v=readInputs();if(!v.cancer||!v.diagnosis||!v.regimen||v.age===null||v.age<18||v.age>110){D('status').className='state bad';D('status').textContent='Select a malignancy (name any rare cancer), adult age (18–110), and a regimen before generating.';return;}    
+ let report=buildReport(v);D('doctorText').textContent=report.doctor;D('patientText').textContent=report.patient;    
+ D('status').className=report.flags.some(x=>/Active infection|ANC|platelets|CrCl|Bilirubin/.test(x))?'state bad':report.score.complete?'state good':'state warn';    
+ D('status').textContent=report.score.complete?`CARG cohort risk band: ${report.score.band}, ${report.score.pct}% (not personal risk). ${report.flags.length} flagged modifier(s).`:`No validated personalized percentage; ${report.trial?'a matched regimen trial rate is shown separately.':'no matched trial rate in this version.'} ${report.flags.length} flagged modifier(s).`;    
+}    
+async function copy(id){let text=D(id).textContent;if(text.startsWith('No '))return;try{await navigator.clipboard.writeText(text);flash('Copied to clipboard.')}catch(err){let t=document.createElement('textarea');t.value=text;document.body.append(t);t.select();try{document.execCommand('copy');flash('Copied to clipboard.')}catch(e){flash('Copy unavailable here: select the text manually.')}t.remove();}}    
+function flash(s){let x=D('status');x.textContent=s;}    
+function print(type){document.body.classList.remove('print-doctor','print-patient');document.body.classList.add('print-'+type);window.print();setTimeout(()=>document.body.classList.remove('print-doctor','print-patient'),1000);}    
+// Exposed only to facilitate reproducible automated verification.    
+window.ONCO_TEST={pancreaticStage,cargScore,regimenProfile,regimenDrugCount,warningFlags,trialEstimate,trialToxicities,buildReport,cancerCategories,regimens,selectedStage,STAGING_SYSTEMS};    
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();    
+</script><script>
+// v3.2 integrated structured report renderer and offline Word export.
+// Report content is generated from the same clinical inputs used by the risk calculation.
+const REPORT_STYLE = `
+#doctorText,#patientText{font:inherit;white-space:normal;overflow:visible;max-height:none;padding:0;border:0;background:none;color:#1c3548}
+.report-sheet{font:14px/1.55 Arial,Helvetica,sans-serif;background:white;color:#26394a;padding:22px;border:1px solid #d7e2e9;border-radius:10px;overflow-wrap:break-word}
+.report-title{margin:0;color:#103e5a;font:700 22px/1.2 Arial,sans-serif;letter-spacing:.01em}
+.report-subtitle{color:#607c89;font-size:12px;border-bottom:2px solid #077a9c;padding-bottom:10px;margin:5px 0 15px}
+.report-sheet h3{color:#0b617e;font-size:15px;margin:18px 0 7px;border-bottom:1px solid #d7e6ed;padding-bottom:5px;break-after:avoid}
+.report-sheet p{margin:8px 0}.report-sheet ul{padding-left:23px;margin:7px 0 12px}.report-sheet li{margin:5px 0}
+.report-sheet .report-kv{width:100%;border-collapse:collapse;margin:8px 0 12px;table-layout:fixed}
+.report-kv th,.report-kv td{border-bottom:1px solid #e2eaf0;padding:7px 9px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.report-kv th{width:36%;font-size:12px;color:#466274;background:#f0f6f9;font-weight:bold}
+.report-callout{background:#f0f7fa;border-left:4px solid #087da2;padding:10px 12px;margin:12px 0;color:#173e57}
+.report-callout.alert{background:#fff3ed;border-color:#b85638;color:#6e3424}
+.report-callout.soft{background:#f3f6f8;border-color:#95aab6;color:#374e5f}
+.report-caption{font-size:11px;color:#596c78;margin-top:15px;border-top:1px solid #dbe5eb;padding-top:9px}
+.results-column .actions button{font-size:13px}
+@page{size:A4;margin:15mm 17mm}
+@media print{header,.notice,.form-column,.actions,.source-list,.footer,.no-print,#status{display:none!important}
+ body,.shell,.layout,.results-column{background:#fff!important;margin:0!important;padding:0!important;max-width:none!important;display:block!important}
+ .card{margin:0!important;padding:0!important;box-shadow:none!important;border:0!important}
+ .report-sheet{border:0!important;border-radius:0!important;padding:0!important;font-size:9.5pt!important;line-height:1.33!important}
+ .report-sheet h3{font-size:11pt;margin-top:9px;margin-bottom:4px;break-after:avoid}.report-sheet p{margin:5px 0}.report-sheet ul{margin:3px 0 6px}.report-sheet li{margin:2px 0}.report-kv th,.report-kv td{padding:4px 7px}.report-sheet .report-callout{padding:6px 9px;margin:6px 0}.report-sheet .report-callout,.report-sheet li,.report-kv tr{break-inside:avoid}
+ #resultDoctor,#resultPatient{display:none!important}
+ body.print-doctor #resultDoctor,body.print-patient #resultPatient{display:block!important}
+ .report-title{font-size:18pt}.report-sheet ul{padding-left:18px}
+}`;
+const styleV3=document.createElement('style');styleV3.textContent=REPORT_STYLE;document.head.append(styleV3);
+let latestReports=null;
+const escapeXml=(s)=>String(s??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+const cleanText=(s)=>String(s??'').trim()||'Not recorded';
+const block=(type,text,extra={})=>({type,text,...extra});
+const listBlock=(textItems)=>({type:'list',items:textItems.map(String)});
+const kvBlock=(pairs)=>({type:'kv',pairs:pairs.map(([a,b])=>[String(a),String(b??'Not recorded')])});
+const outputDate=()=>new Date().toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
+function reportModels(v,r){
+ const p=regimenProfile(v.regimen,v.custom), dose=v.dose||'Not recorded';
+ p.type=v.modality;
+ if(/\bfolfox\b/i.test(v.regimen)){
+   for(const effect of ['diarrhoea (may cause dehydration)','mouth sores / mucositis','cold-triggered tingling or throat discomfort (oxaliplatin)'])if(!p.effects.includes(effect))p.effects.push(effect);
+ }
+ const special=/\b(pembrolizumab|nivolumab|durvalumab|atezolizumab|dostarlimab|ipilimumab|vedotin|deruxtecan|govitecan|emtansine)\b/i.test(v.regimen);
+ const rScore=cargScore({...v,modality:special?'mixed':v.modality,gigu:!!v.gigu,multi:v.multi});
+ const toxRatesList=trialToxicities(v),care=guidance(v,p,r.flags);
+ const risk=rScore.complete
+   ? `CARG score ${rScore.score}/23 — ${rScore.band} cohort risk band; ${rScore.pct}% experienced CTCAE grade 3–5 chemotherapy toxicity in the original older-adult study. This is a cohort proportion, not a calibrated personal prediction.`
+   : rScore.eligible ? `CARG calculation incomplete (${rScore.missing.join(', ')}). No validated probability is shown.`
+   : 'No validated individual grade 3–5 probability available for this patient and treatment under the CARG model.';
+ const riskQualifier='CARG applies to older adults (≥65 years) with solid tumours receiving cytotoxic chemotherapy. Regimen-level adverse-event rates are a separate endpoint and should not be combined with CARG.';
+ const stageText=(r.stage==='Not entered'||!r.stage)?'Not recorded':r.stage;
+ const baseline=[['Age / ECOG',`${v.age} years / ${v.ecog??'Not assessed'}`],['Haemoglobin',f(v.hb,'g/dL')],['ANC',f(v.anc,'×10⁹/L')],['Platelets',f(v.platelets,'×10⁹/L')],['Albumin',f(v.albumin,'g/dL')],['Creatinine clearance',f(v.crcl,'mL/min')],['Bilirubin',f(v.bili,'mg/dL')],['AST/ALT',f(v.ast,'×ULN')],['Charlson comorbidity index',v.charlson??'Not assessed']];
+ const flags=r.flags.length?r.flags:['No threshold-based flags from the supplied values; missing results were not assessed.'];
+ const overallRate=r.trial?`Study group: ${r.trial.desc}`:'No verified matched overall grade ≥3 regimen rate available in this edition; do not infer a percentage from other cancer types, doses, or trial populations.';
+ const stageMeta=v.cancer==='Pancreatic ductal adenocarcinoma'?' (AJCC8 automatic group where complete)':` (${v.stageSystem}; clinician-entered, not automatically stage-grouped)`;
+ const toxRates=toxRatesList.length?toxRatesList.map(t=>`${t.name}: ${t.pct}% — ${t.source}`):['No grade ≥3 event frequencies verified for this exact regimen, treatment context, and dose in the current catalogue. Review the regimen protocol or study before quoting a number.'];
+ const sourceRefs=[
+  'CARG: Hurria et al., JCO 2011, PMID 21810685 — https://pubmed.ncbi.nlm.nih.gov/21810685/',
+  ...(r.trial?['NAPOLI-3, PMID 37708904 — https://pubmed.ncbi.nlm.nih.gov/37708904/']:[]),
+  ...(toxRatesList.length?['Regimen events: '+toxRatesList[0].source]:[])
+ ];
+ const isFolfox=/\bfolfox\b/i.test(v.regimen);
+ if(isFolfox)sourceRefs.push('Oxaliplatin US label (drug safety, not regimen-specific toxicity rates): https://dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?setid=7dc8dfb1-dec8-43b3-b2ea-05eac054b2c6');
+ const dr=[
+  block('title','CHEMOTHERAPY SAFETY ASSESSMENT'),block('subtitle',`OncoSafety OPD | Doctor's review | ${outputDate()}`),
+  kvBlock([['Patient label',v.id||'Not entered'],['Diagnosis',`${v.diagnosis}${v.histology?' — '+v.histology:''}`],['Stage / classification',`${stageText}${stageMeta}`],['Treatment setting',INTENTS[v.intent]||v.intent],['Regimen',v.regimen],['Therapy class',v.modality],['Dose intensity',dose],['Biomarkers',v.biomarkers||'Not recorded'],['Treatment line',v.line||'Not recorded']]),
+  block('heading','01  Overall severe-toxicity risk'),block('callout',risk,{tone:'normal'}),block('paragraph',riskQualifier),
+  ...(rScore.complete?[block('paragraph','CARG score contributors: '+(rScore.details.length?rScore.details.join('; '):'none')+'.')]:[]),
+  block('heading','02  Regimen-specific toxicity evidence'),block('paragraph',overallRate),listBlock(toxRates),
+  block('paragraph','Likely toxicity domains (qualitative; these are not measured frequencies):'),listBlock(p.effects),
+  block('heading','03  Patient-specific modifiers'),kvBlock(baseline),listBlock(flags),
+  block('heading','04  Supportive care and monitoring'),listBlock(care),
+  ...(p.cautions.length?[block('heading','Drug- and protocol-specific checks'),listBlock(p.cautions)]:[]),
+  ...(r.check.length?[block('heading','Review before clinical use'),listBlock(r.check)]:[]),
+  block('heading','Evidence / applicability'),listBlock(sourceRefs),
+  block('caption','Clinician decision-support prototype only. The displayed category or cohort percentage is not a prescription or treatment clearance. Confirm schedule, patient eligibility, protocol thresholds, toxicities, and actual monitoring plan.')
+ ];
+ const patientEffects=p.effects.map(s=>simplify(s)).filter(s=>!s.includes('cold-triggered'));
+ const stageDescription=(v.cancer==='Pancreatic ductal adenocarcinoma'?'':'The stage was recorded by your clinician. The app has not independently calculated or verified the stage for this cancer.');
+ let practical=[];
+ if(isFolfox)practical.push('Oxaliplatin may cause tingling or discomfort when touching cold things or drinking cold liquids. Avoid cold drinks and cold objects for the period advised by your team; report persistent numbness promptly.');
+ if(v.neuropathy==='yes')practical.push('You reported tingling or numbness before treatment. Tell the team if it worsens or affects walking or daily activities.');
+ if(v.infection==='yes')practical.push('You reported possible fever or infection. Contact your oncology team today before the next treatment.');
+ if(v.support==='yes')practical.push('Discuss difficulties with eating, drinking or support at home with the clinic before treatment.');
+ if(v.hb!==null&&v.hb<10)practical.push('Your haemoglobin is low; tell the team about worsening tiredness, breathlessness or dizziness.');
+ practical.push('Attend your planned blood tests and review visits; take only prescribed medicines for nausea or other symptoms.');
+ practical.push('Drink fluids and eat as your care team advises; tell them promptly about diarrhoea, persistent vomiting, mouth ulcers or trouble taking food or drinks.');
+ const immunotherapy=/pembrolizumab|nivolumab|durvalumab|atezolizumab|dostarlimab|ipilimumab|tremelimumab|cemiplimab/i.test(v.regimen);
+ const emergency=['Temperature 38°C or higher, shaking chills or suddenly feeling very unwell — contact your oncology emergency service promptly.',
+ 'Chest pain, new breathlessness, fainting, confusion, uncontrolled bleeding or severe weakness — seek emergency help.',
+ 'Severe diarrhoea or vomiting, inability to drink, or very little urine — seek urgent assessment.'];
+ if(immunotherapy)emergency.push('If on immunotherapy, report new diarrhoea, cough, breathlessness, yellow eyes/skin or marked weakness urgently.');
+ const pt=[
+  block('title','YOUR TREATMENT INFORMATION'),block('subtitle',`OncoSafety OPD | Patient handout | ${outputDate()}`),
+  kvBlock([['Cancer',v.diagnosis],['Stage / classification',stageText],['Planned treatment',v.regimen],['Treatment setting',INTENTS[v.intent]||v.intent]]),
+  ...(stageDescription?[block('paragraph',stageDescription)]:[]),
+  block('heading','What effects should I look out for?'),listBlock(patientEffects),
+  block('heading','What should I do during treatment?'),listBlock(practical),
+  block('heading','When to get urgent medical help'),block('callout','If you have any of the following, contact your oncology team urgently or go to emergency care.',{tone:'alert'}),listBlock(emergency),
+  block('heading','Your contact and review plan'),kvBlock([['Oncology emergency / on-call number','________________________________'],['Next blood test / appointment','________________________________']]),
+  block('caption','This handout supports discussion with your oncology team. Please follow the instructions given by your treating clinician.')
+ ];
+ return {doctor:dr,patient:pt};
+}
+function renderBlocks(target,blocks){
+ const article=document.createElement('article');article.className='report-sheet';
+ for(const b of blocks){let el;
+  if(b.type==='title'){el=document.createElement('h2');el.className='report-title';el.textContent=b.text;}
+  else if(b.type==='subtitle'){el=document.createElement('p');el.className='report-subtitle';el.textContent=b.text;}
+  else if(b.type==='heading'){el=document.createElement('h3');el.textContent=b.text;}
+  else if(b.type==='paragraph'||b.type==='caption'){el=document.createElement('p');el.className=b.type==='caption'?'report-caption':'';el.textContent=b.text;}
+  else if(b.type==='callout'){el=document.createElement('div');el.className='report-callout '+(b.tone||'');el.textContent=b.text;}
+  else if(b.type==='list'){el=document.createElement('ul');for(const t of b.items){let li=document.createElement('li');li.textContent=t;el.append(li);}}
+  else if(b.type==='kv'){el=document.createElement('table');el.className='report-kv';for(const [k,v] of b.pairs){const tr=document.createElement('tr'),th=document.createElement('th'),td=document.createElement('td');th.scope='row';th.textContent=k;td.textContent=v;tr.append(th,td);el.append(tr);}}
+  if(el)article.append(el);
+ }
+ target.replaceChildren(article);
+}
+function plainBlocks(blocks){return blocks.map(b=>b.type==='kv'?b.pairs.map(row=>row.join(': ')).join('\n'):b.type==='list'?b.items.map(s=>'• '+s).join('\n'):b.text).join('\n\n');}
+function flash(s){D('status').textContent=s;}
+async function copyReport(type){
+ if(!latestReports){flash('Generate the assessment first.');return;}
+ const node=D(type==='doctor'?'doctorText':'patientText').firstElementChild;
+ const plain=plainBlocks(latestReports[type]);
+ try{
+  if(navigator.clipboard&&typeof ClipboardItem!=='undefined'&&navigator.clipboard.write){
+   const rich=`<html><body>${node.outerHTML}</body></html>`;
+   await navigator.clipboard.write([new ClipboardItem({'text/html':new Blob([rich],{type:'text/html'}),'text/plain':new Blob([plain],{type:'text/plain'})})]);
+  }else if(navigator.clipboard?.writeText)await navigator.clipboard.writeText(plain);
+  else throw new Error('Clipboard API unavailable');
+  flash('Formatted report copied; paste into Word or Google Docs.');
+ }catch(e){const ta=document.createElement('textarea');ta.value=plain;document.body.append(ta);ta.select();const ok=document.execCommand('copy');ta.remove();flash(ok?'Report text copied (formatted copy unavailable).':'Select the report text manually to copy.');}
+}
+// Standalone, dependency-free .docx writer. Creates an ordinary ISO/IEC 29500 Office Open XML package.
+const u8=(t)=>new TextEncoder().encode(t);
+function crc32(bytes){let c=0xffffffff;for(const v of bytes){c^=v;for(let k=0;k<8;k++)c=(c>>>1)^((c&1)?0xedb88320:0);}return(c^0xffffffff)>>>0;}
+function packZip(entries){let local=[],central=[],offset=0;
+ const le=(value,n)=>Array.from({length:n},(_,i)=>(value>>>8*i)&255);
+ for(const [path,text] of Object.entries(entries)){
+  const name=u8(path),data=u8(text),crc=crc32(data);
+  const lh=new Uint8Array([...le(0x04034b50,4),...le(20,2),...le(0,2),...le(0,2),...le(0,2),...le(0,2),...le(crc,4),...le(data.length,4),...le(data.length,4),...le(name.length,2),...le(0,2),...name]);
+  const ch=new Uint8Array([...le(0x02014b50,4),...le(20,2),...le(20,2),...le(0,2),...le(0,2),...le(0,2),...le(0,2),...le(crc,4),...le(data.length,4),...le(data.length,4),...le(name.length,2),...le(0,2),...le(0,2),...le(0,2),...le(0,2),...le(0,4),...le(offset,4),...name]);
+  local.push(lh,data);central.push(ch);offset+=lh.length+data.length;
+ }
+ const size=central.reduce((n,x)=>n+x.length,0);let count=Object.keys(entries).length;
+ const end=new Uint8Array([...le(0x06054b50,4),...le(0,2),...le(0,2),...le(count,2),...le(count,2),...le(size,4),...le(offset,4),...le(0,2)]);
+ return new Blob([...local,...central,end],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'});
+}
+function wordParagraph(text,style='Normal'){let val=escapeXml(text);return `<w:p><w:pPr><w:pStyle w:val="${style}"/><w:spacing w:after="70"/></w:pPr><w:r><w:t xml:space="preserve">${val}</w:t></w:r></w:p>`;}
+function wordTable(pairs){const row=(cells)=>`<w:tr>${cells.map((val,i)=>`<w:tc><w:tcPr><w:tcW w:w="${i?5800:3100}" w:type="dxa"/><w:shd w:fill="${i?'FFFFFF':'EAF2F6'}"/><w:tcMar><w:top w:w="80" w:type="dxa"/><w:start w:w="130" w:type="dxa"/><w:bottom w:w="80" w:type="dxa"/><w:end w:w="130" w:type="dxa"/></w:tcMar></w:tcPr>${wordParagraph(val,i?'Normal':'Label')}</w:tc>`).join('')}</w:tr>`;
+ return `<w:tbl><w:tblPr><w:tblW w:w="8900" w:type="dxa"/><w:tblBorders><w:bottom w:val="single" w:sz="4" w:color="DAE5EB"/><w:insideH w:val="single" w:sz="3" w:color="DEE8EE"/></w:tblBorders></w:tblPr><w:tblGrid><w:gridCol w:w="3100"/><w:gridCol w:w="5800"/></w:tblGrid>${pairs.map(row).join('')}</w:tbl>`;
+}
+function docxXml(blocks){let body='';for(const b of blocks){
+ if(b.type==='title')body+=wordParagraph(b.text,'Title');
+ else if(b.type==='subtitle')body+=wordParagraph(b.text,'Subtitle');
+ else if(b.type==='heading')body+=wordParagraph(b.text,'Heading1');
+ else if(b.type==='callout')body+=wordParagraph(b.text,b.tone==='alert'?'Alert':'Callout');
+ else if(b.type==='caption')body+=wordParagraph(b.text,'Caption');
+ else if(b.type==='kv')body+=wordTable(b.pairs);
+ else if(b.type==='list')body+=b.items.map(s=>wordParagraph('•  '+s,'List')).join('');
+ else body+=wordParagraph(b.text);
+ }
+ return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}<w:sectPr><w:pgSz w:w="11906" w:h="16838"/><w:pgMar w:top="720" w:right="950" w:bottom="720" w:left="950" w:header="450" w:footer="450"/><w:cols w:space="720"/></w:sectPr></w:body></w:document>`;
+}
+const wordStyles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:styles xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Aptos" w:hAnsi="Aptos"/><w:sz w:val="20"/><w:color w:val="273D4D"/></w:rPr></w:rPrDefault></w:docDefaults>
+<w:style w:type="paragraph" w:styleId="Normal" w:default="1"><w:name w:val="Normal"/><w:pPr><w:spacing w:after="80" w:line="240" w:lineRule="auto"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="80" w:after="80"/></w:pPr><w:rPr><w:b/><w:sz w:val="32"/><w:color w:val="103E5A"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Subtitle"><w:name w:val="Subtitle"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="200"/></w:pPr><w:rPr><w:sz w:val="18"/><w:color w:val="587486"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Heading1"><w:name w:val="heading 1"/><w:basedOn w:val="Normal"/><w:pPr><w:keepNext/><w:spacing w:before="165" w:after="65"/></w:pPr><w:rPr><w:b/><w:sz w:val="24"/><w:color w:val="086C90"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Label"><w:name w:val="Label"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:sz w:val="18"/><w:color w:val="41647A"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="List"><w:name w:val="List"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="280" w:hanging="160"/></w:pPr></w:style>
+<w:style w:type="paragraph" w:styleId="Callout"><w:name w:val="Callout"/><w:basedOn w:val="Normal"/><w:pPr><w:shd w:fill="EAF4F8"/><w:spacing w:before="100" w:after="160"/></w:pPr><w:rPr><w:b/><w:color w:val="174961"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Alert"><w:name w:val="Alert"/><w:basedOn w:val="Normal"/><w:pPr><w:shd w:fill="FFF0E8"/></w:pPr><w:rPr><w:b/><w:color w:val="7D3B2B"/></w:rPr></w:style>
+<w:style w:type="paragraph" w:styleId="Caption"><w:name w:val="Caption"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:before="210"/></w:pPr><w:rPr><w:i/><w:sz w:val="17"/><w:color w:val="5B6973"/></w:rPr></w:style>
+</w:styles>`;
+function makeDocx(blocks){return packZip({
+ '[Content_Types].xml':`<?xml version="1.0" encoding="UTF-8"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/><Override PartName="/word/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.styles+xml"/></Types>`,
+ '_rels/.rels':`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>`,
+ 'word/_rels/document.xml.rels':`<?xml version="1.0" encoding="UTF-8"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`,
+ 'word/document.xml':docxXml(blocks),'word/styles.xml':wordStyles
+ });}
+function downloadWord(type){if(!latestReports){flash('Generate the assessment before downloading Word.');return;}
+ const file=makeDocx(latestReports[type]),url=URL.createObjectURL(file),anchor=document.createElement('a');
+ anchor.href=url;anchor.download=`OncoSafety_${type==='doctor'?'Doctor_Assessment':'Patient_Counselling'}_${new Date().toISOString().slice(0,10)}.docx`;
+ document.body.append(anchor);anchor.click();anchor.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);flash('Word document downloaded. Open in Microsoft Word to edit or print.');
+}
+function printReport(type){if(!latestReports){flash('Generate the assessment first.');return;}document.body.classList.remove('print-doctor','print-patient');document.body.classList.add('print-'+type);window.print();setTimeout(()=>document.body.classList.remove('print-doctor','print-patient'),2000);}
+function configureReportButtons(){
+ for(const type of ['Doctor','Patient']){
+  const result=D('result'+type),row=result.querySelector('.actions');
+  const word=document.createElement('button');word.type='button';word.id='word'+type;word.className='secondary';word.textContent='Download Word (.docx)';row.insertBefore(word,row.lastElementChild);
+  word.addEventListener('click',()=>downloadWord(type.toLowerCase()));
+  D('copy'+type).textContent='Copy formatted report';
+ }
+}
+// Override only the reporting actions, retaining the existing disease, staging, regimen, labs and dropdown logic.
+function installReports(){
+ configureReportButtons();
+ D('generate').removeEventListener('click',generate);
+ D('generate').addEventListener('click',function(){
+  const v=readInputs();
+  if(!v.cancer||!v.diagnosis||!v.regimen||v.age===null||v.age<18||v.age>110){flash('Select a malignancy, age 18–110 and a regimen before generating.');D('status').className='state bad';return;}
+  const r=buildReport(v);latestReports=reportModels(v,r);
+  renderBlocks(D('doctorText'),latestReports.doctor);renderBlocks(D('patientText'),latestReports.patient);
+  D('status').className=r.flags.length?'state warn':'state good';
+  flash(`Assessment generated — ${r.flags.length} patient-specific modifier(s) noted. Doctor and patient reports are ready for copying, printing and Word download.`);
+ });
+ // Existing event listeners use closures invoking the original copy and print; capture is redirected in their implementations below.
+ for(const type of ['Doctor','Patient']){
+   const oldCopy=D('copy'+type),newCopy=oldCopy.cloneNode(true);oldCopy.replaceWith(newCopy);newCopy.addEventListener('click',()=>copyReport(type.toLowerCase()));
+   const oldPrint=D('print'+type),newPrint=oldPrint.cloneNode(true);oldPrint.replaceWith(newPrint);newPrint.addEventListener('click',()=>printReport(type.toLowerCase()));
+ }
+ const resetOld=D('reset'),resetNew=resetOld.cloneNode(true);resetOld.replaceWith(resetNew);
+ resetNew.addEventListener('click',()=>{document.querySelectorAll('input,textarea').forEach(e=>e.value='');document.querySelectorAll('select').forEach(e=>e.selectedIndex=0);D('cancer').value='';D('intent').value='metastatic';updateRegimens();latestReports=null;D('doctorText').textContent='No assessment generated yet.';D('patientText').textContent='No counselling sheet generated yet.';D('status').className='state';flash('Ready for a new assessment.');});
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',installReports);else installReports();
+window.ONCO_REPORT_TEST={reportModels,makeDocx,plainBlocks,getLatest:()=>latestReports};
+
+</script></body></html>
